@@ -1,37 +1,27 @@
-# HuLa Download Page
+# HuLa Download Page v3
 
 ## 开发
+
 ```bash
 pnpm install
-pnpm dev
+pnpm dev -- --host 127.0.0.1
 ```
 
-## 构建
-```bash
-pnpm build
-```
+## 真实软件截图
 
-构建产物在 `dist/`。
+把截图放入 `public/screenshots/`：
 
-## 主要配置
-直接修改 `src/App.vue` 顶部 `CONFIG`：
+- `hero.png`：首页主视觉，建议 16:10 或接近比例的桌面端完整截图
+- `chat.png`：聊天主界面大图
+- `mobile.png`：Android 竖屏截图
+- `settings.png`：设置/账号/连接页面
 
-- `appName`: 应用名
-- `tagline`: 标语
-- `description`: 简介
-- `version`: 版本号
-- `updatedAt`: 更新时间
-- `showFeatures`: 是否显示功能介绍
-- `showAllDownloads`: 是否显示全部下载
-- `showShare`: 是否显示分享按钮
-- `downloads[].enabled`: 控制每个平台入口是否显示
-- `downloads[].href`: 安装包地址
+截图不存在时页面会自动显示占位框，不影响布局。
 
-默认示例：
-- Android: `/app/anzhuo.apk`
-- Windows EXE: `/app/pc.exe`
-- Windows MSI: `/app/pc.msi`
-- macOS: `/app/mac.dmg`
-- Linux AppImage: `/app/linux.AppImage`
-- Linux DEB: `/app/linux.deb`
-- iOS: `/app/ios.ipa`
+## 下载文件
+
+把安装包放入 `public/app/` 或线上部署时对应 `/app/`：
+
+- `pc.exe`
+- `pc.msi`
+- `anzhuo.apk`
