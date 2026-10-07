@@ -6,6 +6,12 @@
   const themeToggle = document.getElementById('theme-toggle');
   const langToggle = document.getElementById('lang-toggle');
   const langLabel = document.getElementById('lang-label');
+  document.querySelectorAll('[data-brand-logo]').forEach((img) => {
+    const wrap = img.closest('.brand-logo-wrap');
+    const markMissing = () => wrap?.classList.add('is-missing');
+    if (img.complete && !img.naturalWidth) markMissing();
+    else img.addEventListener('error', markMissing, { once: true });
+  });
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const messages = {
@@ -13,16 +19,16 @@
       'meta.title': '九流 Chat · 自由表达，私密连接',
       'meta.description': '九流 Chat 官方下载页。自由表达，私密连接。Windows、Android 客户端下载。',
       'brand.name': '九流 Chat', 'brand.sub': 'PRIVATE MESSENGER', 'brand.homeAria': '九流 Chat 首页',
-      'nav.aria': '主导航', 'nav.home': '首页', 'nav.product': '产品', 'nav.interface': '界面', 'nav.download': '下载', 'nav.about': '关于', 'nav.downloadClient': '下载客户端',
+      'nav.aria': '主导航', 'nav.home': '首页', 'nav.product': '产品', 'nav.interface': '界面', 'nav.download': '下载', 'nav.about': '关于我们', 'nav.downloadClient': '下载客户端',
       'theme.toLight': '切换到白天模式', 'theme.toDark': '切换到夜晚模式', 'lang.switch': '切换到 English',
       'hero.eyebrow': 'OPEN · PRIVATE · SELF-HOSTED', 'hero.title1': '自由表达，', 'hero.title2': '私密连接。',
-      'hero.lead': '属于你和朋友的私人聊天空间。想说就说，数据由自己掌控；Windows 与 Android 客户端通过统一 Gateway 接入自己的服务器。',
+      'hero.lead': '属于你和朋友的私人聊天空间。想说就说，交流留在自己的圈子里；Windows 与 Android 客户端保持一致的聊天体验。',
       'download.windows': 'Windows 下载', 'download.exe': 'EXE 安装包', 'download.android': 'Android 下载', 'download.apk': 'APK 安装包',
       'hero.currentClient': '当前客户端', 'hero.privateDeploy': '私有部署', 'hero.production': '正式环境', 'hero.serverOnline': '私有服务器在线',
-      'trust.aria': '产品特征', 'trust.open': '开放表达', 'trust.server': '自己的服务器', 'trust.devices': 'Windows / Android', 'trust.gateway': 'Gateway 统一入口',
+      'trust.aria': '产品特征', 'trust.open': '开放表达', 'trust.server': '私有空间', 'trust.devices': 'Windows / Android', 'trust.gateway': '简单连接',
       'feature1.title': '服务器在你手里，<br>聊天也更可控。',
-      'feature1.desc': '不做公共聊天广场。九流 Chat 更适合朋友、小团队或私人环境：客户端只连接你配置的服务端，数据路径清楚，部署边界也清楚。',
-      'feature1.p1': '自托管', 'feature1.p2': '独立账号体系', 'feature1.p3': '统一 API 入口',
+      'feature1.desc': '不做公共聊天广场。九流 Chat 更适合朋友、小团队或私人环境，把聊天、联系人与日常交流留在更熟悉、更可控的范围里。',
+      'feature1.p1': '私有部署', 'feature1.p2': '独立账号', 'feature1.p3': '多端连接',
       'feature2.title': '桌面和手机，<br>保持同一套体验。',
       'feature2.desc': 'Windows 负责长时间聊天与文件处理，Android 负责随身使用。官网只展示真正存在的客户端，不为尚未发布的平台堆一排灰色卡片。',
       'feature2.link': '查看可下载版本',
@@ -36,9 +42,35 @@
       'download.windowsClient': 'Windows 客户端', 'download.windowsDesc': '推荐 · 适用于日常桌面使用', 'download.exeButton': '下载 EXE', 'download.msiButton': '下载 MSI',
       'download.androidClient': 'Android 客户端', 'download.androidDesc': 'APK · 手机端安装包', 'download.apkButton': '下载 APK',
       'download.more': '更多平台', 'download.moreDesc': 'macOS、Linux、iOS 等平台待后续确认后再展示下载入口。',
-      'about.title': '开放表达，私密连接，<br>把聊天留在自己的圈子里。',
-      'about.desc': '客户端通过 <strong>chat-api.jiuliu.org</strong> 接入 Gateway，官网与管理后台使用独立域名。公网只暴露需要的 Web 入口，数据库与基础组件留在服务器内部。',
-      'footer.text': '九流 Chat 私有聊天客户端下载站',
+      'homeAbout.title': '不是公共广场，<br>而是自己的聊天空间。',
+      'homeAbout.desc': '九流 Chat 希望把开放表达、私人关系和自主选择放在一起：少一点公共流量的噪音，多一点朋友之间真正想说的话。',
+      'homeAbout.aboutLink': '了解九流 Chat', 'homeAbout.privacyLink': '查看隐私政策',
+      'footer.about': '关于我们', 'footer.privacy': '隐私政策', 'footer.copyright': '© 2026 九流 Chat. 保留所有权利。',
+
+      'aboutPage.meta.title': '关于我们 · 九流 Chat', 'aboutPage.meta.description': '了解九流 Chat 的理念、定位与开源基础。',
+      'aboutPage.eyebrow': 'ABOUT JIULIU CHAT', 'aboutPage.title': '让聊天回到朋友之间。',
+      'aboutPage.lead': '九流 Chat 是一个面向朋友、小团队与私人社群的聊天项目。我们希望交流可以更自由、更少噪音，同时让用户更清楚自己在使用什么、和谁交流。',
+      'aboutPage.storyTitle': '我们为什么做九流 Chat', 'aboutPage.story': '很多聊天产品围绕公共内容、推荐和流量建立。九流 Chat 选择相反的方向：把重点放在熟人关系、主动连接和日常聊天本身。它不试图成为另一个公共广场，而是希望成为一个安静、可控、属于自己圈子的空间。',
+      'aboutPage.value1Title': '自由表达', 'aboutPage.value1Desc': '尊重不同观点与表达方式，减少公共流量和推荐机制对交流的塑形。',
+      'aboutPage.value2Title': '私密连接', 'aboutPage.value2Desc': '优先服务朋友、小团队和受邀请成员，让关系本身比曝光量更重要。',
+      'aboutPage.value3Title': '自主选择', 'aboutPage.value3Desc': '用户和运营者可以更清楚地决定账号、成员、客户端与服务的使用方式。',
+      'aboutPage.boundaryTitle': '开放，但不是无边界', 'aboutPage.boundary': '开放表达不等于鼓励骚扰、滥用或违法行为。九流 Chat 尊重表达自由，也要求使用者遵守适用法律以及成员之间共同认可的规则。',
+      'aboutPage.openSourceTitle': '开源基础', 'aboutPage.openSource': '九流 Chat 基于 HuLa 开源项目进行二次构建。HuLa 使用 Apache License 2.0 开源；原项目的版权与许可声明仍归其各自权利人所有。',
+      'aboutPage.back': '返回下载页',
+      'privacy.meta.title': '隐私政策 · 九流 Chat', 'privacy.meta.description': '九流 Chat 隐私政策。了解官网和聊天服务如何处理必要的信息。',
+      'privacy.eyebrow': 'PRIVACY POLICY', 'privacy.title': '隐私政策', 'privacy.updated': '最后更新：2026 年 10 月 7 日',
+      'privacy.intro': '九流 Chat 重视私人交流。本政策说明官方网页和九流 Chat 服务在提供功能时可能处理哪些信息、为什么处理，以及你可以如何管理自己的信息。',
+      'privacy.scopeTitle': '1. 适用范围', 'privacy.scope': '本政策适用于九流 Chat 官方网站、官方客户端以及由我们运营的聊天服务。如果你使用的是其他人自行部署的九流 Chat 实例，其数据处理方式应以该实例运营者提供的说明为准。',
+      'privacy.collectTitle': '2. 我们可能处理的信息', 'privacy.collect': '为了完成注册、登录、消息同步、文件传输和故障排查，服务可能处理账号信息、你主动提交的资料、聊天消息与附件，以及必要的设备、网络和运行日志信息。具体处理内容取决于你实际使用的功能。',
+      'privacy.useTitle': '3. 信息如何被使用', 'privacy.use': '这些信息主要用于身份验证、消息投递与同步、文件服务、安全防护、故障排查和服务维护。我们不会把个人信息出售给广告商，也不会为了广告画像而主动分析你的聊天内容。',
+      'privacy.siteTitle': '4. 官网与本地偏好', 'privacy.site': '官网下载页无需登录。当前网页仅使用浏览器 localStorage 保存你手动选择的深浅色模式和语言偏好；首次访问时会读取设备本地时间、浏览器语言和时区来决定默认显示。网页不会为了这些设置请求你的精确位置。',
+      'privacy.messageTitle': '5. 关于聊天内容', 'privacy.message': '九流 Chat 的“私密”主要指私人部署、受控成员和更明确的数据边界。除非客户端明确标注某项功能已启用端到端加密，否则不应假设服务器无法处理消息内容。为了实现消息投递、历史记录、同步或附件功能，服务端可能需要处理或保存相关内容。',
+      'privacy.shareTitle': '6. 信息共享', 'privacy.share': '除提供服务所必需的基础设施、邮件等服务商，或法律法规、司法和监管要求的情形外，我们不会主动向无关第三方提供你的个人信息。',
+      'privacy.retentionTitle': '7. 保存与删除', 'privacy.retention': '信息仅在提供服务、保障安全或满足必要合规要求所需的期限内保存。账号、消息或文件的实际保留时间可能受服务配置影响；能够由用户删除的内容以客户端和服务端实际提供的功能为准。',
+      'privacy.securityTitle': '8. 安全', 'privacy.security': '我们会采用合理的访问控制、传输保护、权限隔离和系统维护措施降低数据泄露、未授权访问和滥用风险。但任何网络服务都无法承诺绝对安全，请妥善保护账号、密码和设备。',
+      'privacy.changesTitle': '9. 政策更新', 'privacy.changes': '如果功能、数据处理方式或法律要求发生明显变化，我们会更新本政策及其“最后更新”日期。重大变化将在适当位置进行提示。',
+      'privacy.contactTitle': '10. 联系我们', 'privacy.contact': '如果你对隐私或数据处理有疑问，可以通过 chat@mail.jiuliu.org 联系我们。',
+      'privacy.back': '返回下载页',
       'carousel.prev': '上一张', 'carousel.next': '下一张', 'carousel.switch': '截图切换', 'carousel.view': '查看第 {n} 张截图',
       'alt.hero1': '九流 Chat Windows 主界面截图 1', 'alt.hero2': '九流 Chat Windows 主界面截图 2', 'alt.hero3': '九流 Chat Windows 主界面截图 3',
       'alt.chat1': '九流 Chat 聊天界面截图 1', 'alt.chat2': '九流 Chat 聊天界面截图 2', 'alt.chat3': '九流 Chat 聊天界面截图 3',
@@ -52,13 +84,13 @@
       'nav.aria': 'Primary navigation', 'nav.home': 'Home', 'nav.product': 'Product', 'nav.interface': 'Screens', 'nav.download': 'Download', 'nav.about': 'About', 'nav.downloadClient': 'Download',
       'theme.toLight': 'Switch to light mode', 'theme.toDark': 'Switch to dark mode', 'lang.switch': '切换到中文',
       'hero.eyebrow': 'OPEN · PRIVATE · SELF-HOSTED', 'hero.title1': 'Speak freely.', 'hero.title2': 'Stay private.',
-      'hero.lead': 'A private chat space for you and your friends. Say what you want, keep control of your data, and connect Windows and Android clients to your own server through one Gateway.',
+      'hero.lead': 'A private chat space for you and your friends. Speak freely, keep conversations inside your own circle, and enjoy a consistent experience across Windows and Android.',
       'download.windows': 'Windows', 'download.exe': 'EXE installer', 'download.android': 'Android', 'download.apk': 'APK package',
       'hero.currentClient': 'current client', 'hero.privateDeploy': 'private deployment', 'hero.production': 'production', 'hero.serverOnline': 'Private server online',
-      'trust.aria': 'Product highlights', 'trust.open': 'Open expression', 'trust.server': 'Your own server', 'trust.devices': 'Windows / Android', 'trust.gateway': 'One Gateway',
+      'trust.aria': 'Product highlights', 'trust.open': 'Open expression', 'trust.server': 'Private space', 'trust.devices': 'Windows / Android', 'trust.gateway': 'Simple connection',
       'feature1.title': 'Your server.<br>Your conversations.',
-      'feature1.desc': 'JiuLiu Chat is not another public chat plaza. It is built for friends, small teams and private spaces: clients connect only to the server you configure, with clear data paths and deployment boundaries.',
-      'feature1.p1': 'Self-hosted', 'feature1.p2': 'Independent accounts', 'feature1.p3': 'Unified API',
+      'feature1.desc': 'JiuLiu Chat is not another public chat plaza. It is designed for friends, small teams and private spaces, keeping chats, contacts and everyday conversations within a more familiar and controllable circle.',
+      'feature1.p1': 'Private deployment', 'feature1.p2': 'Independent accounts', 'feature1.p3': 'Multi-device',
       'feature2.title': 'Desktop and mobile,<br>one consistent experience.',
       'feature2.desc': 'Use Windows for longer conversations and file handling, and Android when you are on the move. The site only shows clients that actually exist instead of filling the page with unavailable platforms.',
       'feature2.link': 'See available downloads',
@@ -72,9 +104,35 @@
       'download.windowsClient': 'Windows client', 'download.windowsDesc': 'Recommended · for everyday desktop use', 'download.exeButton': 'Download EXE', 'download.msiButton': 'Download MSI',
       'download.androidClient': 'Android client', 'download.androidDesc': 'APK · mobile package', 'download.apkButton': 'Download APK',
       'download.more': 'More platforms', 'download.moreDesc': 'macOS, Linux and iOS downloads can be added after those clients are confirmed.',
-      'about.title': 'Open expression. Private connection.<br>Keep chat inside your own circle.',
-      'about.desc': 'Clients connect to the Gateway through <strong>chat-api.jiuliu.org</strong>. The website and admin panel use separate domains, while databases and infrastructure stay behind the public Web edge.',
-      'footer.text': 'Official JiuLiu Chat client download site',
+      'homeAbout.title': 'Not a public plaza.<br>Your own chat space.',
+      'homeAbout.desc': 'JiuLiu Chat brings open expression, private relationships and personal choice together: less noise from public traffic, more of what friends actually want to say.',
+      'homeAbout.aboutLink': 'About JiuLiu Chat', 'homeAbout.privacyLink': 'Privacy policy',
+      'footer.about': 'About', 'footer.privacy': 'Privacy', 'footer.copyright': '© 2026 JiuLiu Chat. All rights reserved.',
+
+      'aboutPage.meta.title': 'About · JiuLiu Chat', 'aboutPage.meta.description': 'Learn about JiuLiu Chat, its principles, positioning and open-source foundation.',
+      'aboutPage.eyebrow': 'ABOUT JIULIU CHAT', 'aboutPage.title': 'Bring chat back to friends.',
+      'aboutPage.lead': 'JiuLiu Chat is a messaging project for friends, small teams and private communities. We want conversations to feel freer and less noisy, while making it clearer what you are using and who you are talking with.',
+      'aboutPage.storyTitle': 'Why JiuLiu Chat exists', 'aboutPage.story': 'Many messaging products are built around public content, recommendations and traffic. JiuLiu Chat takes the opposite direction: familiar relationships, intentional connections and everyday conversation come first. It is not trying to become another public plaza; it aims to be a quieter, more controllable space for your own circle.',
+      'aboutPage.value1Title': 'Open expression', 'aboutPage.value1Desc': 'Respect different views and styles of expression, with less pressure from public traffic and recommendation systems.',
+      'aboutPage.value2Title': 'Private connection', 'aboutPage.value2Desc': 'Prioritize friends, small teams and invited members, so relationships matter more than reach.',
+      'aboutPage.value3Title': 'Personal choice', 'aboutPage.value3Desc': 'Give users and operators clearer choices over accounts, membership, clients and how the service is used.',
+      'aboutPage.boundaryTitle': 'Open does not mean boundaryless', 'aboutPage.boundary': 'Open expression is not an endorsement of harassment, abuse or illegal conduct. JiuLiu Chat respects expression while requiring users to follow applicable law and the rules agreed by members of their community.',
+      'aboutPage.openSourceTitle': 'Open-source foundation', 'aboutPage.openSource': 'JiuLiu Chat is built on the open-source HuLa project. HuLa is distributed under the Apache License 2.0; original copyright and attribution notices remain with their respective owners.',
+      'aboutPage.back': 'Back to downloads',
+      'privacy.meta.title': 'Privacy Policy · JiuLiu Chat', 'privacy.meta.description': 'JiuLiu Chat privacy policy. Learn how the website and chat service handle necessary information.',
+      'privacy.eyebrow': 'PRIVACY POLICY', 'privacy.title': 'Privacy Policy', 'privacy.updated': 'Last updated: October 7, 2026',
+      'privacy.intro': 'JiuLiu Chat values private communication. This policy explains what information the official website and JiuLiu Chat service may process, why it is processed, and how you can manage your information.',
+      'privacy.scopeTitle': '1. Scope', 'privacy.scope': 'This policy applies to the official JiuLiu Chat website, official clients and chat service operated by us. If you use a JiuLiu Chat instance operated by someone else, its data practices are governed by that operator’s own notice.',
+      'privacy.collectTitle': '2. Information we may process', 'privacy.collect': 'To provide registration, sign-in, message sync, file transfer and troubleshooting, the service may process account information, details you submit, chat messages and attachments, and necessary device, network and operational log information. The exact data depends on the features you use.',
+      'privacy.useTitle': '3. How information is used', 'privacy.use': 'Information is mainly used for authentication, message delivery and sync, file services, security, troubleshooting and maintenance. We do not sell personal information to advertisers, and we do not intentionally analyze chat content to build advertising profiles.',
+      'privacy.siteTitle': '4. Website and local preferences', 'privacy.site': 'The download website can be viewed without signing in. The current site only uses browser localStorage to remember your manually selected theme and language. On first visit it reads local device time, browser language and time zone to choose defaults. It does not request precise location for these settings.',
+      'privacy.messageTitle': '5. About chat content', 'privacy.message': '“Private” in JiuLiu Chat primarily refers to private deployment, controlled membership and clearer data boundaries. Unless a client feature explicitly states that end-to-end encryption is enabled, you should not assume the server is unable to process message content. Message delivery, history, sync or attachments may require the server to process or store related content.',
+      'privacy.shareTitle': '6. Sharing', 'privacy.share': 'We do not intentionally provide personal information to unrelated third parties except where necessary infrastructure or mail providers support the service, or where disclosure is required by applicable law, courts or regulators.',
+      'privacy.retentionTitle': '7. Retention and deletion', 'privacy.retention': 'Information is kept only for as long as needed to provide the service, protect security or meet necessary legal obligations. Actual retention of accounts, messages and files may depend on service configuration; user deletion is subject to the features actually provided by the client and server.',
+      'privacy.securityTitle': '8. Security', 'privacy.security': 'We use reasonable access controls, transport protection, permission separation and system maintenance measures to reduce risks of leakage, unauthorized access and abuse. No network service can promise absolute security, so please protect your account, password and devices.',
+      'privacy.changesTitle': '9. Changes to this policy', 'privacy.changes': 'If features, data practices or legal requirements change materially, we will update this policy and the “Last updated” date. Significant changes will be highlighted where appropriate.',
+      'privacy.contactTitle': '10. Contact', 'privacy.contact': 'For privacy or data-handling questions, contact us at chat@mail.jiuliu.org.',
+      'privacy.back': 'Back to downloads',
       'carousel.prev': 'Previous image', 'carousel.next': 'Next image', 'carousel.switch': 'Screenshot selector', 'carousel.view': 'View screenshot {n}',
       'alt.hero1': 'JiuLiu Chat Windows main screen 1', 'alt.hero2': 'JiuLiu Chat Windows main screen 2', 'alt.hero3': 'JiuLiu Chat Windows main screen 3',
       'alt.chat1': 'JiuLiu Chat desktop chat screen 1', 'alt.chat2': 'JiuLiu Chat desktop chat screen 2', 'alt.chat3': 'JiuLiu Chat desktop chat screen 3',
@@ -118,9 +176,12 @@
       if (value != null) el.alt = value;
     });
 
-    document.title = messages[lang]['meta.title'];
+    const page = document.body?.dataset.page || 'home';
+    const titleKey = page === 'about' ? 'aboutPage.meta.title' : page === 'privacy' ? 'privacy.meta.title' : 'meta.title';
+    const descKey = page === 'about' ? 'aboutPage.meta.description' : page === 'privacy' ? 'privacy.meta.description' : 'meta.description';
+    document.title = messages[lang][titleKey] || messages[lang]['meta.title'];
     const desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', messages[lang]['meta.description']);
+    if (desc) desc.setAttribute('content', messages[lang][descKey] || messages[lang]['meta.description']);
     if (langLabel) langLabel.textContent = lang === 'zh-CN' ? '中文' : 'EN';
     if (langToggle) {
       langToggle.setAttribute('aria-label', messages[lang]['lang.switch']);
@@ -239,17 +300,19 @@
   }
 
   // ---------- active nav ----------
-  const sections = [...document.querySelectorAll('main section[id]')];
-  const links = [...document.querySelectorAll('.nav-links a')];
-  const activate = () => {
-    let current = 'top';
-    for (const section of sections) {
-      if (window.scrollY + 160 >= section.offsetTop) current = section.id;
-    }
-    links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${current}` || (current === 'top' && a.getAttribute('href') === '#top')));
-  };
-  window.addEventListener('scroll', activate, { passive: true });
-  activate();
+  if ((document.body?.dataset.page || 'home') === 'home') {
+    const sections = [...document.querySelectorAll('main section[id]')];
+    const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+    const activate = () => {
+      let current = 'top';
+      for (const section of sections) {
+        if (window.scrollY + 160 >= section.offsetTop) current = section.id;
+      }
+      links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${current}` || (current === 'top' && a.getAttribute('href') === '#top')));
+    };
+    window.addEventListener('scroll', activate, { passive: true });
+    activate();
+  }
 
   // ---------- subtle particle field ----------
   const canvas = document.getElementById('particle-canvas');
