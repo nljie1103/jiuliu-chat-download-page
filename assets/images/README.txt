@@ -1,9 +1,7 @@
-把真实 HuLa 截图放到这个目录，文件名保持如下：
+将 HuLa 真实截图放在本目录：
+hero-1.png ~ hero-3.png
+chat-1.png ~ chat-3.png
+mobile-1.png ~ mobile-3.png
+detail-1.png ~ detail-3.png
 
-hero.png      - 首屏 Windows 主界面大图（建议横图，16:10 或 16:9）
-chat.png      - 聊天/群聊界面（建议横图，16:9）
-mobile.png    - Android 客户端（建议手机竖图，9:19.5 左右）
-settings.png  - 设置/联系人/文件页面（建议横图，16:9）
-
-图片不存在时，网页会自动显示设计好的占位区域，不会出现破图。
-替换图片后无需修改 HTML/CSS。
+可以只放 1 张或 2 张，轮播会自动识别实际存在的图片。

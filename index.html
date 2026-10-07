@@ -3,16 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#7257ff" />
+  <meta name="theme-color" content="#10162b" />
   <meta name="description" content="HuLa 私有聊天客户端官方下载页。Windows、Android 客户端下载。" />
   <title>HuLa · 属于自己的聊天空间</title>
   <link rel="stylesheet" href="./assets/css/style.css" />
 </head>
 <body>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
   <div class="page-bg" aria-hidden="true">
-    <span class="glow glow-a"></span>
-    <span class="glow glow-b"></span>
-    <span class="glow glow-c"></span>
+    <span class="aurora aurora-a"></span>
+    <span class="aurora aurora-b"></span>
+    <span class="aurora aurora-c"></span>
+    <span class="aurora aurora-d"></span>
+    <span class="light-beam beam-a"></span>
+    <span class="light-beam beam-b"></span>
+    <span class="grain"></span>
     <span class="mesh"></span>
   </div>
 
@@ -53,14 +58,21 @@
       <div class="hero-visual">
         <div class="hero-orbit orbit-one"></div>
         <div class="hero-orbit orbit-two"></div>
-        <div class="shot shot-hero" data-shot="hero">
-          <img src="./assets/images/hero.png" alt="HuLa Windows 主界面截图" />
-          <div class="shot-placeholder">
-            <span class="placeholder-badge">MAIN SCREEN</span>
-            <strong>这里放 HuLa 真实主界面截图</strong>
-            <p>建议：Windows 客户端主界面，16:10 / 16:9 横图</p>
-            <code>assets/images/hero.png</code>
+        <div class="shot shot-hero carousel" data-carousel data-autoplay="5200">
+          <div class="carousel-track">
+            <figure class="carousel-slide"><img src="./assets/images/hero-1.png" alt="HuLa Windows 主界面截图 1" /></figure>
+            <figure class="carousel-slide"><img src="./assets/images/hero-2.png" alt="HuLa Windows 主界面截图 2" /></figure>
+            <figure class="carousel-slide"><img src="./assets/images/hero-3.png" alt="HuLa Windows 主界面截图 3" /></figure>
           </div>
+          <div class="shot-placeholder">
+            <span class="placeholder-badge">MAIN SCREEN · CAROUSEL</span>
+            <strong>这里放 HuLa 真实主界面截图</strong>
+            <p>最多 3 张，建议 16:10 / 16:9 横图</p>
+            <code>assets/images/hero-1.png ~ hero-3.png</code>
+          </div>
+          <button class="carousel-arrow prev" type="button" aria-label="上一张">‹</button>
+          <button class="carousel-arrow next" type="button" aria-label="下一张">›</button>
+          <div class="carousel-dots" aria-label="截图切换"></div>
         </div>
         <div class="float-note note-a"><span></span> 私有服务器在线</div>
         <div class="float-note note-b"><b>Windows</b><small>Desktop client</small></div>
@@ -83,14 +95,21 @@
         </div>
         <div class="scene scene-purple">
           <div class="scene-halo"></div>
-          <div class="shot shot-wide" data-shot="chat">
-            <img src="./assets/images/chat.png" alt="HuLa 聊天界面截图" />
-            <div class="shot-placeholder">
-              <span class="placeholder-badge">CHAT VIEW</span>
-              <strong>预留：聊天 / 群聊界面</strong>
-              <p>建议放一张能看见会话列表 + 消息区的真实截图</p>
-              <code>assets/images/chat.png</code>
+          <div class="shot shot-wide carousel" data-carousel data-autoplay="6200">
+            <div class="carousel-track">
+              <figure class="carousel-slide"><img src="./assets/images/chat-1.png" alt="HuLa 聊天界面截图 1" /></figure>
+              <figure class="carousel-slide"><img src="./assets/images/chat-2.png" alt="HuLa 聊天界面截图 2" /></figure>
+              <figure class="carousel-slide"><img src="./assets/images/chat-3.png" alt="HuLa 聊天界面截图 3" /></figure>
             </div>
+            <div class="shot-placeholder">
+              <span class="placeholder-badge">CHAT VIEW · CAROUSEL</span>
+              <strong>预留：聊天 / 群聊 / 联系人</strong>
+              <p>同一个位置可轮播展示多张桌面端界面</p>
+              <code>assets/images/chat-1.png ~ chat-3.png</code>
+            </div>
+            <button class="carousel-arrow prev" type="button" aria-label="上一张">‹</button>
+            <button class="carousel-arrow next" type="button" aria-label="下一张">›</button>
+            <div class="carousel-dots" aria-label="截图切换"></div>
           </div>
         </div>
       </div>
@@ -100,14 +119,21 @@
       <div class="shell split split-b">
         <div class="scene scene-cyan phone-scene">
           <div class="phone-ring"></div>
-          <div class="shot shot-phone" data-shot="mobile">
-            <img src="./assets/images/mobile.png" alt="HuLa Android 客户端截图" />
-            <div class="shot-placeholder">
-              <span class="placeholder-badge">MOBILE</span>
-              <strong>预留：Android 客户端</strong>
-              <p>建议 9:19.5 手机竖屏截图</p>
-              <code>assets/images/mobile.png</code>
+          <div class="shot shot-phone carousel" data-carousel data-autoplay="5600">
+            <div class="carousel-track">
+              <figure class="carousel-slide"><img src="./assets/images/mobile-1.png" alt="HuLa Android 客户端截图 1" /></figure>
+              <figure class="carousel-slide"><img src="./assets/images/mobile-2.png" alt="HuLa Android 客户端截图 2" /></figure>
+              <figure class="carousel-slide"><img src="./assets/images/mobile-3.png" alt="HuLa Android 客户端截图 3" /></figure>
             </div>
+            <div class="shot-placeholder">
+              <span class="placeholder-badge">MOBILE · CAROUSEL</span>
+              <strong>预留：Android 客户端</strong>
+              <p>最多 3 张，建议 9:19.5 手机竖屏截图</p>
+              <code>mobile-1.png ~ mobile-3.png</code>
+            </div>
+            <button class="carousel-arrow prev" type="button" aria-label="上一张">‹</button>
+            <button class="carousel-arrow next" type="button" aria-label="下一张">›</button>
+            <div class="carousel-dots" aria-label="截图切换"></div>
           </div>
         </div>
         <div class="section-copy">
@@ -124,16 +150,23 @@
         <div class="interface-copy">
           <div class="section-kicker">03 · SIMPLE UI</div>
           <h2>界面本身，<br>就是官网最好的视觉素材。</h2>
-          <p>这里不再用虚构的聊天框填空。等你上传真实截图后，页面的紫、蓝、青色环境光会围绕产品图展开，让软件本身成为主视觉。</p>
+          <p>真实截图会成为页面主要的色彩来源。轮播切换不同界面，同时保留轻微环境光，不再用纯色卡片硬撑视觉。</p>
         </div>
-        <div class="shot shot-settings" data-shot="settings">
-          <img src="./assets/images/settings.png" alt="HuLa 设置页截图" />
-          <div class="shot-placeholder">
-            <span class="placeholder-badge">DETAIL SCREEN</span>
-            <strong>预留：设置 / 联系人 / 文件页面</strong>
-            <p>这里可以放第二张横向软件截图</p>
-            <code>assets/images/settings.png</code>
+        <div class="shot shot-settings carousel" data-carousel data-autoplay="6800">
+          <div class="carousel-track">
+            <figure class="carousel-slide"><img src="./assets/images/detail-1.png" alt="HuLa 细节页面截图 1" /></figure>
+            <figure class="carousel-slide"><img src="./assets/images/detail-2.png" alt="HuLa 细节页面截图 2" /></figure>
+            <figure class="carousel-slide"><img src="./assets/images/detail-3.png" alt="HuLa 细节页面截图 3" /></figure>
           </div>
+          <div class="shot-placeholder">
+            <span class="placeholder-badge">DETAIL · CAROUSEL</span>
+            <strong>预留：设置 / 文件 / 好友等界面</strong>
+            <p>这里适合展示第二组横向软件截图</p>
+            <code>detail-1.png ~ detail-3.png</code>
+          </div>
+          <button class="carousel-arrow prev" type="button" aria-label="上一张">‹</button>
+          <button class="carousel-arrow next" type="button" aria-label="下一张">›</button>
+          <div class="carousel-dots" aria-label="截图切换"></div>
         </div>
       </div>
     </section>
