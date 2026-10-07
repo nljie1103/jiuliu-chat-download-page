@@ -1,11 +1,33 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark" data-lang="zh-CN">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#10162b" />
-  <meta name="description" content="HuLa 私有聊天客户端官方下载页。Windows、Android 客户端下载。" />
-  <title>HuLa · 属于自己的聊天空间</title>
+  <meta name="description" content="九流 Chat 官方下载页。自由表达，私密连接。Windows、Android 客户端下载。" />
+  <title>九流 Chat · 自由表达，私密连接</title>
+  <script>
+    (() => {
+      const themeKey = 'jiuliu-theme';
+      const langKey = 'jiuliu-lang';
+      const storedTheme = localStorage.getItem(themeKey);
+      const hour = new Date().getHours();
+      const theme = storedTheme || ((hour >= 7 && hour < 19) ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+
+      const storedLang = localStorage.getItem(langKey);
+      let lang = storedLang;
+      if (!lang) {
+        const langs = navigator.languages?.length ? navigator.languages : [navigator.language || ''];
+        const hasZh = langs.some((item) => /^zh(?:-|$)/i.test(item));
+        const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        const chineseZones = ['Asia/Shanghai', 'Asia/Hong_Kong', 'Asia/Macau', 'Asia/Taipei', 'Asia/Chongqing', 'Asia/Harbin', 'Asia/Urumqi'];
+        lang = (hasZh || chineseZones.includes(timezone)) ? 'zh-CN' : 'en';
+      }
+      document.documentElement.dataset.lang = lang;
+      document.documentElement.lang = lang;
+    })();
+  </script>
   <link rel="stylesheet" href="./assets/css/style.css" />
 </head>
 <body>
@@ -23,35 +45,45 @@
 
   <header class="site-header">
     <div class="nav-wrap">
-      <a class="brand" href="#top" aria-label="HuLa 首页">
-        <span class="brand-mark">H</span>
-        <span class="brand-copy"><strong>HuLa</strong><small>Private Messenger</small></span>
+      <a class="brand" href="#top" data-i18n-aria="brand.homeAria" aria-label="九流 Chat 首页">
+        <span class="brand-mark">九</span>
+        <span class="brand-copy"><strong data-i18n="brand.name">九流 Chat</strong><small data-i18n="brand.sub">PRIVATE MESSENGER</small></span>
       </a>
-      <nav class="nav-links" aria-label="主导航">
-        <a class="active" href="#top">首页</a>
-        <a href="#features">产品</a>
-        <a href="#screens">界面</a>
-        <a href="#download">下载</a>
-        <a href="#about">关于</a>
+      <nav class="nav-links" data-i18n-aria="nav.aria" aria-label="主导航">
+        <a class="active" href="#top" data-i18n="nav.home">首页</a>
+        <a href="#features" data-i18n="nav.product">产品</a>
+        <a href="#screens" data-i18n="nav.interface">界面</a>
+        <a href="#download" data-i18n="nav.download">下载</a>
+        <a href="#about" data-i18n="nav.about">关于</a>
       </nav>
-      <a class="nav-download" href="#download">下载客户端 <span>↘</span></a>
+      <div class="nav-tools" aria-label="页面设置">
+        <button class="tool-button theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.2 8.2 0 0 1 8.7 3.8 8.6 8.6 0 1 0 20.2 15.3Z"></path></svg>
+        </button>
+        <button class="tool-button lang-toggle" id="lang-toggle" type="button" aria-label="切换语言" title="切换语言">
+          <svg class="icon icon-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
+          <span id="lang-label">中文</span>
+        </button>
+      </div>
+      <a class="nav-download" href="#download"><span data-i18n="nav.downloadClient">下载客户端</span> <b>↘</b></a>
     </div>
   </header>
 
   <main id="top">
     <section class="hero shell">
       <div class="hero-copy">
-        <div class="eyebrow"><i></i> SELF-HOSTED · PRIVATE CHAT</div>
-        <h1>聊天，应该更像<br><span>属于自己的空间。</span></h1>
-        <p class="hero-lead">HuLa 是面向私人团队与朋友的小型聊天客户端。服务部署在自己的服务器上，Windows 与 Android 客户端通过统一 Gateway 接入。</p>
+        <div class="eyebrow"><i></i><span data-i18n="hero.eyebrow">OPEN · PRIVATE · SELF-HOSTED</span></div>
+        <h1><span class="hero-title-plain" data-i18n="hero.title1">自由表达，</span><br><span data-i18n="hero.title2">私密连接。</span></h1>
+        <p class="hero-lead" data-i18n="hero.lead">属于你和朋友的私人聊天空间。想说就说，数据由自己掌控；Windows 与 Android 客户端通过统一 Gateway 接入自己的服务器。</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="./app/pc.exe"><span class="os-icon">⊞</span><span><b>Windows 下载</b><small>EXE 安装包</small></span></a>
-          <a class="btn btn-glass" href="./app/anzhuo.apk"><span class="os-icon">◉</span><span><b>Android 下载</b><small>APK 安装包</small></span></a>
+          <a class="btn btn-primary" href="./app/pc.exe"><span class="os-icon">⊞</span><span><b data-i18n="download.windows">Windows 下载</b><small data-i18n="download.exe">EXE 安装包</small></span></a>
+          <a class="btn btn-glass" href="./app/anzhuo.apk"><span class="os-icon">◉</span><span><b data-i18n="download.android">Android 下载</b><small data-i18n="download.apk">APK 安装包</small></span></a>
         </div>
         <div class="hero-meta">
-          <span><b>v3.0.9</b> 当前客户端</span>
-          <span><b>Self-hosted</b> 私有部署</span>
-          <span><b>HTTPS / WSS</b> 正式环境</span>
+          <span><b>v3.0.9</b> <span data-i18n="hero.currentClient">当前客户端</span></span>
+          <span><b>Self-hosted</b> <span data-i18n="hero.privateDeploy">私有部署</span></span>
+          <span><b>HTTPS / WSS</b> <span data-i18n="hero.production">正式环境</span></span>
         </div>
       </div>
 
@@ -60,56 +92,56 @@
         <div class="hero-orbit orbit-two"></div>
         <div class="shot shot-hero carousel" data-carousel data-autoplay="5200">
           <div class="carousel-track">
-            <figure class="carousel-slide"><img src="./assets/images/hero-1.png" alt="HuLa Windows 主界面截图 1" /></figure>
-            <figure class="carousel-slide"><img src="./assets/images/hero-2.png" alt="HuLa Windows 主界面截图 2" /></figure>
-            <figure class="carousel-slide"><img src="./assets/images/hero-3.png" alt="HuLa Windows 主界面截图 3" /></figure>
+            <figure class="carousel-slide"><img src="./assets/images/hero-1.png" data-i18n-alt="alt.hero1" alt="九流 Chat Windows 主界面截图 1" /></figure>
+            <figure class="carousel-slide"><img src="./assets/images/hero-2.png" data-i18n-alt="alt.hero2" alt="九流 Chat Windows 主界面截图 2" /></figure>
+            <figure class="carousel-slide"><img src="./assets/images/hero-3.png" data-i18n-alt="alt.hero3" alt="九流 Chat Windows 主界面截图 3" /></figure>
           </div>
           <div class="shot-placeholder">
             <span class="placeholder-badge">MAIN SCREEN · CAROUSEL</span>
-            <strong>这里放 HuLa 真实主界面截图</strong>
-            <p>最多 3 张，建议 16:10 / 16:9 横图</p>
+            <strong data-i18n="placeholder.heroTitle">这里放九流 Chat 真实主界面截图</strong>
+            <p data-i18n="placeholder.heroDesc">最多 3 张，建议 16:10 / 16:9 横图</p>
             <code>assets/images/hero-1.png ~ hero-3.png</code>
           </div>
-          <button class="carousel-arrow prev" type="button" aria-label="上一张">‹</button>
-          <button class="carousel-arrow next" type="button" aria-label="下一张">›</button>
-          <div class="carousel-dots" aria-label="截图切换"></div>
+          <button class="carousel-arrow prev" type="button" data-i18n-aria="carousel.prev" aria-label="上一张">‹</button>
+          <button class="carousel-arrow next" type="button" data-i18n-aria="carousel.next" aria-label="下一张">›</button>
+          <div class="carousel-dots" data-i18n-aria="carousel.switch" aria-label="截图切换"></div>
         </div>
-        <div class="float-note note-a"><span></span> 私有服务器在线</div>
+        <div class="float-note note-a"><span></span><em data-i18n="hero.serverOnline">私有服务器在线</em></div>
         <div class="float-note note-b"><b>Windows</b><small>Desktop client</small></div>
       </div>
     </section>
 
-    <section class="trust-strip shell" aria-label="产品特征">
-      <p>不依赖公共聊天室</p><span></span><p>自己的服务器</p><span></span><p>Windows / Android</p><span></span><p>Gateway 统一入口</p>
+    <section class="trust-strip shell" data-i18n-aria="trust.aria" aria-label="产品特征">
+      <p data-i18n="trust.open">开放表达</p><span></span><p data-i18n="trust.server">自己的服务器</p><span></span><p data-i18n="trust.devices">Windows / Android</p><span></span><p data-i18n="trust.gateway">Gateway 统一入口</p>
     </section>
 
     <section class="feature-stage" id="features">
       <div class="shell split split-a">
         <div class="section-copy narrow">
           <div class="section-kicker">01 · YOUR SERVER</div>
-          <h2>服务器在你手里，<br>聊天也更可控。</h2>
-          <p>不是再做一个公共聊天广场。HuLa 更适合朋友、小团队或私人环境：客户端只连接你配置的服务端，数据路径清楚，部署边界也清楚。</p>
+          <h2 data-i18n="feature1.title">服务器在你手里，<br>聊天也更可控。</h2>
+          <p data-i18n="feature1.desc">不做公共聊天广场。九流 Chat 更适合朋友、小团队或私人环境：客户端只连接你配置的服务端，数据路径清楚，部署边界也清楚。</p>
           <div class="mini-points">
-            <span>自托管</span><span>独立账号体系</span><span>统一 API 入口</span>
+            <span data-i18n="feature1.p1">自托管</span><span data-i18n="feature1.p2">独立账号体系</span><span data-i18n="feature1.p3">统一 API 入口</span>
           </div>
         </div>
         <div class="scene scene-purple">
           <div class="scene-halo"></div>
           <div class="shot shot-wide carousel" data-carousel data-autoplay="6200">
             <div class="carousel-track">
-              <figure class="carousel-slide"><img src="./assets/images/chat-1.png" alt="HuLa 聊天界面截图 1" /></figure>
-              <figure class="carousel-slide"><img src="./assets/images/chat-2.png" alt="HuLa 聊天界面截图 2" /></figure>
-              <figure class="carousel-slide"><img src="./assets/images/chat-3.png" alt="HuLa 聊天界面截图 3" /></figure>
+              <figure class="carousel-slide"><img src="./assets/images/chat-1.png" data-i18n-alt="alt.chat1" alt="九流 Chat 聊天界面截图 1" /></figure>
+              <figure class="carousel-slide"><img src="./assets/images/chat-2.png" data-i18n-alt="alt.chat2" alt="九流 Chat 聊天界面截图 2" /></figure>
+              <figure class="carousel-slide"><img src="./assets/images/chat-3.png" data-i18n-alt="alt.chat3" alt="九流 Chat 聊天界面截图 3" /></figure>
             </div>
             <div class="shot-placeholder">
               <span class="placeholder-badge">CHAT VIEW · CAROUSEL</span>
-              <strong>预留：聊天 / 群聊 / 联系人</strong>
-              <p>同一个位置可轮播展示多张桌面端界面</p>
+              <strong data-i18n="placeholder.chatTitle">预留：聊天 / 群聊 / 联系人</strong>
+              <p data-i18n="placeholder.chatDesc">同一个位置可轮播展示多张桌面端界面</p>
               <code>assets/images/chat-1.png ~ chat-3.png</code>
             </div>
-            <button class="carousel-arrow prev" type="button" aria-label="上一张">‹</button>
-            <button class="carousel-arrow next" type="button" aria-label="下一张">›</button>
-            <div class="carousel-dots" aria-label="截图切换"></div>
+            <button class="carousel-arrow prev" type="button" data-i18n-aria="carousel.prev" aria-label="上一张">‹</button>
+            <button class="carousel-arrow next" type="button" data-i18n-aria="carousel.next" aria-label="下一张">›</button>
+            <div class="carousel-dots" data-i18n-aria="carousel.switch" aria-label="截图切换"></div>
           </div>
         </div>
       </div>
@@ -121,26 +153,26 @@
           <div class="phone-ring"></div>
           <div class="shot shot-phone carousel" data-carousel data-autoplay="5600">
             <div class="carousel-track">
-              <figure class="carousel-slide"><img src="./assets/images/mobile-1.png" alt="HuLa Android 客户端截图 1" /></figure>
-              <figure class="carousel-slide"><img src="./assets/images/mobile-2.png" alt="HuLa Android 客户端截图 2" /></figure>
-              <figure class="carousel-slide"><img src="./assets/images/mobile-3.png" alt="HuLa Android 客户端截图 3" /></figure>
+              <figure class="carousel-slide"><img src="./assets/images/mobile-1.png" data-i18n-alt="alt.mobile1" alt="九流 Chat Android 客户端截图 1" /></figure>
+              <figure class="carousel-slide"><img src="./assets/images/mobile-2.png" data-i18n-alt="alt.mobile2" alt="九流 Chat Android 客户端截图 2" /></figure>
+              <figure class="carousel-slide"><img src="./assets/images/mobile-3.png" data-i18n-alt="alt.mobile3" alt="九流 Chat Android 客户端截图 3" /></figure>
             </div>
             <div class="shot-placeholder">
               <span class="placeholder-badge">MOBILE · CAROUSEL</span>
-              <strong>预留：Android 客户端</strong>
-              <p>最多 3 张，建议 9:19.5 手机竖屏截图</p>
+              <strong data-i18n="placeholder.mobileTitle">预留：Android 客户端</strong>
+              <p data-i18n="placeholder.mobileDesc">最多 3 张，建议 9:19.5 手机竖屏截图</p>
               <code>mobile-1.png ~ mobile-3.png</code>
             </div>
-            <button class="carousel-arrow prev" type="button" aria-label="上一张">‹</button>
-            <button class="carousel-arrow next" type="button" aria-label="下一张">›</button>
-            <div class="carousel-dots" aria-label="截图切换"></div>
+            <button class="carousel-arrow prev" type="button" data-i18n-aria="carousel.prev" aria-label="上一张">‹</button>
+            <button class="carousel-arrow next" type="button" data-i18n-aria="carousel.next" aria-label="下一张">›</button>
+            <div class="carousel-dots" data-i18n-aria="carousel.switch" aria-label="截图切换"></div>
           </div>
         </div>
         <div class="section-copy">
           <div class="section-kicker teal">02 · MULTI-DEVICE</div>
-          <h2>桌面和手机，<br>保持同一套体验。</h2>
-          <p>Windows 负责长时间聊天与文件处理，Android 负责随身使用。官网只展示真正存在的客户端，不为尚未发布的平台堆一排灰色卡片。</p>
-          <a class="text-link" href="#download">查看可下载版本 <span>→</span></a>
+          <h2 data-i18n="feature2.title">桌面和手机，<br>保持同一套体验。</h2>
+          <p data-i18n="feature2.desc">Windows 负责长时间聊天与文件处理，Android 负责随身使用。官网只展示真正存在的客户端，不为尚未发布的平台堆一排灰色卡片。</p>
+          <a class="text-link" href="#download"><span data-i18n="feature2.link">查看可下载版本</span> <b>→</b></a>
         </div>
       </div>
     </section>
@@ -149,24 +181,24 @@
       <div class="shell interface-grid">
         <div class="interface-copy">
           <div class="section-kicker">03 · SIMPLE UI</div>
-          <h2>界面本身，<br>就是官网最好的视觉素材。</h2>
-          <p>真实截图会成为页面主要的色彩来源。轮播切换不同界面，同时保留轻微环境光，不再用纯色卡片硬撑视觉。</p>
+          <h2 data-i18n="feature3.title">界面本身，<br>就是官网最好的视觉素材。</h2>
+          <p data-i18n="feature3.desc">真实截图会成为页面主要的色彩来源。轮播切换不同界面，同时保留轻微环境光，让产品自己成为视觉主体。</p>
         </div>
         <div class="shot shot-settings carousel" data-carousel data-autoplay="6800">
           <div class="carousel-track">
-            <figure class="carousel-slide"><img src="./assets/images/detail-1.png" alt="HuLa 细节页面截图 1" /></figure>
-            <figure class="carousel-slide"><img src="./assets/images/detail-2.png" alt="HuLa 细节页面截图 2" /></figure>
-            <figure class="carousel-slide"><img src="./assets/images/detail-3.png" alt="HuLa 细节页面截图 3" /></figure>
+            <figure class="carousel-slide"><img src="./assets/images/detail-1.png" data-i18n-alt="alt.detail1" alt="九流 Chat 细节页面截图 1" /></figure>
+            <figure class="carousel-slide"><img src="./assets/images/detail-2.png" data-i18n-alt="alt.detail2" alt="九流 Chat 细节页面截图 2" /></figure>
+            <figure class="carousel-slide"><img src="./assets/images/detail-3.png" data-i18n-alt="alt.detail3" alt="九流 Chat 细节页面截图 3" /></figure>
           </div>
           <div class="shot-placeholder">
             <span class="placeholder-badge">DETAIL · CAROUSEL</span>
-            <strong>预留：设置 / 文件 / 好友等界面</strong>
-            <p>这里适合展示第二组横向软件截图</p>
+            <strong data-i18n="placeholder.detailTitle">预留：设置 / 文件 / 好友等界面</strong>
+            <p data-i18n="placeholder.detailDesc">这里适合展示第二组横向软件截图</p>
             <code>detail-1.png ~ detail-3.png</code>
           </div>
-          <button class="carousel-arrow prev" type="button" aria-label="上一张">‹</button>
-          <button class="carousel-arrow next" type="button" aria-label="下一张">›</button>
-          <div class="carousel-dots" aria-label="截图切换"></div>
+          <button class="carousel-arrow prev" type="button" data-i18n-aria="carousel.prev" aria-label="上一张">‹</button>
+          <button class="carousel-arrow next" type="button" data-i18n-aria="carousel.next" aria-label="下一张">›</button>
+          <div class="carousel-dots" data-i18n-aria="carousel.switch" aria-label="截图切换"></div>
         </div>
       </div>
     </section>
@@ -175,30 +207,30 @@
       <div class="download-head">
         <div>
           <div class="section-kicker">DOWNLOAD</div>
-          <h2>选择你的客户端</h2>
+          <h2 data-i18n="download.title">选择你的客户端</h2>
         </div>
-        <p>直接下载，不绕到复杂的发布页面。正式上线后可在这里补充版本号、文件大小和更新日期。</p>
+        <p data-i18n="download.desc">直接下载，不绕到复杂的发布页面。正式上线后可在这里补充版本号、文件大小和更新日期。</p>
       </div>
 
       <div class="download-grid">
         <article class="download-card featured">
           <div class="card-glow"></div>
           <div class="platform-icon windows">⊞</div>
-          <div class="platform-copy"><span>WINDOWS</span><h3>Windows 客户端</h3><p>推荐 · 适用于日常桌面使用</p></div>
+          <div class="platform-copy"><span>WINDOWS</span><h3 data-i18n="download.windowsClient">Windows 客户端</h3><p data-i18n="download.windowsDesc">推荐 · 适用于日常桌面使用</p></div>
           <div class="download-buttons">
-            <a href="./app/pc.exe">下载 EXE <b>↘</b></a>
-            <a class="secondary" href="./app/pc.msi">下载 MSI</a>
+            <a href="./app/pc.exe"><span data-i18n="download.exeButton">下载 EXE</span> <b>↘</b></a>
+            <a class="secondary" href="./app/pc.msi" data-i18n="download.msiButton">下载 MSI</a>
           </div>
         </article>
 
         <article class="download-card android-card">
           <div class="platform-icon android">●</div>
-          <div class="platform-copy"><span>ANDROID</span><h3>Android 客户端</h3><p>APK · 手机端安装包</p></div>
-          <div class="download-buttons"><a href="./app/anzhuo.apk">下载 APK <b>↘</b></a></div>
+          <div class="platform-copy"><span>ANDROID</span><h3 data-i18n="download.androidClient">Android 客户端</h3><p data-i18n="download.androidDesc">APK · 手机端安装包</p></div>
+          <div class="download-buttons"><a href="./app/anzhuo.apk"><span data-i18n="download.apkButton">下载 APK</span> <b>↘</b></a></div>
         </article>
 
         <article class="download-card muted-card">
-          <div class="platform-copy"><span>COMING LATER</span><h3>更多平台</h3><p>macOS、Linux、iOS 等平台待后续确认后再展示下载入口。</p></div>
+          <div class="platform-copy"><span>COMING LATER</span><h3 data-i18n="download.more">更多平台</h3><p data-i18n="download.moreDesc">macOS、Linux、iOS 等平台待后续确认后再展示下载入口。</p></div>
           <div class="coming-tags"><span>macOS</span><span>Linux</span><span>iOS</span></div>
         </article>
       </div>
@@ -208,10 +240,10 @@
       <div class="shell about-inner">
         <div>
           <div class="section-kicker teal">PRIVATE BY DESIGN</div>
-          <h2>一个入口，一套服务，<br>给自己的聊天空间。</h2>
+          <h2 data-i18n="about.title">开放表达，私密连接，<br>把聊天留在自己的圈子里。</h2>
         </div>
         <div class="about-copy">
-          <p>客户端通过 <strong>chat-api.jiuliu.org</strong> 接入 Gateway，官网与管理后台使用独立域名。公网只暴露需要的 Web 入口，数据库与基础组件留在服务器内部。</p>
+          <p data-i18n="about.desc">客户端通过 <strong>chat-api.jiuliu.org</strong> 接入 Gateway，官网与管理后台使用独立域名。公网只暴露需要的 Web 入口，数据库与基础组件留在服务器内部。</p>
           <div class="domain-row"><span>chat.jiuliu.org</span><span>chat-api.jiuliu.org</span><span>chat-admin.jiuliu.org</span></div>
         </div>
       </div>
@@ -219,9 +251,9 @@
   </main>
 
   <footer class="site-footer shell">
-    <a class="brand footer-brand" href="#top"><span class="brand-mark">H</span><span class="brand-copy"><strong>HuLa</strong><small>Private Messenger</small></span></a>
-    <p>HuLa 私有聊天客户端下载站</p>
-    <div><a href="#top">首页</a><a href="#download">下载</a><a href="#about">关于</a></div>
+    <a class="brand footer-brand" href="#top"><span class="brand-mark">九</span><span class="brand-copy"><strong data-i18n="brand.name">九流 Chat</strong><small data-i18n="brand.sub">PRIVATE MESSENGER</small></span></a>
+    <p data-i18n="footer.text">九流 Chat 私有聊天客户端下载站</p>
+    <div><a href="#top" data-i18n="nav.home">首页</a><a href="#download" data-i18n="nav.download">下载</a><a href="#about" data-i18n="nav.about">关于</a></div>
   </footer>
 
   <script src="./assets/js/main.js"></script>
