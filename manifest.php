@@ -62,10 +62,6 @@ $appExts = array('exe','msi','msix','apk','aab','dmg','pkg','deb','rpm','appimag
 $main1 = scan_public_folder($root, 'main1', $imageExts);
 $main2 = scan_public_folder($root, 'main2', $imageExts);
 $main3 = scan_public_folder($root, 'main3', $imageExts);
-// Be tolerant of the common typo requested during setup: /miain3.
-if (!$main3 && is_dir($root . DIRECTORY_SEPARATOR . 'miain3')) {
-    $main3 = scan_public_folder($root, 'miain3', $imageExts);
-}
 $main4 = scan_public_folder($root, 'main4', $imageExts);
 
 $icons = scan_public_folder($root, 'ico', $iconExts);
