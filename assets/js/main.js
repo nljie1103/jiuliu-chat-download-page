@@ -6,12 +6,7 @@
   const themeToggle = document.getElementById('theme-toggle');
   const langToggle = document.getElementById('lang-toggle');
   const langLabel = document.getElementById('lang-label');
-  document.querySelectorAll('[data-brand-logo]').forEach((img) => {
-    const wrap = img.closest('.brand-logo-wrap');
-    const markMissing = () => wrap?.classList.add('is-missing');
-    if (img.complete && !img.naturalWidth) markMissing();
-    else img.addEventListener('error', markMissing, { once: true });
-  });
+  let assetManifest = null;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const messages = {
@@ -34,14 +29,18 @@
       'feature2.link': '查看可下载版本',
       'feature3.title': '界面本身，<br>就是官网最好的视觉素材。',
       'feature3.desc': '真实截图会成为页面主要的色彩来源。轮播切换不同界面，同时保留轻微环境光，让产品自己成为视觉主体。',
-      'placeholder.heroTitle': '这里放九流 Chat 真实主界面截图', 'placeholder.heroDesc': '最多 3 张，建议 16:10 / 16:9 横图',
-      'placeholder.chatTitle': '预留：聊天 / 群聊 / 联系人', 'placeholder.chatDesc': '同一个位置可轮播展示多张桌面端界面',
-      'placeholder.mobileTitle': '预留：Android 客户端', 'placeholder.mobileDesc': '最多 3 张，建议 9:19.5 手机竖屏截图',
-      'placeholder.detailTitle': '预留：设置 / 文件 / 好友等界面', 'placeholder.detailDesc': '这里适合展示第二组横向软件截图',
+      'placeholder.heroTitle': '这里放九流 Chat 真实主界面截图', 'placeholder.heroDesc': '自动读取 /main1 · 数量与尺寸不限',
+      'placeholder.chatTitle': '预留：聊天 / 群聊 / 联系人', 'placeholder.chatDesc': '自动读取 /main2 · 按修改时间稳定排序',
+      'placeholder.mobileTitle': '预留：Android 客户端', 'placeholder.mobileDesc': '自动读取 /main3 · 任意数量与尺寸',
+      'placeholder.detailTitle': '预留：设置 / 文件 / 好友等界面', 'placeholder.detailDesc': '自动读取 /main4 · 任意数量与尺寸',
       'download.title': '选择你的客户端', 'download.desc': '直接下载，不绕到复杂的发布页面。正式上线后可在这里补充版本号、文件大小和更新日期。',
       'download.windowsClient': 'Windows 客户端', 'download.windowsDesc': '推荐 · 适用于日常桌面使用', 'download.exeButton': '下载 EXE', 'download.msiButton': '下载 MSI',
       'download.androidClient': 'Android 客户端', 'download.androidDesc': 'APK · 手机端安装包', 'download.apkButton': '下载 APK',
       'download.more': '更多平台', 'download.moreDesc': 'macOS、Linux、iOS 等平台待后续确认后再展示下载入口。',
+      'download.scanning': '正在读取安装包…', 'download.scanningDesc': '自动扫描 /app，并为每种后缀选择修改时间最新的文件。',
+      'download.none': '暂未检测到安装包', 'download.noneDesc': '把客户端文件放进 /app 后，下载入口会自动出现。',
+      'download.error': '资源目录读取失败', 'download.errorDesc': '请确认网站启用了 PHP，并且 manifest.php 可以正常访问。',
+      'download.autoLatest': '每种格式自动使用最新文件', 'download.unavailable': '暂未提供',
       'homeAbout.title': '不是公共广场，<br>而是自己的聊天空间。',
       'homeAbout.desc': '九流 Chat 希望把开放表达、私人关系和自主选择放在一起：少一点公共流量的噪音，多一点朋友之间真正想说的话。',
       'homeAbout.aboutLink': '了解九流 Chat', 'homeAbout.privacyLink': '查看隐私政策',
@@ -96,14 +95,18 @@
       'feature2.link': 'See available downloads',
       'feature3.title': 'The product itself<br>should lead the visuals.',
       'feature3.desc': 'Real screenshots provide the main color and character of the page. Carousels show different views while subtle ambient light keeps the product in focus.',
-      'placeholder.heroTitle': 'Place real JiuLiu Chat screenshots here', 'placeholder.heroDesc': 'Up to 3 images · 16:10 or 16:9 recommended',
-      'placeholder.chatTitle': 'Reserved: chats / groups / contacts', 'placeholder.chatDesc': 'Cycle through multiple desktop screens in one place',
-      'placeholder.mobileTitle': 'Reserved: Android client', 'placeholder.mobileDesc': 'Up to 3 portrait screenshots · 9:19.5 recommended',
-      'placeholder.detailTitle': 'Reserved: settings / files / contacts', 'placeholder.detailDesc': 'Use this carousel for a second set of desktop screenshots',
+      'placeholder.heroTitle': 'Place real JiuLiu Chat screenshots here', 'placeholder.heroDesc': 'Auto-load /main1 · unlimited count and dimensions',
+      'placeholder.chatTitle': 'Reserved: chats / groups / contacts', 'placeholder.chatDesc': 'Auto-load /main2 · stable modification-time order',
+      'placeholder.mobileTitle': 'Reserved: Android client', 'placeholder.mobileDesc': 'Auto-load /main3 · unlimited count and dimensions',
+      'placeholder.detailTitle': 'Reserved: settings / files / contacts', 'placeholder.detailDesc': 'Auto-load /main4 · unlimited count and dimensions',
       'download.title': 'Choose your client', 'download.desc': 'Download directly without going through a complex release page. Version, file size and update date can be added here when the site goes live.',
       'download.windowsClient': 'Windows client', 'download.windowsDesc': 'Recommended · for everyday desktop use', 'download.exeButton': 'Download EXE', 'download.msiButton': 'Download MSI',
       'download.androidClient': 'Android client', 'download.androidDesc': 'APK · mobile package', 'download.apkButton': 'Download APK',
       'download.more': 'More platforms', 'download.moreDesc': 'macOS, Linux and iOS downloads can be added after those clients are confirmed.',
+      'download.scanning': 'Scanning installers…', 'download.scanningDesc': 'The site scans /app and selects the newest file for each suffix.',
+      'download.none': 'No installers detected yet', 'download.noneDesc': 'Place client packages in /app and download entries will appear automatically.',
+      'download.error': 'Could not read public assets', 'download.errorDesc': 'Make sure PHP is enabled and manifest.php is reachable.',
+      'download.autoLatest': 'Newest file per format is selected automatically', 'download.unavailable': 'Not available yet',
       'homeAbout.title': 'Not a public plaza.<br>Your own chat space.',
       'homeAbout.desc': 'JiuLiu Chat brings open expression, private relationships and personal choice together: less noise from public traffic, more of what friends actually want to say.',
       'homeAbout.aboutLink': 'About JiuLiu Chat', 'homeAbout.privacyLink': 'Privacy policy',
@@ -189,6 +192,11 @@
     }
     applyTheme(root.dataset.theme || 'dark');
     updateCarouselDotLabels();
+    updateDynamicImageAlts();
+    if (assetManifest) {
+      renderDownloads(assetManifest);
+      updateHeroDownloads(assetManifest);
+    }
   };
 
   themeToggle?.addEventListener('click', () => {
@@ -206,62 +214,101 @@
   };
   setInterval(refreshAutoTheme, 60 * 1000);
 
-  // ---------- screenshot carousels ----------
+  // ---------- automatic public assets + screenshot carousels ----------
   const carouselStates = [];
+  const galleryNames = {
+    'zh-CN': { main1: '九流 Chat 主界面截图', main2: '九流 Chat 聊天界面截图', main3: '九流 Chat Android 客户端截图', main4: '九流 Chat 细节界面截图' },
+    en: { main1: 'JiuLiu Chat main screen', main2: 'JiuLiu Chat chat screen', main3: 'JiuLiu Chat Android screen', main4: 'JiuLiu Chat detail screen' }
+  };
 
-  document.querySelectorAll('[data-carousel]').forEach((carousel) => {
+  function updateDynamicImageAlts() {
+    const labels = galleryNames[getCurrentLang()] || galleryNames['zh-CN'];
+    document.querySelectorAll('img[data-gallery-image]').forEach((img) => {
+      const key = img.dataset.galleryImage;
+      const n = Number(img.dataset.imageIndex || 0) + 1;
+      img.alt = `${labels[key] || 'Screenshot'} ${n}`;
+    });
+  }
+
+  function applyBrandLogo(item) {
+    document.querySelectorAll('[data-brand-logo]').forEach((img) => {
+      const wrap = img.closest('.brand-logo-wrap');
+      if (!item?.url) {
+        wrap?.classList.add('is-missing');
+        img.removeAttribute('src');
+        return;
+      }
+      img.onload = () => wrap?.classList.remove('is-missing');
+      img.onerror = () => wrap?.classList.add('is-missing');
+      img.src = item.url;
+    });
+  }
+
+  function applyFavicon(item) {
+    const link = document.getElementById('dynamic-favicon');
+    if (!link || !item?.url) return;
+    link.href = item.url;
+    const ext = String(item.ext || '').toLowerCase();
+    const types = { ico: 'image/x-icon', png: 'image/png', svg: 'image/svg+xml', webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg' };
+    if (types[ext]) link.type = types[ext];
+  }
+
+  function populateGallery(key, items) {
+    const track = document.querySelector(`[data-gallery="${key}"]`);
+    if (!track) return;
+    track.innerHTML = '';
+    (items || []).forEach((item, index) => {
+      const figure = document.createElement('figure');
+      figure.className = 'carousel-slide';
+      const img = document.createElement('img');
+      img.src = item.url;
+      img.dataset.galleryImage = key;
+      img.dataset.imageIndex = String(index);
+      img.decoding = 'async';
+      if (index > 0) img.loading = 'lazy';
+      img.addEventListener('error', () => figure.classList.add('is-invalid'), { once: true });
+      figure.appendChild(img);
+      track.appendChild(figure);
+    });
+  }
+
+  function initCarousel(carousel) {
+    if (!carousel || carousel.dataset.carouselReady === '1') return;
+    carousel.dataset.carouselReady = '1';
     const slides = [...carousel.querySelectorAll('.carousel-slide')];
     const dotsWrap = carousel.querySelector('.carousel-dots');
     const prev = carousel.querySelector('.carousel-arrow.prev');
     const next = carousel.querySelector('.carousel-arrow.next');
-    let validSlides = [];
+    if (!slides.length || !dotsWrap) return;
+
+    carousel.classList.add('has-images');
+    if (slides.length === 1) carousel.classList.add('single');
     let index = 0;
     let timer = null;
-    let initialized = false;
+
+    dotsWrap.innerHTML = '';
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'carousel-dot';
+      dot.type = 'button';
+      dot.addEventListener('click', () => go(i, true));
+      dotsWrap.appendChild(dot);
+    });
 
     const updateDots = () => {
-      [...dotsWrap.children].forEach((dot, i) => {
-        dot.setAttribute('aria-label', t('carousel.view').replace('{n}', String(i + 1)));
-      });
+      [...dotsWrap.children].forEach((dot, i) => dot.setAttribute('aria-label', t('carousel.view').replace('{n}', String(i + 1))));
     };
-
-    const finalize = () => {
-      if (initialized) return;
-      const pending = slides.some((slide) => slide.dataset.state === 'pending');
-      if (pending) return;
-      initialized = true;
-      validSlides = slides.filter((slide) => slide.dataset.state === 'ok');
-      if (!validSlides.length) return;
-
-      carousel.classList.add('has-images');
-      if (validSlides.length === 1) carousel.classList.add('single');
-      dotsWrap.innerHTML = '';
-      validSlides.forEach((_, i) => {
-        const dot = document.createElement('button');
-        dot.className = 'carousel-dot';
-        dot.type = 'button';
-        dot.addEventListener('click', () => go(i, true));
-        dotsWrap.appendChild(dot);
-      });
-      updateDots();
-      go(0, false);
-      start();
-    };
-
     const go = (nextIndex, manual = false) => {
-      if (!validSlides.length) return;
-      index = (nextIndex + validSlides.length) % validSlides.length;
-      validSlides.forEach((slide, i) => slide.classList.toggle('is-active', i === index));
+      index = (nextIndex + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle('is-active', i === index));
       [...dotsWrap.children].forEach((dot, i) => dot.classList.toggle('is-active', i === index));
       if (manual) restart();
     };
-
     const stop = () => { if (timer) clearInterval(timer); timer = null; };
     const start = () => {
       stop();
-      if (reduceMotion || validSlides.length < 2) return;
-      const delay = Number(carousel.dataset.autoplay || 6000);
-      timer = setInterval(() => go(index + 1), delay);
+      if (reduceMotion || slides.length < 2) return;
+      timer = setInterval(() => go(index + 1), Number(carousel.dataset.autoplay || 6000));
     };
     const restart = () => { stop(); start(); };
 
@@ -269,34 +316,160 @@
     next?.addEventListener('click', () => go(index + 1, true));
     carousel.addEventListener('mouseenter', stop);
     carousel.addEventListener('mouseleave', start);
-
     let startX = null;
     carousel.addEventListener('pointerdown', (e) => { startX = e.clientX; });
     carousel.addEventListener('pointerup', (e) => {
-      if (startX == null || validSlides.length < 2) return;
+      if (startX == null || slides.length < 2) return;
       const dx = e.clientX - startX;
       if (Math.abs(dx) > 45) go(index + (dx < 0 ? 1 : -1), true);
       startX = null;
     });
 
-    slides.forEach((slide) => {
-      slide.dataset.state = 'pending';
-      const img = slide.querySelector('img');
-      if (!img) { slide.dataset.state = 'bad'; finalize(); return; }
-      const success = () => { slide.dataset.state = 'ok'; finalize(); };
-      const failure = () => { slide.dataset.state = 'bad'; slide.classList.add('is-invalid'); finalize(); };
-      if (img.complete) img.naturalWidth > 0 ? success() : failure();
-      else {
-        img.addEventListener('load', success, { once: true });
-        img.addEventListener('error', failure, { once: true });
-      }
-    });
-
     carouselStates.push({ updateDots });
-  });
+    updateDots();
+    go(0, false);
+    start();
+  }
 
   function updateCarouselDotLabels() {
     carouselStates.forEach((state) => state.updateDots());
+  }
+
+  const platformDefs = [
+    { key: 'windows', label: 'Windows', exts: ['exe','msi','msix'], icon: '⊞', iconClass: 'windows' },
+    { key: 'android', label: 'Android', exts: ['apk','aab'], icon: '●', iconClass: 'android' },
+    { key: 'macos', label: 'macOS', exts: ['dmg','pkg'], icon: '◆', iconClass: 'macos' },
+    { key: 'linux', label: 'Linux', exts: ['appimage','deb','rpm','tar.gz','tar.xz','tar.bz2'], icon: '⌘', iconClass: 'linux' },
+    { key: 'ios', label: 'iOS', exts: ['ipa'], icon: '◈', iconClass: 'ios' },
+    { key: 'other', label: 'Other', exts: ['zip'], icon: '↓', iconClass: 'other' }
+  ];
+
+  function humanSize(bytes) {
+    const n = Number(bytes || 0);
+    if (!n) return '';
+    const units = ['B','KB','MB','GB'];
+    let value = n, unit = 0;
+    while (value >= 1024 && unit < units.length - 1) { value /= 1024; unit++; }
+    return `${value >= 100 || unit === 0 ? value.toFixed(0) : value.toFixed(1)} ${units[unit]}`;
+  }
+
+  function localDate(ts) {
+    if (!ts) return '';
+    try {
+      return new Intl.DateTimeFormat(getCurrentLang() === 'zh-CN' ? 'zh-CN' : 'en', { year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date(ts * 1000));
+    } catch (_) { return ''; }
+  }
+
+  function platformText(key) {
+    const zh = getCurrentLang() === 'zh-CN';
+    const map = {
+      windows: zh ? ['Windows 客户端','桌面端安装包'] : ['Windows client','Desktop installers'],
+      android: zh ? ['Android 客户端','手机端安装包'] : ['Android client','Mobile packages'],
+      macos: zh ? ['macOS 客户端','Mac 安装包'] : ['macOS client','Mac installers'],
+      linux: zh ? ['Linux 客户端','Linux 安装包'] : ['Linux client','Linux packages'],
+      ios: zh ? ['iOS 客户端','iOS 安装包'] : ['iOS client','iOS package'],
+      other: zh ? ['其他下载','通用归档文件'] : ['Other downloads','Generic archives']
+    };
+    return map[key] || map.other;
+  }
+
+  function groupApps(apps) {
+    const remaining = [...(apps || [])];
+    return platformDefs.map((def) => {
+      const items = def.exts.map((ext) => remaining.find((item) => String(item.ext).toLowerCase() === ext)).filter(Boolean);
+      return { ...def, items };
+    }).filter((group) => group.items.length);
+  }
+
+  function renderDownloads(manifest, failed = false) {
+    const grid = document.querySelector('[data-download-grid]');
+    if (!grid) return;
+    const groups = failed ? [] : groupApps(manifest?.apps || []);
+    grid.innerHTML = '';
+    if (!groups.length) {
+      const article = document.createElement('article');
+      article.className = 'download-card muted-card dynamic-empty';
+      article.innerHTML = `<div class="platform-copy"><span>${failed ? 'MANIFEST ERROR' : 'AUTO DISCOVERY'}</span><h3>${failed ? t('download.error') : t('download.none')}</h3><p>${failed ? t('download.errorDesc') : t('download.noneDesc')}</p></div>`;
+      grid.appendChild(article);
+      return;
+    }
+
+    groups.forEach((group) => {
+      const [title, desc] = platformText(group.key);
+      const article = document.createElement('article');
+      article.className = `download-card dynamic-card ${group.key === 'windows' ? 'featured' : ''}`;
+      const icon = document.createElement('div');
+      icon.className = `platform-icon ${group.iconClass}`;
+      icon.textContent = group.icon;
+      const copy = document.createElement('div');
+      copy.className = 'platform-copy';
+      copy.innerHTML = `<span>${group.label.toUpperCase()}</span><h3>${title}</h3><p>${desc} · ${t('download.autoLatest')}</p>`;
+      const buttons = document.createElement('div');
+      buttons.className = 'download-buttons';
+      group.items.forEach((item, i) => {
+        const a = document.createElement('a');
+        a.href = item.url;
+        a.setAttribute('download', item.name);
+        if (i > 0) a.classList.add('secondary');
+        a.title = item.name;
+        const meta = [humanSize(item.size), localDate(item.mtime)].filter(Boolean).join(' · ');
+        a.innerHTML = `<span>${String(item.ext).toUpperCase()}</span>${meta ? `<small>${meta}</small>` : ''}<b>↘</b>`;
+        buttons.appendChild(a);
+      });
+      article.append(icon, copy, buttons);
+      grid.appendChild(article);
+    });
+  }
+
+  function newestForExts(manifest, exts) {
+    const apps = manifest?.apps || [];
+    for (const ext of exts) {
+      const found = apps.find((item) => String(item.ext).toLowerCase() === ext);
+      if (found) return found;
+    }
+    return null;
+  }
+
+  function updateHeroDownloads(manifest) {
+    const targets = {
+      windows: newestForExts(manifest, ['exe','msi','msix']),
+      android: newestForExts(manifest, ['apk','aab'])
+    };
+    document.querySelectorAll('[data-primary-download]').forEach((a) => {
+      const item = targets[a.dataset.primaryDownload];
+      const small = a.querySelector('small');
+      if (item) {
+        a.href = item.url;
+        a.setAttribute('download', item.name);
+        a.classList.remove('is-unavailable');
+        if (small) small.textContent = `${String(item.ext).toUpperCase()}${humanSize(item.size) ? ' · ' + humanSize(item.size) : ''}`;
+      } else {
+        a.href = '#download';
+        a.removeAttribute('download');
+        a.classList.add('is-unavailable');
+        if (small) small.textContent = t('download.unavailable');
+      }
+    });
+  }
+
+  async function loadAssetManifest() {
+    try {
+      const response = await fetch('./manifest.php', { cache: 'no-store', headers: { 'Accept': 'application/json' } });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      assetManifest = await response.json();
+      applyFavicon(assetManifest.favicon);
+      applyBrandLogo(assetManifest.logo);
+      for (const key of ['main1','main2','main3','main4']) populateGallery(key, assetManifest.galleries?.[key] || []);
+      updateDynamicImageAlts();
+      document.querySelectorAll('[data-carousel]').forEach(initCarousel);
+      renderDownloads(assetManifest);
+      updateHeroDownloads(assetManifest);
+    } catch (error) {
+      console.warn('[JiuLiu Chat] manifest.php unavailable:', error);
+      applyBrandLogo(null);
+      renderDownloads(null, true);
+      updateHeroDownloads(null);
+    }
   }
 
   // ---------- active nav ----------
@@ -388,4 +561,5 @@
 
   applyLanguage(root.dataset.lang || 'zh-CN');
   refreshAutoTheme();
+  void loadAssetManifest();
 })();

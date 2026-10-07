@@ -1,14 +1,15 @@
-<!doctype html>
-<html lang="zh-CN" data-theme="dark" data-lang="zh-CN">
+<!DOCTYPE html>
+
+<html data-lang="zh-CN" data-theme="dark" lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#10162b" />
-  <meta name="description" content="九流 Chat 隐私政策。了解官网和聊天服务如何处理必要的信息。" />
-  <title>隐私政策 · 九流 Chat</title>
-  <link rel="icon" href="./assets/images/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" href="./assets/images/favicon.png" />
-  <script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#10162b" name="theme-color"/>
+<meta content="九流 Chat 隐私政策。了解官网和聊天服务如何处理必要的信息。" name="description"/>
+<title>隐私政策 · 九流 Chat</title>
+
+
+<script>
     (() => {
       const themeKey = 'jiuliu-theme';
       const langKey = 'jiuliu-lang';
@@ -29,61 +30,60 @@
       document.documentElement.lang = lang;
     })();
   </script>
-  <link rel="stylesheet" href="./assets/css/style.css" />
+<link href="data:," id="dynamic-favicon" rel="icon"/><link href="./assets/css/style.css" rel="stylesheet"/>
 </head>
 <body data-page="privacy">
-  <canvas id="particle-canvas" aria-hidden="true"></canvas>
-  <div class="page-bg" aria-hidden="true"><span class="aurora aurora-a"></span><span class="aurora aurora-b"></span><span class="aurora aurora-c"></span><span class="aurora aurora-d"></span><span class="light-beam beam-a"></span><span class="light-beam beam-b"></span><span class="grain"></span><span class="mesh"></span></div>
-  <header class="site-header">
-    <div class="nav-wrap">
-      <a class="brand" href="./index.html" data-i18n-aria="brand.homeAria" aria-label="九流 Chat 首页"><span class="brand-logo-wrap"><img class="brand-logo" data-brand-logo src="./assets/images/logo.png" alt="" onerror="this.parentElement.classList.add('is-missing')" /><span class="brand-logo-fallback">九</span></span><span class="brand-copy"><strong data-i18n="brand.name">九流 Chat</strong><small data-i18n="brand.sub">PRIVATE MESSENGER</small></span></a>
-      <nav class="nav-links" data-i18n-aria="nav.aria" aria-label="主导航">
-        <a href="./index.html" data-i18n="nav.home">首页</a>
-        <a href="./index.html#features" data-i18n="nav.product">产品</a>
-        <a href="./index.html#screens" data-i18n="nav.interface">界面</a>
-        <a href="./index.html#download" data-i18n="nav.download">下载</a>
-        <a href="./about.html" data-i18n="nav.about">关于我们</a>
-      </nav>
-      <div class="nav-tools" aria-label="页面设置">
-        <button class="tool-button theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式">
-          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path></svg>
-          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.2 8.2 0 0 1 8.7 3.8 8.6 8.6 0 1 0 20.2 15.3Z"></path></svg>
-        </button>
-        <button class="tool-button lang-toggle" id="lang-toggle" type="button" aria-label="切换语言" title="切换语言">
-          <svg class="icon icon-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
-          <span id="lang-label">中文</span>
-        </button>
-      </div>
-      <a class="nav-download" href="./index.html#download"><span data-i18n="nav.downloadClient">下载客户端</span> <b>↘</b></a>
-    </div>
-  </header>
-  <main class="legal-main shell">
-    <section class="legal-hero">
-      <div class="eyebrow"><i></i><span data-i18n="privacy.eyebrow">PRIVACY POLICY</span></div>
-      <h1 data-i18n="privacy.title">隐私政策</h1>
-      <p data-i18n="privacy.intro">九流 Chat 重视私人交流。本政策说明官方网页和九流 Chat 服务在提供功能时可能处理哪些信息、为什么处理，以及你可以如何管理自己的信息。</p>
-      <div class="legal-meta" data-i18n="privacy.updated">最后更新：2026 年 10 月 7 日</div>
-    </section>
-
-    <div class="privacy-list">
-      <section class="privacy-block"><h2 data-i18n="privacy.scopeTitle">1.</h2><p data-i18n="privacy.scope"></p></section>
-      <section class="privacy-block"><h2 data-i18n="privacy.collectTitle">2.</h2><p data-i18n="privacy.collect"></p></section>
-      <section class="privacy-block"><h2 data-i18n="privacy.useTitle">3.</h2><p data-i18n="privacy.use"></p></section>
-      <section class="privacy-block"><h2 data-i18n="privacy.siteTitle">4.</h2><p data-i18n="privacy.site"></p></section>
-      <section class="privacy-block"><h2 data-i18n="privacy.messageTitle">5.</h2><p data-i18n="privacy.message"></p></section>
-      <section class="privacy-block"><h2 data-i18n="privacy.shareTitle">6.</h2><p data-i18n="privacy.share"></p></section>
-      <section class="privacy-block"><h2 data-i18n="privacy.retentionTitle">7.</h2><p data-i18n="privacy.retention"></p></section>
-      <section class="privacy-block"><h2 data-i18n="privacy.securityTitle">8.</h2><p data-i18n="privacy.security"></p></section>
-      <section class="privacy-block"><h2 data-i18n="privacy.changesTitle">9.</h2><p data-i18n="privacy.changes"></p></section>
-      <section class="privacy-block"><h2 data-i18n="privacy.contactTitle">10.</h2><p data-i18n="privacy.contact"></p></section>
-    </div>
-    <a class="legal-back" href="./index.html"><span>←</span><span data-i18n="privacy.back">返回下载页</span></a>
-  </main>
-  <footer class="site-footer shell">
-    <a class="brand footer-brand" href="./index.html"><span class="brand-logo-wrap"><img class="brand-logo" data-brand-logo src="./assets/images/logo.png" alt="" onerror="this.parentElement.classList.add('is-missing')" /><span class="brand-logo-fallback">九</span></span><span class="brand-copy"><strong data-i18n="brand.name">九流 Chat</strong><small data-i18n="brand.sub">PRIVATE MESSENGER</small></span></a>
-    <p class="copyright" data-i18n="footer.copyright">© 2026 九流 Chat. 保留所有权利。</p>
-    <div class="footer-links"><a href="./index.html" data-i18n="nav.home">首页</a><a href="./index.html#download" data-i18n="nav.download">下载</a><a href="./about.html" data-i18n="footer.about">关于我们</a><a href="./privacy.html" data-i18n="footer.privacy">隐私政策</a></div>
-  </footer>
-  <script src="./assets/js/main.js"></script>
+<canvas aria-hidden="true" id="particle-canvas"></canvas>
+<div aria-hidden="true" class="page-bg"><span class="aurora aurora-a"></span><span class="aurora aurora-b"></span><span class="aurora aurora-c"></span><span class="aurora aurora-d"></span><span class="light-beam beam-a"></span><span class="light-beam beam-b"></span><span class="grain"></span><span class="mesh"></span></div>
+<header class="site-header">
+<div class="nav-wrap">
+<a aria-label="九流 Chat 首页" class="brand" data-i18n-aria="brand.homeAria" href="./index.html"><span class="brand-logo-wrap is-missing"><img alt="" class="brand-logo" data-brand-logo="" onerror="this.parentElement.classList.add('is-missing')"/><span class="brand-logo-fallback">九</span></span><span class="brand-copy"><strong data-i18n="brand.name">九流 Chat</strong><small data-i18n="brand.sub">PRIVATE MESSENGER</small></span></a>
+<nav aria-label="主导航" class="nav-links" data-i18n-aria="nav.aria">
+<a data-i18n="nav.home" href="./index.html">首页</a>
+<a data-i18n="nav.product" href="./index.html#features">产品</a>
+<a data-i18n="nav.interface" href="./index.html#screens">界面</a>
+<a data-i18n="nav.download" href="./index.html#download">下载</a>
+<a data-i18n="nav.about" href="./about.html">关于我们</a>
+</nav>
+<div aria-label="页面设置" class="nav-tools">
+<button aria-label="切换深浅色模式" class="tool-button theme-toggle" id="theme-toggle" title="切换深浅色模式" type="button">
+<svg aria-hidden="true" class="icon icon-sun" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path></svg>
+<svg aria-hidden="true" class="icon icon-moon" viewbox="0 0 24 24"><path d="M20.2 15.3A8.2 8.2 0 0 1 8.7 3.8 8.6 8.6 0 1 0 20.2 15.3Z"></path></svg>
+</button>
+<button aria-label="切换语言" class="tool-button lang-toggle" id="lang-toggle" title="切换语言" type="button">
+<svg aria-hidden="true" class="icon icon-globe" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
+<span id="lang-label">中文</span>
+</button>
+</div>
+<a class="nav-download" href="./index.html#download"><span data-i18n="nav.downloadClient">下载客户端</span> <b>↘</b></a>
+</div>
+</header>
+<main class="legal-main shell">
+<section class="legal-hero">
+<div class="eyebrow"><i></i><span data-i18n="privacy.eyebrow">PRIVACY POLICY</span></div>
+<h1 data-i18n="privacy.title">隐私政策</h1>
+<p data-i18n="privacy.intro">九流 Chat 重视私人交流。本政策说明官方网页和九流 Chat 服务在提供功能时可能处理哪些信息、为什么处理，以及你可以如何管理自己的信息。</p>
+<div class="legal-meta" data-i18n="privacy.updated">最后更新：2026 年 10 月 7 日</div>
+</section>
+<div class="privacy-list">
+<section class="privacy-block"><h2 data-i18n="privacy.scopeTitle">1.</h2><p data-i18n="privacy.scope"></p></section>
+<section class="privacy-block"><h2 data-i18n="privacy.collectTitle">2.</h2><p data-i18n="privacy.collect"></p></section>
+<section class="privacy-block"><h2 data-i18n="privacy.useTitle">3.</h2><p data-i18n="privacy.use"></p></section>
+<section class="privacy-block"><h2 data-i18n="privacy.siteTitle">4.</h2><p data-i18n="privacy.site"></p></section>
+<section class="privacy-block"><h2 data-i18n="privacy.messageTitle">5.</h2><p data-i18n="privacy.message"></p></section>
+<section class="privacy-block"><h2 data-i18n="privacy.shareTitle">6.</h2><p data-i18n="privacy.share"></p></section>
+<section class="privacy-block"><h2 data-i18n="privacy.retentionTitle">7.</h2><p data-i18n="privacy.retention"></p></section>
+<section class="privacy-block"><h2 data-i18n="privacy.securityTitle">8.</h2><p data-i18n="privacy.security"></p></section>
+<section class="privacy-block"><h2 data-i18n="privacy.changesTitle">9.</h2><p data-i18n="privacy.changes"></p></section>
+<section class="privacy-block"><h2 data-i18n="privacy.contactTitle">10.</h2><p data-i18n="privacy.contact"></p></section>
+</div>
+<a class="legal-back" href="./index.html"><span>←</span><span data-i18n="privacy.back">返回下载页</span></a>
+</main>
+<footer class="site-footer shell">
+<a class="brand footer-brand" href="./index.html"><span class="brand-logo-wrap is-missing"><img alt="" class="brand-logo" data-brand-logo="" onerror="this.parentElement.classList.add('is-missing')"/><span class="brand-logo-fallback">九</span></span><span class="brand-copy"><strong data-i18n="brand.name">九流 Chat</strong><small data-i18n="brand.sub">PRIVATE MESSENGER</small></span></a>
+<p class="copyright" data-i18n="footer.copyright">© 2026 九流 Chat. 保留所有权利。</p>
+<div class="footer-links"><a data-i18n="nav.home" href="./index.html">首页</a><a data-i18n="nav.download" href="./index.html#download">下载</a><a data-i18n="footer.about" href="./about.html">关于我们</a><a data-i18n="footer.privacy" href="./privacy.html">隐私政策</a></div>
+</footer>
+<script src="./assets/js/main.js"></script>
 </body>
 </html>

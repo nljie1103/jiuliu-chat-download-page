@@ -1,62 +1,80 @@
-# 九流 Chat 下载页 v7（纯静态版）
+# 九流 Chat 官网 v8 · 自动目录版
 
-无需 Node / npm / pnpm / Vite。把整个目录上传到网站根目录即可。
+这一版不再把截图、Logo、favicon、安装包文件名写死在 HTML 里。
 
-## 页面
+## 目录约定
 
-- `index.html`：下载首页
-- `about.html`：关于我们
-- `privacy.html`：隐私政策
+```text
+/
+├─ index.html
+├─ about.html
+├─ privacy.html
+├─ manifest.php          # 只扫描下面这些固定公开目录
+├─ ico/                  # 网站 favicon，多个时自动取修改时间最新的图片
+├─ logo/                 # 官网 Logo，多个时自动取修改时间最新的图片
+├─ main1/                # 首页主界面截图，无数量/尺寸限制
+├─ main2/                # 聊天 / 群聊 / 联系人截图
+├─ main3/                # Android 客户端截图
+├─ main4/                # 设置 / 文件 / 好友等截图
+├─ app/                  # 多平台安装包
+└─ assets/               # 网站自身 CSS / JS
+```
 
-三个页面共用自动深浅色、自动中英文、粒子背景和同一套品牌样式。
+`/miain3`（拼写错误）也被兼容：如果 `/main3` 没有图片而服务器存在 `/miain3`，会自动读取 `/miain3`。建议正式使用 `/main3`。
 
-## 品牌图片
+## 图片规则
 
-把正式品牌素材放到 `assets/images/`：
+- 支持：PNG / JPG / JPEG / WEBP / GIF / AVIF / SVG / BMP（favicon 另外支持 ICO）。
+- 图片数量不限制，尺寸也不限制。
+- 轮播容器尺寸固定，图片使用 `object-fit: contain` 完整显示，因此不同尺寸不会改变页面布局；比例不同会自然留边。
+- 每组图片按文件 **修改时间从旧到新** 排序；修改时间相同则按文件名自然排序，因此刷新页面不会随机改变顺序。
+- 只有 1 张图片时自动关闭箭头、圆点和自动轮播；2 张及以上自动轮播。
+- 图片 URL 带 `?v=mtime`，替换图片后浏览器不会长期使用旧缓存。
 
-- `logo.png`：网站 Header / Footer 的 Logo。推荐透明背景正方形 PNG，至少 256×256，推荐 512×512。
-- `favicon.ico`：浏览器标签页图标，推荐包含 16×16、32×32、48×48。
-- `favicon.png`：PNG 版 favicon 备用，推荐 64×64 或 128×128。
+## Logo 与 favicon
 
-如果 `logo.png` 暂时不存在，页面会自动显示“九”字渐变占位 Logo，不会出现破图。
+- `/logo` 中如果有多张支持的图片，自动使用修改时间最新的一张。
+- `/ico` 同理，自动使用修改时间最新的一张作为浏览器 favicon。
+- 如果目录为空，Logo 会回退到“九”字图形，favicon 留空。
 
-## 自动主题
+## 安装包规则
 
-- 首次访问读取设备本地时间。
-- 07:00–18:59：白天模式。
-- 19:00–06:59：夜晚模式。
-- 用户手动点击太阳 / 月亮后写入 `localStorage`，以后优先使用手动选择。
+`/app` 会自动扫描以下后缀：
 
-## 自动语言
+- Windows：`.exe` `.msi` `.msix`
+- Android：`.apk` `.aab`
+- macOS：`.dmg` `.pkg`
+- Linux：`.deb` `.rpm` `.AppImage` `.tar.gz` `.tar.xz` `.tar.bz2`
+- iOS：`.ipa`
+- 通用归档：`.zip`
 
-优先级：
+如果同一种后缀存在多个文件，只展示 **修改时间最新** 的那个。例如：
 
-1. 用户手动选择（保存在 `localStorage`）
-2. 浏览器 / 设备语言
-3. 设备时区（中国大陆、香港、澳门、台湾时区作为中文兜底）
-4. 其他情况使用 English
+```text
+/app/JiuLiu-3.0.8.exe
+/app/JiuLiu-3.0.9.exe
+```
 
-不会为了语言判断请求精确位置权限。
+只会提供时间更新的 EXE。不同后缀可以同时存在，例如 EXE + MSI 会同时显示两个 Windows 下载按钮。
 
-## 截图轮播
+## 为什么多了 manifest.php
 
-把真实截图放入 `assets/images/`：
+浏览器里的纯 HTML/JavaScript **不能主动列出服务器目录，也拿不到文件修改时间**。因此这一版增加了一个很小的 `manifest.php`：它只扫描固定的公开资源目录并返回 JSON，不接受用户传入路径，不访问数据库，也不会暴露聊天服务配置。
 
-- 首页主视觉：`hero-1.png`、`hero-2.png`、`hero-3.png`
-- 聊天界面：`chat-1.png`、`chat-2.png`、`chat-3.png`
-- Android：`mobile-1.png`、`mobile-2.png`、`mobile-3.png`
-- 细节页面：`detail-1.png`、`detail-2.png`、`detail-3.png`
+因此网站依旧不需要 Node / pnpm / 构建流程，但 Web 服务器需要支持 PHP。
 
-不存在的图片会自动忽略；只有 1 张时不会显示轮播按钮；完全没有图片时显示占位设计。
+### 本地预览
 
-## 安装包
+不要再直接双击 `index.html` 测试自动目录功能。若电脑安装了 PHP，可在项目根目录执行：
 
-放入 `app/`：
+```bash
+php -S 127.0.0.1:8080
+```
 
-- `pc.exe`
-- `pc.msi`
-- `anzhuo.apk`
+然后打开：
 
-## 隐私政策说明
+```text
+http://127.0.0.1:8080/
+```
 
-`privacy.html` 使用了保守、透明的表述，没有宣称当前客户端具备端到端加密。上线前请根据最终实际功能再次核对账号数据、日志、消息与附件的真实处理方式，并据此调整文字。
+正式部署到宝塔时，为 `chat.jiuliu.org` 站点启用 PHP 即可。
