@@ -1,14 +1,196 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#07080b" />
-    <meta name="description" content="HuLa 私有聊天客户端下载" />
-    <title>HuLa · 私有聊天客户端下载</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#7257ff" />
+  <meta name="description" content="HuLa 私有聊天客户端官方下载页。Windows、Android 客户端下载。" />
+  <title>HuLa · 属于自己的聊天空间</title>
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <span class="glow glow-a"></span>
+    <span class="glow glow-b"></span>
+    <span class="glow glow-c"></span>
+    <span class="mesh"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#top" aria-label="HuLa 首页">
+        <span class="brand-mark">H</span>
+        <span class="brand-copy"><strong>HuLa</strong><small>Private Messenger</small></span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a class="active" href="#top">首页</a>
+        <a href="#features">产品</a>
+        <a href="#screens">界面</a>
+        <a href="#download">下载</a>
+        <a href="#about">关于</a>
+      </nav>
+      <a class="nav-download" href="#download">下载客户端 <span>↘</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i> SELF-HOSTED · PRIVATE CHAT</div>
+        <h1>聊天，应该更像<br><span>属于自己的空间。</span></h1>
+        <p class="hero-lead">HuLa 是面向私人团队与朋友的小型聊天客户端。服务部署在自己的服务器上，Windows 与 Android 客户端通过统一 Gateway 接入。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="./app/pc.exe"><span class="os-icon">⊞</span><span><b>Windows 下载</b><small>EXE 安装包</small></span></a>
+          <a class="btn btn-glass" href="./app/anzhuo.apk"><span class="os-icon">◉</span><span><b>Android 下载</b><small>APK 安装包</small></span></a>
+        </div>
+        <div class="hero-meta">
+          <span><b>v3.0.9</b> 当前客户端</span>
+          <span><b>Self-hosted</b> 私有部署</span>
+          <span><b>HTTPS / WSS</b> 正式环境</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="shot shot-hero" data-shot="hero">
+          <img src="./assets/images/hero.png" alt="HuLa Windows 主界面截图" />
+          <div class="shot-placeholder">
+            <span class="placeholder-badge">MAIN SCREEN</span>
+            <strong>这里放 HuLa 真实主界面截图</strong>
+            <p>建议：Windows 客户端主界面，16:10 / 16:9 横图</p>
+            <code>assets/images/hero.png</code>
+          </div>
+        </div>
+        <div class="float-note note-a"><span></span> 私有服务器在线</div>
+        <div class="float-note note-b"><b>Windows</b><small>Desktop client</small></div>
+      </div>
+    </section>
+
+    <section class="trust-strip shell" aria-label="产品特征">
+      <p>不依赖公共聊天室</p><span></span><p>自己的服务器</p><span></span><p>Windows / Android</p><span></span><p>Gateway 统一入口</p>
+    </section>
+
+    <section class="feature-stage" id="features">
+      <div class="shell split split-a">
+        <div class="section-copy narrow">
+          <div class="section-kicker">01 · YOUR SERVER</div>
+          <h2>服务器在你手里，<br>聊天也更可控。</h2>
+          <p>不是再做一个公共聊天广场。HuLa 更适合朋友、小团队或私人环境：客户端只连接你配置的服务端，数据路径清楚，部署边界也清楚。</p>
+          <div class="mini-points">
+            <span>自托管</span><span>独立账号体系</span><span>统一 API 入口</span>
+          </div>
+        </div>
+        <div class="scene scene-purple">
+          <div class="scene-halo"></div>
+          <div class="shot shot-wide" data-shot="chat">
+            <img src="./assets/images/chat.png" alt="HuLa 聊天界面截图" />
+            <div class="shot-placeholder">
+              <span class="placeholder-badge">CHAT VIEW</span>
+              <strong>预留：聊天 / 群聊界面</strong>
+              <p>建议放一张能看见会话列表 + 消息区的真实截图</p>
+              <code>assets/images/chat.png</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-stage feature-stage-light" id="screens">
+      <div class="shell split split-b">
+        <div class="scene scene-cyan phone-scene">
+          <div class="phone-ring"></div>
+          <div class="shot shot-phone" data-shot="mobile">
+            <img src="./assets/images/mobile.png" alt="HuLa Android 客户端截图" />
+            <div class="shot-placeholder">
+              <span class="placeholder-badge">MOBILE</span>
+              <strong>预留：Android 客户端</strong>
+              <p>建议 9:19.5 手机竖屏截图</p>
+              <code>assets/images/mobile.png</code>
+            </div>
+          </div>
+        </div>
+        <div class="section-copy">
+          <div class="section-kicker teal">02 · MULTI-DEVICE</div>
+          <h2>桌面和手机，<br>保持同一套体验。</h2>
+          <p>Windows 负责长时间聊天与文件处理，Android 负责随身使用。官网只展示真正存在的客户端，不为尚未发布的平台堆一排灰色卡片。</p>
+          <a class="text-link" href="#download">查看可下载版本 <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="interface-band">
+      <div class="shell interface-grid">
+        <div class="interface-copy">
+          <div class="section-kicker">03 · SIMPLE UI</div>
+          <h2>界面本身，<br>就是官网最好的视觉素材。</h2>
+          <p>这里不再用虚构的聊天框填空。等你上传真实截图后，页面的紫、蓝、青色环境光会围绕产品图展开，让软件本身成为主视觉。</p>
+        </div>
+        <div class="shot shot-settings" data-shot="settings">
+          <img src="./assets/images/settings.png" alt="HuLa 设置页截图" />
+          <div class="shot-placeholder">
+            <span class="placeholder-badge">DETAIL SCREEN</span>
+            <strong>预留：设置 / 联系人 / 文件页面</strong>
+            <p>这里可以放第二张横向软件截图</p>
+            <code>assets/images/settings.png</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="download-section shell" id="download">
+      <div class="download-head">
+        <div>
+          <div class="section-kicker">DOWNLOAD</div>
+          <h2>选择你的客户端</h2>
+        </div>
+        <p>直接下载，不绕到复杂的发布页面。正式上线后可在这里补充版本号、文件大小和更新日期。</p>
+      </div>
+
+      <div class="download-grid">
+        <article class="download-card featured">
+          <div class="card-glow"></div>
+          <div class="platform-icon windows">⊞</div>
+          <div class="platform-copy"><span>WINDOWS</span><h3>Windows 客户端</h3><p>推荐 · 适用于日常桌面使用</p></div>
+          <div class="download-buttons">
+            <a href="./app/pc.exe">下载 EXE <b>↘</b></a>
+            <a class="secondary" href="./app/pc.msi">下载 MSI</a>
+          </div>
+        </article>
+
+        <article class="download-card android-card">
+          <div class="platform-icon android">●</div>
+          <div class="platform-copy"><span>ANDROID</span><h3>Android 客户端</h3><p>APK · 手机端安装包</p></div>
+          <div class="download-buttons"><a href="./app/anzhuo.apk">下载 APK <b>↘</b></a></div>
+        </article>
+
+        <article class="download-card muted-card">
+          <div class="platform-copy"><span>COMING LATER</span><h3>更多平台</h3><p>macOS、Linux、iOS 等平台待后续确认后再展示下载入口。</p></div>
+          <div class="coming-tags"><span>macOS</span><span>Linux</span><span>iOS</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="shell about-inner">
+        <div>
+          <div class="section-kicker teal">PRIVATE BY DESIGN</div>
+          <h2>一个入口，一套服务，<br>给自己的聊天空间。</h2>
+        </div>
+        <div class="about-copy">
+          <p>客户端通过 <strong>chat-api.jiuliu.org</strong> 接入 Gateway，官网与管理后台使用独立域名。公网只暴露需要的 Web 入口，数据库与基础组件留在服务器内部。</p>
+          <div class="domain-row"><span>chat.jiuliu.org</span><span>chat-api.jiuliu.org</span><span>chat-admin.jiuliu.org</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <a class="brand footer-brand" href="#top"><span class="brand-mark">H</span><span class="brand-copy"><strong>HuLa</strong><small>Private Messenger</small></span></a>
+    <p>HuLa 私有聊天客户端下载站</p>
+    <div><a href="#top">首页</a><a href="#download">下载</a><a href="#about">关于</a></div>
+  </footer>
+
+  <script src="./assets/js/main.js"></script>
+</body>
 </html>
