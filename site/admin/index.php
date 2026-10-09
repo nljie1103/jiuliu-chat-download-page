@@ -10,6 +10,12 @@ header('Cache-Control: no-store, no-cache, must-revalidate');
 $isHttps = !empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off';
 $remote = (string)($_SERVER['REMOTE_ADDR'] ?? '');
 $isLocal = in_array($remote,['127.0.0.1','::1'],true);
+// Local-only Docker dev: the published container port is bound to 127.0.0.1.
+// Do not allow plain HTTP admin with a public host, even when the flag is set.
+$host = strtolower((string)(parse_url('http://'.($_SERVER['HTTP_HOST']??''), PHP_URL_HOST) ?: ''));
+if (getenv('JL_ALLOW_LOOPBACK_HTTP') === '1' &&
+    in_array($host, ['localhost','127.0.0.1','::1'], true) &&
+    empty($_SERVER['HTTP_X_FORWARDED_FOR'])) $isLocal = true;
 if (!$isHttps && !$isLocal) {http_response_code(403);exit('For security, open admin over HTTPS. Check your web-server TLS/FastCGI settings.');}
 ini_set('session.use_strict_mode','1');
 ini_set('session.use_only_cookies','1');
@@ -147,7 +153,8 @@ $csrf = jl_h((string)$_SESSION['csrf']);
 <?php if ($notice): ?><div class="notice ok" role="status"><?=jl_h($notice)?></div><?php endif ?>
 <?php if ($error): ?><div class="notice error" role="alert"><?=jl_h($error)?></div><?php endif ?>
 <?php if (!$initialized): ?>
-<section class="login card"><div class="kicker">INITIAL SETUP</div><h1>后台尚未初始化</h1><p>为避免任何人抢先注册管理员，首次密码必须由服务器终端设置一次，以后所有版本信息都可以在本页面修改。</p><p>在网站根目录运行：</p><pre>php admin/init.php</pre><p>完成后刷新当前页面。请先确保 PHP 已启用，并通过 HTTPS 访问。</p></section>
+<section class="login card"><div class="kicker">INITIAL SETUP</div><h1>后台尚未初始化</h1><p>为了防止任何访问者抢先设置管理员，首次密码需要在服务器终端安全设置一次。Docker 和宝塔的操作方法都在完整发行包的部署说明中。</p><p>在网站根目录运行：</p><pre>php admin/init.php
+# Docker 部署请使用：docker compose exec web php admin/init.php</pre><p>完成后刷新当前页面。请先确保 PHP 已启用，并通过 HTTPS 访问。</p></section>
 <?php elseif (!$logged): ?>
 <section class="login card"><div class="kicker">WELCOME BACK</div><h1>登录发布后台</h1><p>管理各平台版本、更新日志、安装包和安全校验。</p><form method="post"><input type="hidden" name="csrf" value="<?=$csrf?>"><label>管理员密码<input required type="password" name="password" autocomplete="current-password" minlength="12"></label><button class="primary" name="action" value="login">安全登录 →</button></form></section>
 <?php else: ?>

@@ -1,0 +1,21 @@
+services:
+  web:
+    build:
+      context: ./docker
+    restart: unless-stopped
+    ports:
+      # Bound to loopback by design. For public access, use a trusted
+      # HTTPS reverse proxy on this machine, or port-forward securely.
+      - "127.0.0.1:${JIULIU_PORT:-18080}:80"
+    environment:
+      JL_ALLOW_LOOPBACK_HTTP: "1"
+    volumes:
+      - ./site:/var/www/html:ro
+      - ./site/app:/var/www/html/app:rw
+      - ./site/admin/private:/var/www/html/admin/private:rw
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(file_get_contents('http://127.0.0.1/manifest.php') === false ? 1 : 0);"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
