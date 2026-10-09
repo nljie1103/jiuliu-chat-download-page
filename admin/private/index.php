@@ -1,1 +1,3 @@
-<?php http_response_code(404);exit;
+<?php
+http_response_code(404);
+exit("Not found");
