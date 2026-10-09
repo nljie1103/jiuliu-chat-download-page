@@ -11,15 +11,15 @@
 
   const messages = {
     'zh-CN': {
-      'meta.title': '九流Chat · 自由表达，私密连接',
-      'meta.description': '九流Chat 官方下载页。自由表达，私密连接。Windows、Android 客户端下载。',
+      'meta.title': '九流Chat · 属于自己的聊天空间',
+      'meta.description': '九流Chat 官方下载页：Windows 与 Android 客户端、版本更新与安装包校验。',
       'brand.name': '九流Chat', 'brand.sub': 'PRIVATE MESSENGER', 'brand.homeAria': '九流Chat 首页',
       'nav.aria': '主导航', 'nav.home': '首页', 'nav.product': '产品', 'nav.interface': '界面', 'nav.download': '下载', 'nav.about': '关于我们', 'nav.downloadClient': '下载客户端',
       'theme.toLight': '切换到白天模式', 'theme.toDark': '切换到夜晚模式', 'lang.switch': '切换到 English',
-      'hero.eyebrow': 'OPEN · PRIVATE · SELF-HOSTED', 'hero.title1': '自由表达，', 'hero.title2': '私密连接。',
-      'hero.lead': '属于你和朋友的私人聊天空间。想说就说，交流留在自己的圈子里；Windows 与 Android 客户端保持一致的聊天体验。',
+      'hero.eyebrow': 'JIULIU CHAT · FOR YOUR CIRCLE', 'hero.title1': '聊天，', 'hero.title2': '就该自在一点。',
+      'hero.lead': '和熟悉的人，聊真正想聊的事。九流Chat 为私人圈子而来，桌面与手机随时连接，聊天空间由自己掌控。',
       'download.windows': 'Windows 下载', 'download.exe': 'EXE 安装包', 'download.android': 'Android 下载', 'download.apk': 'APK 安装包',
-      'hero.currentClient': '当前客户端', 'hero.privateDeploy': '私有部署', 'hero.production': '正式环境', 'hero.serverOnline': '私有服务器在线',
+      'hero.currentClient': '当前客户端', 'hero.privateDeploy': '私有部署', 'hero.production': '正式环境', 'hero.serverOnline': '私有服务器在线', 'visual.credit': '演示素材来自 HuLa 官方开源项目 · 实际界面以安装版本为准',
       'trust.aria': '产品特征', 'trust.open': '开放表达', 'trust.server': '私有空间', 'trust.devices': 'Windows / Android', 'trust.gateway': '简单连接',
       'feature1.title': '服务器在你手里，<br>聊天也更可控。',
       'feature1.desc': '不做公共聊天广场。九流Chat 更适合朋友、小团队或私人环境，把聊天、联系人与日常交流留在更熟悉、更可控的范围里。',
@@ -62,7 +62,7 @@
       'privacy.scopeTitle': '1. 适用范围', 'privacy.scope': '本政策适用于九流Chat 官方网站、官方客户端以及由我们运营的聊天服务。如果你使用的是其他人自行部署的九流Chat 实例，其数据处理方式应以该实例运营者提供的说明为准。',
       'privacy.collectTitle': '2. 我们可能处理的信息', 'privacy.collect': '为了完成注册、登录、消息同步、文件传输和故障排查，服务可能处理账号信息、你主动提交的资料、聊天消息与附件，以及必要的设备、网络和运行日志信息。具体处理内容取决于你实际使用的功能。',
       'privacy.useTitle': '3. 信息如何被使用', 'privacy.use': '这些信息主要用于身份验证、消息投递与同步、文件服务、安全防护、故障排查和服务维护。我们不会把个人信息出售给广告商，也不会为了广告画像而主动分析你的聊天内容。',
-      'privacy.siteTitle': '4. 官网与本地偏好', 'privacy.site': '官网下载页无需登录。当前网页仅使用浏览器 localStorage 保存你手动选择的深浅色模式和语言偏好；首次访问时会读取设备本地时间、浏览器语言和时区来决定默认显示。网页不会为了这些设置请求你的精确位置。',
+      'privacy.siteTitle': '4. 官网与本地偏好', 'privacy.site': '官网下载页无需登录。网页使用浏览器 localStorage 保存你选择的深浅色模式和语言偏好；首次访问时读取设备本地时间、浏览器语言和时区来决定默认显示。若本站尚未缓存 HuLa 官方截图，浏览器可能从 GitHub 图片服务请求展示素材，第三方将获取该请求的常规网络信息（例如 IP 地址）。站长可以将截图缓存到本站，避免访问第三方图片地址。网页不会为界面设置请求精确位置。',
       'privacy.messageTitle': '5. 关于聊天内容', 'privacy.message': '九流Chat 的“私密”主要指私人部署、受控成员和更明确的数据边界。除非客户端明确标注某项功能已启用端到端加密，否则不应假设服务器无法处理消息内容。为了实现消息投递、历史记录、同步或附件功能，服务端可能需要处理或保存相关内容。',
       'privacy.shareTitle': '6. 信息共享', 'privacy.share': '除提供服务所必需的基础设施、邮件等服务商，或法律法规、司法和监管要求的情形外，我们不会主动向无关第三方提供你的个人信息。',
       'privacy.retentionTitle': '7. 保存与删除', 'privacy.retention': '信息仅在提供服务、保障安全或满足必要合规要求所需的期限内保存。账号、消息或文件的实际保留时间可能受服务配置影响；能够由用户删除的内容以客户端和服务端实际提供的功能为准。',
@@ -84,10 +84,10 @@
       'brand.name': 'JiuLiu Chat', 'brand.sub': 'PRIVATE MESSENGER', 'brand.homeAria': 'JiuLiu Chat home',
       'nav.aria': 'Primary navigation', 'nav.home': 'Home', 'nav.product': 'Product', 'nav.interface': 'Screens', 'nav.download': 'Download', 'nav.about': 'About', 'nav.downloadClient': 'Download',
       'theme.toLight': 'Switch to light mode', 'theme.toDark': 'Switch to dark mode', 'lang.switch': '切换到中文',
-      'hero.eyebrow': 'OPEN · PRIVATE · SELF-HOSTED', 'hero.title1': 'Speak freely.', 'hero.title2': 'Stay private.',
-      'hero.lead': 'A private chat space for you and your friends. Speak freely, keep conversations inside your own circle, and enjoy a consistent experience across Windows and Android.',
+      'hero.eyebrow': 'JIULIU CHAT · FOR YOUR CIRCLE', 'hero.title1': 'Keep it close.', 'hero.title2': 'Keep it real.',
+      'hero.lead': 'A familiar place to talk to familiar people. JiuLiu Chat brings your private circle closer on desktop and mobile, on a server you control.',
       'download.windows': 'Windows', 'download.exe': 'EXE installer', 'download.android': 'Android', 'download.apk': 'APK package',
-      'hero.currentClient': 'current client', 'hero.privateDeploy': 'private deployment', 'hero.production': 'production', 'hero.serverOnline': 'Private server online',
+      'hero.currentClient': 'current client', 'hero.privateDeploy': 'private deployment', 'hero.production': 'production', 'hero.serverOnline': 'Private server online', 'visual.credit': 'Preview images from the HuLa open-source project · Actual app interface may differ',
       'trust.aria': 'Product highlights', 'trust.open': 'Open expression', 'trust.server': 'Private space', 'trust.devices': 'Windows / Android', 'trust.gateway': 'Simple connection',
       'feature1.title': 'Your server.<br>Your conversations.',
       'feature1.desc': 'JiuLiu Chat is not another public chat plaza. It is designed for friends, small teams and private spaces, keeping chats, contacts and everyday conversations within a more familiar and controllable circle.',
@@ -130,7 +130,7 @@
       'privacy.scopeTitle': '1. Scope', 'privacy.scope': 'This policy applies to the official JiuLiu Chat website, official clients and chat service operated by us. If you use a JiuLiu Chat instance operated by someone else, its data practices are governed by that operator’s own notice.',
       'privacy.collectTitle': '2. Information we may process', 'privacy.collect': 'To provide registration, sign-in, message sync, file transfer and troubleshooting, the service may process account information, details you submit, chat messages and attachments, and necessary device, network and operational log information. The exact data depends on the features you use.',
       'privacy.useTitle': '3. How information is used', 'privacy.use': 'Information is mainly used for authentication, message delivery and sync, file services, security, troubleshooting and maintenance. We do not sell personal information to advertisers, and we do not intentionally analyze chat content to build advertising profiles.',
-      'privacy.siteTitle': '4. Website and local preferences', 'privacy.site': 'The download website can be viewed without signing in. The current site only uses browser localStorage to remember your manually selected theme and language. On first visit it reads local device time, browser language and time zone to choose defaults. It does not request precise location for these settings.',
+      'privacy.siteTitle': '4. Website and local preferences', 'privacy.site': 'The download website can be viewed without signing in. The website uses browser localStorage for your selected theme and language. On first visit it reads local time, browser language and time zone to set defaults. If official HuLa preview images have not been cached locally, your browser may request those images from GitHub, sharing standard network data such as your IP address with that service. Site operators can host the images locally to avoid these third-party requests. The website does not request precise location for these settings.',
       'privacy.messageTitle': '5. About chat content', 'privacy.message': '“Private” in JiuLiu Chat primarily refers to private deployment, controlled membership and clearer data boundaries. Unless a client feature explicitly states that end-to-end encryption is enabled, you should not assume the server is unable to process message content. Message delivery, history, sync or attachments may require the server to process or store related content.',
       'privacy.shareTitle': '6. Sharing', 'privacy.share': 'We do not intentionally provide personal information to unrelated third parties except where necessary infrastructure or mail providers support the service, or where disclosure is required by applicable law, courts or regulators.',
       'privacy.retentionTitle': '7. Retention and deletion', 'privacy.retention': 'Information is kept only for as long as needed to provide the service, protect security or meet necessary legal obligations. Actual retention of accounts, messages and files may depend on service configuration; user deletion is subject to the features actually provided by the client and server.',
@@ -258,20 +258,62 @@
     if (types[ext]) link.type = types[ext];
   }
 
+  // Official HuLa project screenshots are used as visual previews only.
+  // Prefer locally cached files; if none exists, fall back to HuLa's own GitHub assets.
+  const upstreamImageBase = 'https://raw.githubusercontent.com/HuLaSpark/HuLa/master/preview/';
+  const bundledPreviews = {
+    main2: ['img2-2.webp', 'img2-4.webp'],
+    main3: ['img3-2.webp', 'img3-3.webp'],
+    main4: ['img2-9.webp', 'img2-11.webp']
+  };
+  function installUpstreamFallback(img, filename) {
+    if (!filename || !/^img[23]-\d+\.webp$/.test(filename)) return;
+    img.addEventListener('error', () => {
+      if (img.dataset.previewFallback !== 'yes') {
+        img.dataset.previewFallback = 'yes';
+        img.src = upstreamImageBase + filename;
+      } else {
+        const slide = img.closest('.carousel-slide');
+        if (slide) {
+          slide.classList.add('is-invalid');
+          const carousel = slide.closest('.carousel');
+          if (carousel && [...carousel.querySelectorAll('.carousel-slide')].every(node => node.classList.contains('is-invalid'))) carousel.classList.remove('has-images');
+        }
+        img.closest('.stage-screen, .stage-phone-face')?.querySelector('.source-missing')?.removeAttribute('hidden');
+        img.classList.add('asset-failed');
+      }
+    });
+  }
+  document.querySelectorAll('img[data-upstream-file]').forEach(img => installUpstreamFallback(img, img.dataset.upstreamFile));
+  function chooseGalleryItems(key, items) {
+    if (items?.length) return items;
+    return (bundledPreviews[key] || []).map(filename => ({
+      url: './assets/img/hula/' + filename,
+      upstreamFilename: filename
+    }));
+  }
+  function refreshHeroImages(manifest) {
+    const windows = manifest?.galleries?.main1?.[0]?.url;
+    const mobile = manifest?.galleries?.main3?.[0]?.url;
+    if (windows) { const img = document.querySelector('[data-hero-pc]'); if (img) { img.src = windows; img.removeAttribute('data-upstream-file'); img.dataset.previewFallback = 'yes'; } }
+    if (mobile) { const img = document.querySelector('[data-hero-mobile]'); if (img) { img.src = mobile; img.removeAttribute('data-upstream-file'); img.dataset.previewFallback = 'yes'; } }
+  }
+
   function populateGallery(key, items) {
     const track = document.querySelector(`[data-gallery="${key}"]`);
     if (!track) return;
     track.innerHTML = '';
-    (items || []).forEach((item, index) => {
+    chooseGalleryItems(key, items).forEach((item, index) => {
       const figure = document.createElement('figure');
       figure.className = 'carousel-slide';
       const img = document.createElement('img');
+      if (item.upstreamFilename) installUpstreamFallback(img, item.upstreamFilename);
       img.src = item.url;
       img.dataset.galleryImage = key;
       img.dataset.imageIndex = String(index);
       img.decoding = 'async';
-      if (index > 0) img.loading = 'lazy';
-      img.addEventListener('error', () => figure.classList.add('is-invalid'), { once: true });
+      img.loading = 'lazy';
+      if (!item.upstreamFilename) img.addEventListener('error', () => figure.classList.add('is-invalid'), { once: true });
       figure.appendChild(img);
       track.appendChild(figure);
     });
@@ -525,6 +567,7 @@
       assetManifest = await response.json();
       applyFavicon(assetManifest.favicon);
       applyBrandLogo(assetManifest.logo);
+      refreshHeroImages(assetManifest);
       for (const key of ['main1','main2','main3','main4']) populateGallery(key, assetManifest.galleries?.[key] || []);
       updateDynamicImageAlts();
       document.querySelectorAll('[data-carousel]').forEach(initCarousel);
@@ -534,6 +577,8 @@
     } catch (error) {
       console.warn('[JiuLiu Chat] manifest.php unavailable:', error);
       applyBrandLogo(null);
+      for (const key of ['main2','main3','main4']) populateGallery(key, []);
+      document.querySelectorAll('[data-carousel]').forEach(initCarousel);
       renderDownloads(null, true);
       updateHeroDownloads(null);
     }

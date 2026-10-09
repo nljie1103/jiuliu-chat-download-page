@@ -1,4 +1,4 @@
-# 九流Chat 下载页 v10.0.0 — Nginx/PHP 完整网站（从零部署）
+# 九流Chat 下载页 v10.1.0 — Nginx/PHP 完整网站（从零部署）
 
 **这是完整网站源码，不是升级补丁，不需要旧版 v8.1/v8.1.1，也不需要 Docker、数据库、Node.js。**
 
@@ -15,7 +15,7 @@
 2. 将本 ZIP **全部文件直接解压到该网站的根目录**，使 `index.html`、`manifest.php` 位于网站根目录，而不是额外的子目录。
 3. 在宝塔「网站 → 该站点 → 配置文件」找到实际站点的 Nginx `server { ... }`，将 `nginx-security.conf.txt` 的 4 条 `location` 规则添加进去。**放进网站文件夹不会自动生效。** 不要覆盖已有 PHP、SSL 配置。
 4. 使用 `nginx -t` 检查语法，成功后执行 `nginx -s reload`（或者点击宝塔的保存/重载功能）。先检查安全地址：`https://你的域名/admin/private/auth.php` 和 `https://你的域名/admin/lib.php` 均应返回 404。`/admin/private/`、`/admin/init.php` 同样返回 404。**这些安全检查不通过就不要初始化账号。**
-5. 确认 PHP 正在解析：访问 `https://你的域名/manifest.php` 应得到 JSON，含 `"siteVersion":"10.0.0"`；**不能显示 PHP 源码**。使用纯静态配置会暴露敏感源代码，严禁继续部署。
+5. 确认 PHP 正在解析：访问 `https://你的域名/manifest.php` 应得到 JSON，含 `"siteVersion":"10.1.0"`；**不能显示 PHP 源码**。使用纯静态配置会暴露敏感源代码，严禁继续部署。
 6. **全新安装无需手动 `chown/chmod`。** SSH 进入网站根目录，以 root 执行一次 CLI 初始化：
 
    ```bash
@@ -63,8 +63,8 @@
 
 ## 管理后台和官网版本的区别
 
-- **网站版本：10.0.0**，仅代表网页源码版本。
-- **Windows / Android 客户端版本：**通过后台独立发布，不会自动变成 10.0.0。
+- **网站版本：10.1.0**，仅代表网页源码版本。
+- **Windows / Android 客户端版本：**通过后台独立发布，不会自动变成 10.1.0。
 - 自动扫描安装包仍可工作；主动发布版本时，所选文件及其信息优先。
 - SHA-256 在后台发布或手动计算时生成。它不是代码签名，不能替代 EXE 签名或 Tauri 升级器签名。
 - `.aab` 和 `.ipa` 不是普通浏览器用户可直接安装的安装包，前台不会把它们作为一键安装推荐入口。
@@ -117,3 +117,15 @@
 2. 合并解压本 ZIP 的网站文件，**不要删除服务器现有的 `admin/private/auth.php`、`releases.php` 或安装包**。ZIP 不带真实账号/发布数据。
 3. 保留并核验 Nginx 私有目录拒绝规则，确保全站 HTTPS，确认 `admin/private/` 不可从公网访问。
 4. 访问 `/admin/`，应该出现验证码；输入原有密码即可登录。如果遇到权限错误，执行前面的 `--repair-permissions` 命令，选择正确 PHP-FPM 用户。
+
+
+## v10.1.0：真实客户端视觉展示
+
+首页展示桌面、手机组合画面，默认读取 HuLa 官方仓库截图（`preview/img2-*.webp`、`img3-*.webp`）。这只是设计预览素材，**不能当作九流Chat当前已部署版本的真实功能证明**。
+
+- 有外网时，页面会优先读取 `assets/img/hula/` 中的本地截图；不存在则回退读取 `raw.githubusercontent.com/HuLaSpark/HuLa/master/preview/` 的官方素材。
+- **建议自行缓存到网站目录**，避免依赖 GitHub 加载速度。在网站根目录执行：`bash tools/download-hula-screenshots.sh`。需要 `curl` 和可访问 GitHub 的网络。下载不成功不会影响后台登录/安装包发布，只会令截图暂时无法显示。
+- `main1/` 放入你自己的 Windows 截图后，会自动覆盖首屏桌面主图；`main3/` 放入自己的 Android 截图后会自动覆盖首屏手机主图。`main2/`、`main3/`、`main4/` 的轮播优先使用本地原有目录里的用户素材。
+- HuLa 项目来源：https://github.com/HuLaSpark/HuLa ，使用 Apache License 2.0；源截图不应冒充自家构建的精确界面。仓库原始许可已收录在 `assets/img/hula/LICENSE-HuLa.txt`。
+- 本版保留之前的管理员账户、发布信息、验证码、IP 临时封禁、SSH 初始化与 Nginx 隐私目录保护，不更改它们的实现和部署方式。
+- **管理员密码、账号及真实安装包不包含在发行包中。** 现有站点覆盖时保留 `admin/private/` 与 `/app` 数据。
