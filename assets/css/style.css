@@ -212,3 +212,12 @@ html[data-theme="light"] .legal-back{border-color:rgba(42,60,91,.10);background:
 .platform-icon.other{background:linear-gradient(145deg,#9ee8df,#5799b4);color:#12242b;box-shadow:0 15px 35px rgba(63,150,167,.18)}
 html[data-theme="light"] .carousel-slide{background:linear-gradient(145deg,rgba(242,247,253,.72),rgba(225,235,246,.42))}
 @media(max-width:640px){.download-card.dynamic-card .download-buttons a{min-width:100%;}.carousel-dots{max-width:calc(100% - 88px)}}
+
+
+/* v8.1.1 — Mobile horizontal overflow fix.
+   Oversized ornamental orbits/halos in the homepage previously expanded the
+   layout viewport by ~72px on phones. Clip ONLY the horizontal painting of
+   the main content (not its vertical scrolling), leaving the header, gallery
+   swipe controls and the intentionally scrollable trust strip unaffected.
+   Unlike overflow-x:hidden, clip does not create a scroll container. */
+main{overflow-x:clip}

@@ -77,3 +77,12 @@ http://127.0.0.1:8080/
 ```
 
 正式部署到宝塔时，为 `chat.jiuliu.org` 站点启用 PHP 即可。
+
+
+## v8.1.1 移动端横向溢出修复
+
+- 仅对 `main` 加 `overflow-x:clip`，避免首页装饰光环和手机展示区的过宽光效把手机视口撑大约 72px。
+- 保留轮播、按钮、自动扫描 `/app`、主题/语言切换和桌面排版；未修改 JavaScript/PHP。
+- 三个 HTML 页面的 CSS 引用加 `?v=8.1.1`，刷新后可避开浏览器原有样式缓存。
+- 更新部署：将压缩包中 `jiuliu-chat-download-page-v8.1-dynamic/` 下全部文件合并覆盖进原网站根目录，**不要删除**网站里已有的安装包、Logo、截图等文件。建议先备份原 `assets/css/style.css` 和三个 HTML 页面。
+- 如果通过 CDN/Cloudflare 缓存整页 HTML，上线后仍可能需要清理该页面对应的缓存。
