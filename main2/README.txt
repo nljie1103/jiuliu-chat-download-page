@@ -1,1 +1,5 @@
-Put public files for /main2 in this folder. manifest.php ignores this README.
+九流Chat 截图目录：/main2
+第二屏大型聊天界面轮播，放多张 Windows 横向截图；建议 16:9 或 16:10。
+支持 PNG / JPG / WEBP 等常见图片。
+直接删除旧图片、复制新图片即可，刷新网页自动扫描。
+请尽量保持同目录内截图比例一致，以免轮播时出现留边。

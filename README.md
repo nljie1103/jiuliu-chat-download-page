@@ -1,4 +1,4 @@
-# 九流Chat 下载页 v10.3.0 — Nginx/PHP 完整网站（从零部署）
+# 九流Chat 下载页 v10.3.1 — Nginx/PHP 完整网站（从零部署）
 
 **这是完整网站源码，不是升级补丁，不需要旧版 v8.1/v8.1.1，也不需要 Docker、数据库、Node.js。**
 
@@ -120,31 +120,23 @@
 4. 访问 `/admin/`，应该出现验证码；输入原有密码即可登录。如果遇到权限错误，执行前面的 `--repair-permissions` 命令，选择正确 PHP-FPM 用户。
 
 
-## v10.3.0：真正重做的 Studio 首页设计
+## v10.3.1 · 纯本地图片版（无 GitHub 拉图）
 
-本次彻底替换了首页 HTML 结构，并新增 `assets/css/studio.css`，采用全屏深色沉浸首屏、原生截图融入场景、浅色杂志式内容区、拼贴式双端界面展示与重新设计的下载中心。不是简单替换几张图片。`admin/` 的账户、验证码、IP 限流与发布接口逻辑没有改变，用户数据可保留。
+**本版本已移除**前台 `raw.githubusercontent.com` 远程图片回退、`assets/img/hula/` 上游示例目录及 `tools/download-hula-screenshots.sh` 下载脚本。网站显示的图片全部由本机 PHP 的 `manifest.php` 扫描本地目录决定，无需执行任何外网下载命令。
 
-**重要：目前完整网站包不附带上游二进制截图。** 这不影响后台、版本发布与下载；如果想让首页出现 HuLa 官方真实画面，务必在部署后执行 `bash tools/download-hula-screenshots.sh`，或直接将截图上传至 `main1/`（PC）、`main3/`（Android）。执行前先确认来源授权，并保留来源说明。没有图片时页面会展示具有清晰标识的设计占位图，不会伪造真实客户端截图。CSS 版式本身不依赖外部图片即可正常渲染。
+| 图片目录 | 页面位置 | 推荐图片尺寸或宽高比 |
+|---|---|---|
+| `/main1/` | 首页首屏 Windows 大窗口，默认第一张 | 横向 16:9 或 16:10 |
+| `/main2/` | 第二屏大图轮播 | 横向 16:9 或 16:10 |
+| `/main3/` | 首页首屏 Android 手机 + 手机轮播 | 竖向 9:19～9:20 |
+| `/main4/` | 第三屏 Windows 大图轮播 | 横向 16:9 或 16:10 |
 
-### v10.2 发布与覆盖注意事项
+替换方法：进入对应目录，**删掉不想再展示的图片并上传新图片**，刷新首页即可。无需修改 HTML、JS 或 PHP。多个文件自动构成轮播；只有一张则不显示轮播切换控件。文件顺序按后台的文件扫描排序规则排列，首屏优先使用该目录排序第一张。建议以 `01.webp`、`02.webp` 这样的名称控制顺序，删除旧图后不要留下不需要的 PNG/JPG。
 
-- 这是独立、完整的 Nginx/PHP 网站根目录发行包，从零安装不需要旧版。不要把测试环境的密码、账号或安装包打进新包。
-- 已有 v10.x 站点升级：首先**完整备份**；保留服务器 `admin/private/`、`app/`、`logo/`、`ico/`、`main1/`～`main4/` 的真实文件，合并替换程序代码和页面文件，**不要清空根目录**。
-- 仍须使用 `nginx-security.conf.txt` 的私有目录阻断规则；`.htaccess` 在 Nginx 上无效。
-- 官网版本 `10.3.0` 与任一真实客户端版本无关，客户端版本以发布后台填写的信息为准。
+**空目录时**显示明确的设计占位文字，且不向 GitHub 请求任何图片。压缩包内不附带 HuLa 官方示例截图；如需要示例图片请自行上传到这些目录。`app/`、`logo/`、`ico/` 和原有后台数据的部署方式不变。
 
-## v10.3.0：真实客户端视觉展示
+**轮播展示**：放大图片区域，降低倾斜角度；宽图、竖图按原始比例等比显示（`object-fit:contain`），避免裁掉聊天内容或强制拉伸。不同宽高比的图片可能出现少量背景留边，建议同一目录统一图片比例。
 
-首页展示桌面、手机组合画面，默认读取 HuLa 官方仓库截图（`preview/img2-*.webp`、`img3-*.webp`）。这只是设计预览素材，**不能当作九流Chat当前已部署版本的真实功能证明**。
+**已有站点更新**：先备份。合并覆盖新的源码文件，务必保留 `admin/private/`、`app/`、`logo/`、`ico/` 和四组现有截图。若旧版 `assets/img/hula/` 或 `tools/download-hula-screenshots.sh` 还留在服务器，可在备份后手动删除；新版前台不会访问它们。
 
-- 有外网时，页面会优先读取 `assets/img/hula/` 中的本地截图；不存在则回退读取 `raw.githubusercontent.com/HuLaSpark/HuLa/master/preview/` 的官方素材。
-- **建议自行缓存到网站目录**，避免依赖 GitHub 加载速度。在网站根目录执行：`bash tools/download-hula-screenshots.sh`。需要 `curl` 和可访问 GitHub 的网络。下载不成功不会影响后台登录/安装包发布，只会令截图暂时无法显示。
-- `main1/` 放入你自己的 Windows 截图后，会自动覆盖首屏桌面主图；`main3/` 放入自己的 Android 截图后会自动覆盖首屏手机主图。`main2/`、`main3/`、`main4/` 的轮播优先使用本地原有目录里的用户素材。
-- HuLa 项目来源：https://github.com/HuLaSpark/HuLa ，使用 Apache License 2.0；源截图不应冒充自家构建的精确界面。仓库原始许可已收录在 `assets/img/hula/LICENSE-HuLa.txt`。
-- 本版保留之前的管理员账户、发布信息、验证码、IP 临时封禁、SSH 初始化与 Nginx 隐私目录保护，不更改它们的实现和部署方式。
-- **管理员密码、账号及真实安装包不包含在发行包中。** 现有站点覆盖时保留 `admin/private/` 与 `/app` 数据。
-
-
-## v10.3.0 全站精修
-
-本版本新增 `assets/css/refined.css`、`admin/admin-refined.css` 与 `admin/admin-theme.js`。首页、关于页、隐私页和后台都有一致的视觉结构，日间/夜间配色和手机端布局均经过回归测试。后台鉴权与存储未改变，覆盖部署时请保留原 `admin/private/`、`app/`、`logo/` 与截图目录。后台主题代码使用同源外部脚本，遵循原有 `script-src 'self'` 内容安全策略。详细变更见 `DESIGN-CHANGES.md`。
+这是完整 Nginx/PHP 网站包，不是补丁，也没有 Docker。安全配置仍按 `nginx-security.conf.txt` 添加到 Nginx 站点配置中。

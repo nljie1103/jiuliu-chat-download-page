@@ -1,3 +1,0 @@
-HuLa official screenshot sources: https://github.com/HuLaSpark/HuLa/tree/master/preview
-Project license: https://github.com/HuLaSpark/HuLa/blob/master/LICENSE (Apache License 2.0).
-All imported preview images are unmodified screenshots of upstream HuLa, not proofs of features in a particular private fork.

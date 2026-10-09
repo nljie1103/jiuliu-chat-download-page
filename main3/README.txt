@@ -1,1 +1,5 @@
-Put public files for /main3 in this folder. manifest.php ignores this README.
+九流Chat 截图目录：/main3
+Android 手机主图 + 第三屏手机轮播；建议竖图，约 9:19。
+支持 PNG / JPG / WEBP 等常见图片。
+直接删除旧图片、复制新图片即可，刷新网页自动扫描。
+请尽量保持同目录内截图比例一致，以免轮播时出现留边。

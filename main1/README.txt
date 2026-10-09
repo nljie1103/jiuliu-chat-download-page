@@ -1,1 +1,5 @@
-Put public files for /main1 in this folder. manifest.php ignores this README.
+九流Chat 截图目录：/main1
+桌面端首屏主图（Windows），程序优先使用该目录的第一张图片；建议横向 16:9 或 16:10。
+支持 PNG / JPG / WEBP 等常见图片。
+直接删除旧图片、复制新图片即可，刷新网页自动扫描。
+请尽量保持同目录内截图比例一致，以免轮播时出现留边。

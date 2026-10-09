@@ -1,7 +1,7 @@
 <?php
-/** JiuLiu Chat 10.3.0 — backend helpers. PHP 8.0+ */
+/** JiuLiu Chat 10.3.1 — backend helpers. PHP 8.0+ */
 declare(strict_types=1);
-const JL_SITE_VERSION = '10.3.0';
+const JL_SITE_VERSION = '10.3.1';
 const JL_PLATFORMS = ['windows','android','macos','linux','ios','other'];
 const JL_ALLOWED_APPS = ['exe','msi','msix','apk','aab','dmg','pkg','deb','rpm','appimage','ipa','zip','tar.gz','tar.xz','tar.bz2'];
 const JL_IMAGES = ['png','jpg','jpeg','webp','gif','avif','svg','bmp'];
@@ -225,7 +225,11 @@ function jl_manifest(): array {
     }
     usort($history, fn($a,$b)=>strcmp($b['releasedAt'],$a['releasedAt']));
     $galleries = [];
-    foreach (['main1','main2','main3','main4'] as $dir) $galleries[$dir] = jl_public_files($root.'/'.$dir,$dir,JL_IMAGES);
+    foreach (['main1','main2','main3','main4'] as $dir) {
+        $galleries[$dir] = jl_public_files($root.'/'.$dir,$dir,JL_IMAGES);
+        // Gallery order follows filenames (01, 02, ...) instead of upload timestamps.
+        usort($galleries[$dir], fn($a,$b) => strnatcasecmp($a['name'],$b['name']));
+    }
     $icons = jl_public_files($root.'/ico','ico',JL_ICONS);
     $logos = jl_public_files($root.'/logo','logo',JL_IMAGES);
     return ['siteVersion'=>JL_SITE_VERSION,'generatedAt'=>time(), 'favicon'=>$icons?end($icons):null,

@@ -246,3 +246,77 @@ html[data-theme="light"] .jx-legal-hero-number{color:rgba(65,45,115,.035)}
 
 /* Conserve effects on low-power and touch devices without changing the layout. */
 @media(max-width:660px){.jx-hero-grain{opacity:.08}.jx-hero-glow{filter:none}.jx-legal-hero-art{pointer-events:none}}
+
+/* v10.3.1 — local screenshot gallery, image-first sizing.
+   The screenshots now occupy the cards rather than floating in oversized frames. */
+.jx-site .jx-desktop-inner img[hidden],
+.jx-site .jx-mobile-inner img[hidden]{display:none}
+.jx-site :is(.jx-desktop-inner,.jx-mobile-inner,.jx-poster-frame,.jx-wide-shot,.jx-narrow-shot) img{
+  object-fit:contain;object-position:center center;
+}
+.jx-site :is(.jx-poster-frame,.jx-wide-shot,.jx-narrow-shot) .carousel-slide img{
+  object-fit:contain;object-position:center center;
+}
+.jx-site .jx-editorial-stage{
+  min-height:clamp(410px,52vw,650px);
+}
+.jx-site .jx-poster-frame{
+  width:85%;height:88%;right:2.5%;top:6%;
+  border-width:5px;transform:rotate(-1.2deg);
+  border-radius:17px;box-shadow:0 30px 64px rgba(28,19,65,.35);
+}
+.jx-site .jx-editorial-text{opacity:.55;left:2.5%;top:2.5%;pointer-events:none}
+.jx-site .jx-editorial-side-caption{left:2.5%;bottom:13%;opacity:.75}
+.jx-site .jx-editorial-badge{left:3%;bottom:4%;transform:rotate(-3deg);z-index:8}
+.jx-site .jx-gallery-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr);gap:16px}
+.jx-site .jx-gallery-art{min-height:500px}
+.jx-site .jx-wide-shot{
+  width:94%;height:86%;left:3%;top:6.5%;
+  transform:rotate(1deg);border-width:5px;border-radius:18px;
+}
+.jx-site .jx-narrow-shot{
+  height:91%;top:4.5%;max-width:92%;
+  transform:translateX(-50%) rotate(-1.5deg);
+  border-width:5px;border-radius:29px;
+}
+.jx-site .jx-art-index{z-index:7;top:12px;left:16px;
+  background:rgba(255,255,255,.87);padding:6px 10px;border-radius:18px;
+  box-shadow:0 3px 16px rgba(44,26,64,.1);
+}
+.jx-site .jx-art-caption{bottom:11px;left:15px;right:15px;font-size:9px;
+  text-shadow:0 1px 8px rgba(255,255,255,.7);
+}
+.jx-site :is(.jx-poster-frame,.jx-wide-shot,.jx-narrow-shot){
+  background:#28263a;
+}
+.jx-site .carousel-slide img{cursor:zoom-in}
+.jx-site .carousel-slide img:not(.asset-failed){max-width:100%;max-height:100%}
+/* Images have their own UI elements; keep navigation legible without stealing space. */
+.jx-site .carousel-arrow{width:35px;height:35px;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.jx-site .carousel-arrow.prev{left:8px}
+.jx-site .carousel-arrow.next{right:8px}
+@media(max-width:1000px){
+  .jx-site .jx-editorial-stage{min-height:clamp(370px,54vw,560px)}
+  .jx-site .jx-poster-frame{width:89%;height:86%;right:1%;top:7%}
+  .jx-site .jx-gallery-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+  .jx-site .jx-gallery-art{min-height:410px}
+}
+@media(max-width:660px){
+  .jx-site .jx-editorial-stage{min-height:310px}
+  .jx-site .jx-poster-frame{width:95%;height:76%;right:2.5%;top:8%;
+    transform:rotate(-.7deg);border-width:3px;border-radius:11px}
+  .jx-site .jx-editorial-text{font-size:clamp(55px,14vw,95px);opacity:.38}
+  .jx-site .jx-editorial-badge{bottom:4%;padding:8px 10px;font-size:7px}
+  .jx-site .jx-editorial-side-caption{display:none}
+  .jx-site .jx-gallery-grid{grid-template-columns:1fr;gap:12px}
+  .jx-site .jx-gallery-wide{min-height:clamp(250px,74vw,380px)}
+  .jx-site .jx-gallery-narrow{min-height:clamp(410px,118vw,525px)}
+  .jx-site .jx-wide-shot{width:96%;height:81%;left:2%;top:9%;
+    border-width:3px;transform:rotate(.5deg)}
+  .jx-site .jx-narrow-shot{height:92%;top:4%;max-width:92%;
+    border-width:4px;transform:translateX(-50%) rotate(-.8deg)}
+  .jx-site .jx-art-index{font-size:8px;top:9px;left:10px;padding:5px 8px}
+  .jx-site .jx-art-caption{font-size:8px;bottom:9px}
+  .jx-site .carousel-arrow{width:31px;height:31px;opacity:.8}
+}
+@media(max-width:370px){.jx-site .jx-editorial-stage{min-height:285px}}

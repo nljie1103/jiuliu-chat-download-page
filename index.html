@@ -11,9 +11,9 @@
 (()=>{try{const a=localStorage.getItem('jiuliu-theme');const h=new Date().getHours();document.documentElement.dataset.theme=a||(h>=7&&h<19?'light':'dark');const l=localStorage.getItem('jiuliu-lang');const langs=navigator.languages?.length?navigator.languages:[navigator.language||''];const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';const zh=langs.some(x=>/^zh(?:-|$)/i.test(x))||['Asia/Shanghai','Asia/Hong_Kong','Asia/Macau','Asia/Taipei'].includes(tz);document.documentElement.dataset.lang=l||(zh?'zh-CN':'en');document.documentElement.lang=document.documentElement.dataset.lang}catch(e){document.documentElement.dataset.theme='dark';document.documentElement.dataset.lang='zh-CN'}})();
 </script>
 <link id="dynamic-favicon" rel="icon" href="data:,">
-<link rel="stylesheet" href="./assets/css/style.css?v=10.3.0">
-<link rel="stylesheet" href="./assets/css/studio.css?v=10.3.0">
-<link rel="stylesheet" href="./assets/css/refined.css?v=10.3.0"></head>
+<link rel="stylesheet" href="./assets/css/style.css?v=10.3.1">
+<link rel="stylesheet" href="./assets/css/studio.css?v=10.3.1">
+<link rel="stylesheet" href="./assets/css/refined.css?v=10.3.1"></head>
 <body data-page="home" class="jx-body"><a class="jx-skip-link" href="#main" data-i18n="studio.skip">跳转至正文</a>
 <div class="jx-site">
 <header class="jx-header" id="top">
@@ -51,15 +51,15 @@
       </div>
       <div class="jx-hero-bottom"><span class="jx-pulse-dot"></span><span data-hero-version>查看发布版本</span><span class="jx-hero-sep">/</span><span data-i18n="studio.heroBottom">桌面与手机，保持连接</span></div>
     </div>
-    <div class="jx-hero-visual" aria-label="HuLa 开源客户端截图视觉展示">
+    <div class="jx-hero-visual" aria-label="九流Chat 桌面端与移动端本地截图展示">
       <div class="jx-luminous-arc" aria-hidden="true"></div>
       <div class="jx-circle-type" aria-hidden="true">GOOD CONVERSATIONS · GOOD COMPANY ·</div>
       <div class="jx-display-panel" aria-hidden="true"><span>DESKTOP</span><b>01/02</b></div>
       <div class="jx-desktop-frame">
         <div class="jx-desktop-bar"><div><i></i><i></i><i></i></div><span>JiuLiu Chat</span><small>Windows</small></div>
-        <div class="stage-screen jx-desktop-inner"><img data-hero-pc data-upstream-file="img2-1.webp" src="./assets/img/hula/img2-1.webp" alt="HuLa 官方 Windows 客户端界面截图" width="1000" height="650" fetchpriority="high" decoding="async"><div class="source-missing jx-photo-fallback" hidden>桌面端界面展示<br><small>可上传真实截图至 /main1</small></div></div>
+        <div class="stage-screen jx-desktop-inner"><img data-hero-pc alt="九流Chat Windows 客户端界面截图" width="1000" height="650" fetchpriority="high" decoding="async" hidden><div class="source-missing jx-photo-fallback">桌面端界面展示<br><small>可上传真实截图至 /main1</small></div></div>
       </div>
-      <div class="jx-mobile-frame"><div class="jx-mobile-hardware"><span></span></div><div class="stage-phone-face jx-mobile-inner"><img data-hero-mobile data-upstream-file="img3-1.webp" src="./assets/img/hula/img3-1.webp" alt="HuLa 官方移动客户端界面截图" width="360" height="800" decoding="async"><div class="source-missing jx-photo-fallback" hidden>移动端界面<br><small>/main3</small></div></div><div class="jx-phone-bottom"></div></div>
+      <div class="jx-mobile-frame"><div class="jx-mobile-hardware"><span></span></div><div class="stage-phone-face jx-mobile-inner"><img data-hero-mobile alt="九流Chat Android 客户端界面截图" width="360" height="800" decoding="async" hidden><div class="source-missing jx-photo-fallback">移动端界面<br><small>/main3</small></div></div><div class="jx-phone-bottom"></div></div>
       <div class="jx-sticker" aria-hidden="true"><span>MADE<br>FOR<br>US.</span><b>↗</b></div>
       <div class="jx-hero-slice" aria-hidden="true">CONNECTED / ON YOUR TERMS</div>
     </div>
@@ -75,24 +75,24 @@
   <div class="jx-wrap jx-editorial-stage">
     <div class="jx-editorial-text" aria-hidden="true">THIS<br>IS OUR<br>SPACE.</div>
     <div class="jx-editorial-glow" aria-hidden="true"></div>
-    <div class="jx-poster-frame shot carousel" data-autoplay="6400" data-carousel data-gallery-key="main2"><div class="carousel-track" data-gallery="main2"></div><div class="shot-placeholder"><strong data-i18n="studio.posterPlaceholder">聊天界面 · 真实截图</strong><p>HuLa OSS / MAIN2</p></div><button type="button" class="carousel-arrow prev" aria-label="上一张">‹</button><button type="button" class="carousel-arrow next" aria-label="下一张">›</button><div class="carousel-dots" aria-label="截图切换"></div></div>
+    <div class="jx-poster-frame shot carousel" data-autoplay="6400" data-carousel data-gallery-key="main2"><div class="carousel-track" data-gallery="main2"></div><div class="shot-placeholder"><strong data-i18n="studio.posterPlaceholder">聊天界面 · 真实截图</strong><p>/main2</p></div><button type="button" class="carousel-arrow prev" aria-label="上一张">‹</button><button type="button" class="carousel-arrow next" aria-label="下一张">›</button><div class="carousel-dots" aria-label="截图切换"></div></div>
     <div class="jx-editorial-badge"><span>WINDOWS</span><b>✦</b><span>FEEL AT HOME</span></div>
     <div class="jx-editorial-side-caption">A PRIVATE PLACE<br>FOR EVERYDAY CONVERSATIONS</div>
   </div>
 </section>
 <section class="jx-gallery-section" id="screens" aria-labelledby="jx-gallery-title">
-  <div class="jx-wrap jx-gallery-top"><div class="jx-caption"><span>02 / AT A GLANCE</span><i></i><span data-i18n="studio.galleryTag">两端，一样自在</span></div><h2 id="jx-gallery-title" data-i18n="studio.galleryTitle">真正的软件界面，<br>不需要过度包装。</h2><p data-i18n="studio.galleryDesc">打开电脑，继续交流；拿起手机，带走联系。展示来自开源 HuLa 的真实界面，实际以你的九流Chat 构建版本为准。</p></div>
+  <div class="jx-wrap jx-gallery-top"><div class="jx-caption"><span>02 / AT A GLANCE</span><i></i><span data-i18n="studio.galleryTag">两端，一样自在</span></div><h2 id="jx-gallery-title" data-i18n="studio.galleryTitle">真正的软件界面，<br>不需要过度包装。</h2><p data-i18n="studio.galleryDesc">打开电脑，继续交流；拿起手机，带走联系。截图均从本地目录自动读取，展示内容以你上传的九流Chat客户端界面为准。</p></div>
   <div class="jx-wrap jx-gallery-grid">
     <div class="jx-gallery-wide jx-gallery-art"><span class="jx-art-index">WINDOWS / 01</span><div class="jx-gallery-dots" aria-hidden="true"></div><div class="jx-wide-shot shot carousel" data-autoplay="6800" data-carousel data-gallery-key="main4"><div class="carousel-track" data-gallery="main4"></div><div class="shot-placeholder"><strong>WINDOWS</strong><p>/main4</p></div><button type="button" class="carousel-arrow prev" aria-label="上一张">‹</button><button type="button" class="carousel-arrow next" aria-label="下一张">›</button><div class="carousel-dots" aria-label="截图切换"></div></div><span class="jx-art-caption">THE DESKTOP EXPERIENCE <b>↗</b></span></div>
     <div class="jx-gallery-narrow jx-gallery-art"><span class="jx-art-index">ANDROID / 02</span><div class="jx-mobile-halo" aria-hidden="true"></div><div class="jx-narrow-shot shot carousel" data-autoplay="5800" data-carousel data-gallery-key="main3"><div class="carousel-track" data-gallery="main3"></div><div class="shot-placeholder"><strong>ANDROID</strong><p>/main3</p></div><button type="button" class="carousel-arrow prev" aria-label="上一张">‹</button><button type="button" class="carousel-arrow next" aria-label="下一张">›</button><div class="carousel-dots" aria-label="截图切换"></div></div><span class="jx-art-caption">ALWAYS WITH YOU <b>↗</b></span></div>
   </div>
-  <div class="jx-wrap jx-gallery-credit" data-i18n="visual.credit">示例素材来自 HuLa 开源项目 · 实际客户端界面可能不同</div>
+  <div class="jx-wrap jx-gallery-credit" data-i18n="visual.credit">截图自动读取本地文件夹 · 更换图片后刷新即可更新</div>
 </section>
 <section class="jx-values" aria-label="产品特点"><div class="jx-wrap jx-values-grid"><div class="jx-value"><span>01</span><div class="jx-value-icon">⌘</div><h3 data-i18n="studio.value1Title">为熟人而设计</h3><p data-i18n="studio.value1Desc">把注意力放回每一次对话，而不是推荐与流量。</p></div><div class="jx-value"><span>02</span><div class="jx-value-icon">◎</div><h3 data-i18n="studio.value2Title">自有服务空间</h3><p data-i18n="studio.value2Desc">服务器自行部署，账户与运行环境由运营者管理。</p></div><div class="jx-value"><span>03</span><div class="jx-value-icon">⇄</div><h3 data-i18n="studio.value3Title">桌面与移动端</h3><p data-i18n="studio.value3Desc">在 Windows 和 Android 之间选择适合自己的方式。</p></div></div></section>
 <section class="jx-download-section" id="download" aria-labelledby="jx-download-heading"><div class="jx-wrap">
  <div class="jx-download-lead"><div class="jx-caption jx-caption-light"><span>03 / GET JIULIU CHAT</span><i></i><span data-i18n="studio.downloadTag">现在就开始</span></div><div class="jx-download-headline"><h2 id="jx-download-heading" data-i18n="studio.downloadTitle">下一段对话，<br>从这里开始。</h2><p data-i18n="download.desc">根据设备选择安装包。客户端版本、更新日志和 SHA-256 校验数据由管理后台维护。</p></div></div>
  <div class="jx-download-list download-grid" data-download-grid id="download-grid"><article class="download-card muted-card dynamic-empty"><div class="platform-copy"><span>LOOKING FOR BUILDS</span><h3 data-i18n="download.scanning">正在读取安装包…</h3><p data-i18n="download.scanningDesc">从 /app 自动识别上传的应用安装包。</p></div></article></div>
- <div class="jx-release-layout"><div class="release-center" id="release-center"><div class="release-center-head"><div><div class="section-kicker">RELEASE NOTES</div><h3 data-i18n="release.title">版本更新记录</h3><p data-i18n="release.desc">了解最新更新，查找历史安装包。</p></div><span class="release-site-version">WEBSITE v10.3.0</span></div><div id="release-list" class="release-list" aria-live="polite"><p class="release-empty" data-i18n="release.empty">安装包发布后，这里会展示更新内容。</p></div><details class="history-panel" id="history-panel" hidden><summary data-i18n="release.history">历史版本下载</summary><div id="release-history"></div></details></div>
+ <div class="jx-release-layout"><div class="release-center" id="release-center"><div class="release-center-head"><div><div class="section-kicker">RELEASE NOTES</div><h3 data-i18n="release.title">版本更新记录</h3><p data-i18n="release.desc">了解最新更新，查找历史安装包。</p></div><span class="release-site-version">WEBSITE v10.3.1</span></div><div id="release-list" class="release-list" aria-live="polite"><p class="release-empty" data-i18n="release.empty">安装包发布后，这里会展示更新内容。</p></div><details class="history-panel" id="history-panel" hidden><summary data-i18n="release.history">历史版本下载</summary><div id="release-history"></div></details></div>
  <div class="jx-support-sidebar"><section class="download-guide"><div class="section-kicker">GETTING STARTED</div><h3 data-i18n="guide.title">安装帮助</h3><details><summary data-i18n="guide.androidTitle">Android 如何安装 APK？</summary><p data-i18n="guide.androidBody">下载后通过文件管理器打开 APK。请先确认来源可信，再按系统提示安装。</p></details><details><summary data-i18n="guide.windowsTitle">Windows 出现安全提示怎么办？</summary><p data-i18n="guide.windowsBody">只从本站下载，核对 SHA-256。无法确定风险时请暂停安装。</p></details><details><summary data-i18n="guide.verifyTitle">如何验证安装包完整性？</summary><p data-i18n="guide.verifyBody">Windows 使用 Get-FileHash，其他系统使用 shasum -a 256。</p></details></section>
  <section class="qr-panel" id="qr-panel" hidden><div class="section-kicker">MOBILE DOWNLOAD</div><h3 data-i18n="qr.title">手机扫码下载</h3><div class="qr-inner"><img src="./assets/img/scan-download.png?v=10.0.0" width="144" height="144" loading="lazy" alt="九流Chat 官网二维码"><p data-i18n="qr.desc">扫描二维码打开官网，获取 Android APK。</p></div><small data-i18n="qr.domain">二维码对应 chat.jiuliu.org 官网地址。</small></section></div></div>
 </div></section>
@@ -101,6 +101,6 @@
 <footer class="jx-footer"><div class="jx-wrap jx-footer-inner"><a class="jx-footer-brand" href="#top"><span>九</span><b>九流Chat</b><small>PRIVATE MESSENGER</small></a><p data-i18n="footer.copyright">© 2026 九流Chat. 保留所有权利。</p><nav><a href="./about.html" data-i18n="footer.about">关于我们</a><a href="./privacy.html" data-i18n="footer.privacy">隐私政策</a><a href="#download" data-i18n="nav.download">下载</a></nav></div></footer>
 </div>
 <dialog class="image-lightbox" id="image-lightbox" aria-label="截图大图预览"><button class="lightbox-close" aria-label="关闭" type="button">×</button><button class="lightbox-prev" aria-label="上一张" type="button">‹</button><img class="lightbox-image" alt=""><button class="lightbox-next" aria-label="下一张" type="button">›</button><div class="lightbox-count"></div></dialog>
-<script defer src="./assets/js/main.js?v=10.3.0"></script>
+<script defer src="./assets/js/main.js?v=10.3.1"></script>
 </body>
 </html>
