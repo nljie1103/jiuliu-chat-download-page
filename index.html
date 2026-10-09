@@ -11,10 +11,10 @@
 (()=>{try{const a=localStorage.getItem('jiuliu-theme');const h=new Date().getHours();document.documentElement.dataset.theme=a||(h>=7&&h<19?'light':'dark');const l=localStorage.getItem('jiuliu-lang');const langs=navigator.languages?.length?navigator.languages:[navigator.language||''];const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';const zh=langs.some(x=>/^zh(?:-|$)/i.test(x))||['Asia/Shanghai','Asia/Hong_Kong','Asia/Macau','Asia/Taipei'].includes(tz);document.documentElement.dataset.lang=l||(zh?'zh-CN':'en');document.documentElement.lang=document.documentElement.dataset.lang}catch(e){document.documentElement.dataset.theme='dark';document.documentElement.dataset.lang='zh-CN'}})();
 </script>
 <link id="dynamic-favicon" rel="icon" href="data:,">
-<link rel="stylesheet" href="./assets/css/style.css?v=10.2.0">
-<link rel="stylesheet" href="./assets/css/studio.css?v=10.2.0">
-</head>
-<body data-page="home" class="jx-body">
+<link rel="stylesheet" href="./assets/css/style.css?v=10.3.0">
+<link rel="stylesheet" href="./assets/css/studio.css?v=10.3.0">
+<link rel="stylesheet" href="./assets/css/refined.css?v=10.3.0"></head>
+<body data-page="home" class="jx-body"><a class="jx-skip-link" href="#main" data-i18n="studio.skip">跳转至正文</a>
 <div class="jx-site">
 <header class="jx-header" id="top">
   <div class="jx-nav-shell">
@@ -35,7 +35,7 @@
     </div>
   </div>
 </header>
-<main>
+<main id="main">
 <section class="jx-hero" aria-labelledby="jx-hero-head">
   <div class="jx-hero-grain" aria-hidden="true"></div>
   <div class="jx-hero-glow" aria-hidden="true"></div>
@@ -92,7 +92,7 @@
 <section class="jx-download-section" id="download" aria-labelledby="jx-download-heading"><div class="jx-wrap">
  <div class="jx-download-lead"><div class="jx-caption jx-caption-light"><span>03 / GET JIULIU CHAT</span><i></i><span data-i18n="studio.downloadTag">现在就开始</span></div><div class="jx-download-headline"><h2 id="jx-download-heading" data-i18n="studio.downloadTitle">下一段对话，<br>从这里开始。</h2><p data-i18n="download.desc">根据设备选择安装包。客户端版本、更新日志和 SHA-256 校验数据由管理后台维护。</p></div></div>
  <div class="jx-download-list download-grid" data-download-grid id="download-grid"><article class="download-card muted-card dynamic-empty"><div class="platform-copy"><span>LOOKING FOR BUILDS</span><h3 data-i18n="download.scanning">正在读取安装包…</h3><p data-i18n="download.scanningDesc">从 /app 自动识别上传的应用安装包。</p></div></article></div>
- <div class="jx-release-layout"><div class="release-center" id="release-center"><div class="release-center-head"><div><div class="section-kicker">RELEASE NOTES</div><h3 data-i18n="release.title">版本更新记录</h3><p data-i18n="release.desc">了解最新更新，查找历史安装包。</p></div><span class="release-site-version">WEBSITE v10.2.0</span></div><div id="release-list" class="release-list" aria-live="polite"><p class="release-empty" data-i18n="release.empty">安装包发布后，这里会展示更新内容。</p></div><details class="history-panel" id="history-panel" hidden><summary data-i18n="release.history">历史版本下载</summary><div id="release-history"></div></details></div>
+ <div class="jx-release-layout"><div class="release-center" id="release-center"><div class="release-center-head"><div><div class="section-kicker">RELEASE NOTES</div><h3 data-i18n="release.title">版本更新记录</h3><p data-i18n="release.desc">了解最新更新，查找历史安装包。</p></div><span class="release-site-version">WEBSITE v10.3.0</span></div><div id="release-list" class="release-list" aria-live="polite"><p class="release-empty" data-i18n="release.empty">安装包发布后，这里会展示更新内容。</p></div><details class="history-panel" id="history-panel" hidden><summary data-i18n="release.history">历史版本下载</summary><div id="release-history"></div></details></div>
  <div class="jx-support-sidebar"><section class="download-guide"><div class="section-kicker">GETTING STARTED</div><h3 data-i18n="guide.title">安装帮助</h3><details><summary data-i18n="guide.androidTitle">Android 如何安装 APK？</summary><p data-i18n="guide.androidBody">下载后通过文件管理器打开 APK。请先确认来源可信，再按系统提示安装。</p></details><details><summary data-i18n="guide.windowsTitle">Windows 出现安全提示怎么办？</summary><p data-i18n="guide.windowsBody">只从本站下载，核对 SHA-256。无法确定风险时请暂停安装。</p></details><details><summary data-i18n="guide.verifyTitle">如何验证安装包完整性？</summary><p data-i18n="guide.verifyBody">Windows 使用 Get-FileHash，其他系统使用 shasum -a 256。</p></details></section>
  <section class="qr-panel" id="qr-panel" hidden><div class="section-kicker">MOBILE DOWNLOAD</div><h3 data-i18n="qr.title">手机扫码下载</h3><div class="qr-inner"><img src="./assets/img/scan-download.png?v=10.0.0" width="144" height="144" loading="lazy" alt="九流Chat 官网二维码"><p data-i18n="qr.desc">扫描二维码打开官网，获取 Android APK。</p></div><small data-i18n="qr.domain">二维码对应 chat.jiuliu.org 官网地址。</small></section></div></div>
 </div></section>
@@ -101,6 +101,6 @@
 <footer class="jx-footer"><div class="jx-wrap jx-footer-inner"><a class="jx-footer-brand" href="#top"><span>九</span><b>九流Chat</b><small>PRIVATE MESSENGER</small></a><p data-i18n="footer.copyright">© 2026 九流Chat. 保留所有权利。</p><nav><a href="./about.html" data-i18n="footer.about">关于我们</a><a href="./privacy.html" data-i18n="footer.privacy">隐私政策</a><a href="#download" data-i18n="nav.download">下载</a></nav></div></footer>
 </div>
 <dialog class="image-lightbox" id="image-lightbox" aria-label="截图大图预览"><button class="lightbox-close" aria-label="关闭" type="button">×</button><button class="lightbox-prev" aria-label="上一张" type="button">‹</button><img class="lightbox-image" alt=""><button class="lightbox-next" aria-label="下一张" type="button">›</button><div class="lightbox-count"></div></dialog>
-<script defer src="./assets/js/main.js?v=10.2.0"></script>
+<script defer src="./assets/js/main.js?v=10.3.0"></script>
 </body>
 </html>

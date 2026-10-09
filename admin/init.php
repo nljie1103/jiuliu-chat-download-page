@@ -71,7 +71,7 @@ try {
         echo "Permissions repaired. No password or release data changed.\n";
         exit(0);
     }
-    echo "JiuLiu Chat website admin v10.2.0\n";
+    echo "JiuLiu Chat website admin v10.3.0\n";
     echo "Choose any non-empty password (no minimum length / complexity restrictions).\n";
     echo "Password: ";
     $pw=rtrim((string)fgets(STDIN),"\r\n");

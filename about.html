@@ -1,93 +1,19 @@
-<!DOCTYPE html>
-
-<html data-lang="zh-CN" data-theme="dark" lang="zh-CN">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="#10162b" name="theme-color"/>
-<meta content="了解九流Chat 的理念、定位与开源基础。" name="description"/>
-<title>关于我们 · 九流Chat</title>
-
-
-<script>
-    (() => {
-      const themeKey = 'jiuliu-theme';
-      const langKey = 'jiuliu-lang';
-      const storedTheme = localStorage.getItem(themeKey);
-      const hour = new Date().getHours();
-      const theme = storedTheme || ((hour >= 7 && hour < 19) ? 'light' : 'dark');
-      document.documentElement.dataset.theme = theme;
-      const storedLang = localStorage.getItem(langKey);
-      let lang = storedLang;
-      if (!lang) {
-        const langs = navigator.languages?.length ? navigator.languages : [navigator.language || ''];
-        const hasZh = langs.some((item) => /^zh(?:-|$)/i.test(item));
-        const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-        const chineseZones = ['Asia/Shanghai','Asia/Hong_Kong','Asia/Macau','Asia/Taipei','Asia/Chongqing','Asia/Harbin','Asia/Urumqi'];
-        lang = (hasZh || chineseZones.includes(timezone)) ? 'zh-CN' : 'en';
-      }
-      document.documentElement.dataset.lang = lang;
-      document.documentElement.lang = lang;
-    })();
-  </script>
-<link href="data:," id="dynamic-favicon" rel="icon"/><link href="./assets/css/style.css?v=10.2.0" rel="stylesheet"/>
-</head>
-<body data-page="about">
-<canvas aria-hidden="true" id="particle-canvas"></canvas>
-<div aria-hidden="true" class="page-bg"><span class="aurora aurora-a"></span><span class="aurora aurora-b"></span><span class="aurora aurora-c"></span><span class="aurora aurora-d"></span><span class="light-beam beam-a"></span><span class="light-beam beam-b"></span><span class="grain"></span><span class="mesh"></span></div>
-<header class="site-header">
-<div class="nav-wrap">
-<a aria-label="九流Chat 首页" class="brand" data-i18n-aria="brand.homeAria" href="./index.html"><span class="brand-logo-wrap is-missing"><img alt="" class="brand-logo" data-brand-logo="" onerror="this.parentElement.classList.add('is-missing')"/><span class="brand-logo-fallback">九</span></span><span class="brand-copy"><strong data-i18n="brand.name">九流Chat</strong><small data-i18n="brand.sub">PRIVATE MESSENGER</small></span></a>
-<nav aria-label="主导航" class="nav-links" data-i18n-aria="nav.aria">
-<a data-i18n="nav.home" href="./index.html">首页</a>
-<a data-i18n="nav.product" href="./index.html#features">产品</a>
-<a data-i18n="nav.interface" href="./index.html#screens">界面</a>
-<a data-i18n="nav.download" href="./index.html#download">下载</a>
-<a class="active" data-i18n="nav.about" href="./about.html">关于我们</a>
-</nav>
-<div aria-label="页面设置" class="nav-tools">
-<button aria-label="切换深浅色模式" class="tool-button theme-toggle" id="theme-toggle" title="切换深浅色模式" type="button">
-<svg aria-hidden="true" class="icon icon-sun" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path></svg>
-<svg aria-hidden="true" class="icon icon-moon" viewbox="0 0 24 24"><path d="M20.2 15.3A8.2 8.2 0 0 1 8.7 3.8 8.6 8.6 0 1 0 20.2 15.3Z"></path></svg>
-</button>
-<button aria-label="切换语言" class="tool-button lang-toggle" id="lang-toggle" title="切换语言" type="button">
-<svg aria-hidden="true" class="icon icon-globe" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
-<span id="lang-label">中文</span>
-</button>
-</div>
-<a class="nav-download" href="./index.html#download"><span data-i18n="nav.downloadClient">下载客户端</span> <b>↘</b></a>
-</div>
-</header>
-<main class="legal-main shell">
-<section class="legal-hero">
-<div class="eyebrow"><i></i><span data-i18n="aboutPage.eyebrow">ABOUT JIULIU CHAT</span></div>
-<h1 data-i18n="aboutPage.title">让聊天回到朋友之间。</h1>
-<p data-i18n="aboutPage.lead">九流Chat 是一个面向朋友、小团队与私人社群的聊天项目。我们希望交流可以更自由、更少噪音，同时让用户更清楚自己在使用什么、和谁交流。</p>
-</section>
-<section class="legal-section">
+<!doctype html><html lang="zh-CN" data-theme="dark" data-lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171329"><meta name="color-scheme" content="dark light"><meta name="description" content="了解九流Chat 的理念、定位与开源基础。"><title>关于我们 · 九流Chat</title><script>
+(()=>{try{const a=localStorage.getItem('jiuliu-theme');const h=new Date().getHours();document.documentElement.dataset.theme=a||(h>=7&&h<19?'light':'dark');const l=localStorage.getItem('jiuliu-lang');const langs=navigator.languages?.length?navigator.languages:[navigator.language||''];const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';const zh=langs.some(x=>/^zh(?:-|$)/i.test(x))||['Asia/Shanghai','Asia/Hong_Kong','Asia/Macau','Asia/Taipei'].includes(tz);document.documentElement.dataset.lang=l||(zh?'zh-CN':'en');document.documentElement.lang=document.documentElement.dataset.lang}catch(e){document.documentElement.dataset.theme='dark';document.documentElement.dataset.lang='zh-CN'}})();
+</script><link id="dynamic-favicon" rel="icon" href="data:,"><link rel="stylesheet" href="./assets/css/style.css?v=10.3.0"><link rel="stylesheet" href="./assets/css/studio.css?v=10.3.0"><link rel="stylesheet" href="./assets/css/refined.css?v=10.3.0"></head><body data-page="about" class="jx-body jx-inner-body"><a class="jx-skip-link" href="#main" data-i18n="studio.skip">跳转至正文</a><div class="jx-site"><header class="jx-header jx-inner-header" id="top"><div class="jx-nav-shell">
+<a class="jx-brand brand" href="./index.html" aria-label="九流Chat 首页" data-i18n-aria="brand.homeAria"><span class="brand-logo-wrap is-missing"><img class="brand-logo" data-brand-logo alt="" onerror="this.parentElement.classList.add('is-missing')"><span class="brand-logo-fallback">九</span></span><span class="jx-brand-name"><strong data-i18n="brand.name">九流Chat</strong><small>PRIVATE / BY DESIGN</small></span></a>
+<nav class="jx-menu nav-links" aria-label="主导航" data-i18n-aria="nav.aria"><a href="./index.html" data-i18n="nav.home">首页</a><a href="./index.html#experience" data-i18n="nav.product">体验</a><a href="./index.html#screens" data-i18n="nav.interface">界面</a><a href="./about.html" data-i18n="nav.about" class="active" aria-current="page">关于我们</a></nav>
+<div class="jx-nav-actions"><button class="jx-icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none"><path d="M20.2 15.3A8.2 8.2 0 0 1 8.7 3.8 8.6 8.6 0 1 0 20.2 15.3Z"/></svg></button><button class="jx-icon-btn jx-lang-btn lang-toggle" id="lang-toggle" type="button" aria-label="切换语言" title="切换语言"><span id="lang-label">中文</span><span class="jx-chevron">⌄</span></button><a class="jx-nav-cta" href="./index.html#download"><span data-i18n="nav.downloadClient">获取客户端</span><span aria-hidden="true">↗</span></a></div></div></header><main id="main" class="jx-legal-main"><section class="jx-legal-hero jx-legal-hero-about"><div class="jx-wrap jx-legal-hero-inner"><div class="jx-legal-hero-copy"><div class="jx-legal-overline"><span class="jx-overline-pip"></span>01 / ABOUT<span class="jx-legal-overline-rule"></span>JIULIU CHAT</div><div class="eyebrow"><i></i><span data-i18n="aboutPage.eyebrow">ABOUT JIULIU CHAT</span></div><h1 data-i18n="aboutPage.title">让聊天回到朋友之间。</h1><p data-i18n="aboutPage.lead">九流Chat 是一个面向朋友、小团队与私人社群的聊天项目。我们希望交流可以更自由、更少噪音，同时让用户更清楚自己在使用什么、和谁交流。</p></div><div class="jx-legal-hero-art" aria-hidden="true"><div class="jx-orbit-one"></div><div class="jx-orbit-two"></div><div class="jx-art-title">OUR APPROACH</div><div class="jx-art-symbol">九</div><div class="jx-art-stamp">A SPACE FOR<br>REAL CONNECTIONS <span>✳</span></div></div></div><div class="jx-legal-hero-number" aria-hidden="true">01</div></section><section class="jx-about-story-wrap"><div class="jx-wrap"><div class="jx-legal-section-label">01 / WHY THIS EXISTS</div><section class="jx-about-story">
 <h2 data-i18n="aboutPage.storyTitle">我们为什么做九流Chat</h2>
 <p data-i18n="aboutPage.story">很多聊天产品围绕公共内容、推荐和流量建立。九流Chat 选择相反的方向：把重点放在熟人关系、主动连接和日常聊天本身。它不试图成为另一个公共广场，而是希望成为一个安静、可控、属于自己圈子的空间。</p>
-</section>
-<section aria-label="九流Chat 理念" class="legal-grid">
-<article class="legal-card"><span class="index">01 · OPEN</span><h2 data-i18n="aboutPage.value1Title">自由表达</h2><p data-i18n="aboutPage.value1Desc">尊重不同观点与表达方式，减少公共流量和推荐机制对交流的塑形。</p></article>
-<article class="legal-card"><span class="index">02 · PRIVATE</span><h2 data-i18n="aboutPage.value2Title">私密连接</h2><p data-i18n="aboutPage.value2Desc">优先服务朋友、小团队和受邀请成员，让关系本身比曝光量更重要。</p></article>
-<article class="legal-card"><span class="index">03 · CHOICE</span><h2 data-i18n="aboutPage.value3Title">自主选择</h2><p data-i18n="aboutPage.value3Desc">用户和运营者可以更清楚地决定账号、成员、客户端与服务的使用方式。</p></article>
-</section>
-<section class="legal-section">
+</section></div></section><section class="jx-about-principles"><div class="jx-wrap"><div class="jx-about-section-heading"><div class="jx-legal-section-label">02 / OUR VALUES</div><div class="jx-about-section-sub">SMALL CIRCLES. MEANINGFUL CONNECTIONS.</div></div><section aria-label="九流Chat 理念" class="jx-about-values">
+<article class="jx-about-value"><span class="index">01 · OPEN</span><h2 data-i18n="aboutPage.value1Title">自由表达</h2><p data-i18n="aboutPage.value1Desc">尊重不同观点与表达方式，减少公共流量和推荐机制对交流的塑形。</p></article>
+<article class="jx-about-value"><span class="index">02 · PRIVATE</span><h2 data-i18n="aboutPage.value2Title">私密连接</h2><p data-i18n="aboutPage.value2Desc">优先服务朋友、小团队和受邀请成员，让关系本身比曝光量更重要。</p></article>
+<article class="jx-about-value"><span class="index">03 · CHOICE</span><h2 data-i18n="aboutPage.value3Title">自主选择</h2><p data-i18n="aboutPage.value3Desc">用户和运营者可以更清楚地决定账号、成员、客户端与服务的使用方式。</p></article>
+</section></div></section><section class="jx-about-details"><div class="jx-wrap"><div class="jx-legal-section-label">03 / THE DETAILS</div><section class="jx-about-detail">
 <h2 data-i18n="aboutPage.boundaryTitle">开放，但不是无边界</h2>
 <p data-i18n="aboutPage.boundary">开放表达不等于鼓励骚扰、滥用或违法行为。九流Chat 尊重表达自由，也要求使用者遵守适用法律以及成员之间共同认可的规则。</p>
-</section>
-<section class="legal-section">
+</section><section class="jx-about-detail">
 <h2 data-i18n="aboutPage.openSourceTitle">开源基础</h2>
 <p data-i18n="aboutPage.openSource">九流Chat 基于 HuLa 开源项目进行二次构建。HuLa 使用 Apache License 2.0 开源；原项目的版权与许可声明仍归其各自权利人所有。</p>
-</section>
-<a class="legal-back" href="./index.html"><span>←</span><span data-i18n="aboutPage.back">返回下载页</span></a>
-</main>
-<footer class="site-footer shell">
-<a class="brand footer-brand" href="./index.html"><span class="brand-logo-wrap is-missing"><img alt="" class="brand-logo" data-brand-logo="" onerror="this.parentElement.classList.add('is-missing')"/><span class="brand-logo-fallback">九</span></span><span class="brand-copy"><strong data-i18n="brand.name">九流Chat</strong><small data-i18n="brand.sub">PRIVATE MESSENGER</small></span></a>
-<p class="copyright" data-i18n="footer.copyright">© 2026 九流Chat. 保留所有权利。</p>
-<div class="footer-links"><a data-i18n="nav.home" href="./index.html">首页</a><a data-i18n="nav.download" href="./index.html#download">下载</a><a data-i18n="footer.about" href="./about.html">关于我们</a><a data-i18n="footer.privacy" href="./privacy.html">隐私政策</a></div>
-</footer>
-<script src="./assets/js/main.js?v=10.2.0"></script>
-</body>
-</html>
+</section></div></section><section class="jx-legal-cta"><div class="jx-wrap"><span>KEEP THE CONVERSATION GOING</span><a href="./index.html#download" data-i18n="nav.downloadClient">获取客户端</a></div></section></main><footer class="jx-footer"><div class="jx-wrap jx-footer-inner"><a class="jx-footer-brand" href="./index.html"><span>九</span><b>九流Chat</b><small>PRIVATE MESSENGER</small></a><p data-i18n="footer.copyright">© 2026 九流Chat. 保留所有权利。</p><nav><a href="./about.html" data-i18n="footer.about">关于我们</a><a href="./privacy.html" data-i18n="footer.privacy">隐私政策</a><a href="./index.html#download" data-i18n="nav.download">下载</a></nav></div></footer></div><script defer src="./assets/js/main.js?v=10.3.0"></script></body></html>

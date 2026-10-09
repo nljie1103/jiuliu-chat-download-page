@@ -1,4 +1,4 @@
-# 九流Chat 下载官网 v10.2.0 — Nginx + PHP 快速部署
+# 九流Chat 下载官网 v10.3.0 — Nginx + PHP 快速部署
 
 1. 在宝塔创建 PHP 8.0+ 的 HTTPS 网站，并把本 ZIP **全部文件直接解压至网站根目录**（确认 `index.html`、`manifest.php` 在根目录）。
 2. 将 `nginx-security.conf.txt` 的规则加入对应网站的 `server {}`；`nginx -t` 通过后重载 Nginx。确认 `https://域名/admin/private/auth.php`、`/admin/lib.php`、`/admin/init.php` 均为 404。
