@@ -4,7 +4,7 @@
 
 ## 运行要求
 
-- Nginx + PHP-FPM，PHP **8.0+**（建议 8.2/8.3）。
+- Nginx + PHP-FPM，PHP **8.0+**（建议 8.2/8.3），并启用 PHP 标准 `zlib`（用于无需 GD 扩展的图形验证码）。
 - 为网站域名配置有效的 **HTTPS**；管理后台没有 HTTP 例外。
 - 宝塔或其他 Nginx 面板均可，安装包目录保持可被浏览器正常下载。
 - 后台 PHP 数据存于 `admin/private/`，**部署前必须将 `nginx-security.conf.txt` 里的安全规则添加到 Nginx 的 `server {}` 中**。
@@ -16,22 +16,22 @@
 3. 在宝塔「网站 → 该站点 → 配置文件」找到实际站点的 Nginx `server { ... }`，将 `nginx-security.conf.txt` 的 4 条 `location` 规则添加进去。**放进网站文件夹不会自动生效。** 不要覆盖已有 PHP、SSL 配置。
 4. 使用 `nginx -t` 检查语法，成功后执行 `nginx -s reload`（或者点击宝塔的保存/重载功能）。先检查安全地址：`https://你的域名/admin/private/auth.php` 和 `https://你的域名/admin/lib.php` 均应返回 404。`/admin/private/`、`/admin/init.php` 同样返回 404。**这些安全检查不通过就不要初始化账号。**
 5. 确认 PHP 正在解析：访问 `https://你的域名/manifest.php` 应得到 JSON，含 `"siteVersion":"10.0.0"`；**不能显示 PHP 源码**。使用纯静态配置会暴露敏感源代码，严禁继续部署。
-6. 确认 PHP-FPM 的运行账户。宝塔通常为 `www`，但请以实际进程为准。只让 PHP 运行账户拥有 `admin/private/` 写权限；如需后台上传，给 `app/` 写权限。**不要 chmod 777。** 示例命令（网站根目录执行）：
+6. **全新安装无需手动 `chown/chmod`。** SSH 进入网站根目录，以 root 执行一次 CLI 初始化：
 
    ```bash
-   sudo chown -R www:www admin/private app
-   sudo chmod 700 admin/private
-   sudo chmod 750 app
+   sudo php admin/init.php
    ```
 
-   以上 `www` 是示例，不适合你的账户时必须替换。
-7. SSH 进入网站根目录，运行一次初始化：
+   脚本会提示确认 PHP-FPM 实际运行用户（宝塔通常为 `www`，按 Enter 采用默认值；如果你的环境不同请填写真实账户），**自动设置 `admin/private/`、`app/` 所有权和权限**，随后设置密码。密码只要求非空及确认一致，不要求特定长度、大小写、数字或符号组合。
+
+   请务必选择正确的 PHP-FPM 运行用户，否则仍可能无法在后台读取数据或上传安装包；本机 PHP CLI 版本也需要 8.0 以上，例如 `/www/server/php/82/bin/php admin/init.php`。
+7. 如果之前已经初始化，不要再次初始化或删除账号文件。只需要更新源码并保留 `admin/private/`，登录密码和版本记录会继续使用。若迁移后文件权限异常，可以执行：
 
    ```bash
-   sudo -u www php admin/init.php
+   sudo php admin/init.php --repair-permissions
    ```
 
-   按提示输入两次不少于 12 个字符的管理员密码。初始化只允许 **CLI**，网页不能直接设置初始密码。若发现 PHP CLI 版本低于 8.0，请使用正确版本的 PHP CLI 路径，例如 `/www/server/php/82/bin/php`。
+   该操作仅修复 `admin/private/` 与 `app/` 的所有权及权限，不重置后台密码，也不删除已发布数据。
 8. 访问 `https://你的域名/admin/` 登录后台。Windows 与 Android 等平台可以分别填写**真实客户端版本、发布日期、中英文更新日志、对应安装文件**；保存发布后首页自动同步。
 9. 在后台上传 APK/EXE，或通过文件管理器把安装包放到 `app/`。Logo、图标、截图分别放到 `logo/`、`ico/`、`main1/`、`main2/`、`main3/`、`main4/`，刷新网页自动读取。
 
@@ -49,7 +49,8 @@
 ├── admin/
 │   ├── index.php            管理登录/发布后台（只接受 HTTPS）
 │   ├── lib.php              运行函数（必须 Nginx 禁止直访）
-│   ├── init.php             只允许运行一次的 CLI 初始化
+│   ├── init.php             CLI 初始化、权限修复（自动处理属主）
+│   ├── captcha.php          图形验证码（不需要 GD 扩展）
 │   ├── admin.css / admin.js
 │   └── private/             身份密码哈希、发布记录；必须禁止 HTTP 访问
 ├── app/                     放置真实安装包
@@ -100,4 +101,19 @@
 
 ## 安全说明
 
-此网站用于小规模自建软件下载发布。后台拥有登录限速、Session Cookie、CSRF 校验、输出转义和密码哈希；这些机制不等同于商业级审计。请使用 HTTPS、及时升级 PHP/Nginx、妥善备份，并只发布经过验证的安装包。后台公开访问仍应考虑额外 IP 白名单、宝塔访问限制或 VPN。
+此网站用于小规模自建软件下载发布。后台拥有图形验证码、按 IP 失败次数限制、Session Cookie、CSRF 校验、输出转义和密码哈希；这些机制不等同于商业级审计。请使用 HTTPS、及时升级 PHP/Nginx、妥善备份，并只发布经过验证的安装包。后台公开访问仍应考虑额外 IP 白名单、宝塔访问限制或 VPN。
+
+## 登录验证码与 IP 临时封禁
+
+- 每次后台登录必须输入有效期 3 分钟、提交一次即作废的 **5 位图形验证码**。可点击“换一张”刷新。验证码是本机 PHP 生成的 PNG，不需要外部服务或 GD，**依赖 PHP zlib**。
+- 同一来源 IP **15 分钟内累计失败 8 次**（包括验证码错误和密码错误）后，**在应用层暂停登录 30 分钟**；自动到期，不需要去防火墙解除封禁。失败计数通过独占文件锁持久化，PHP 进程重启后仍然有效。
+- 调整数值：仅需编辑 `admin/lib.php` 中 `JL_LOGIN_MAX_FAILURES`（默认 8）、`JL_LOGIN_WINDOW_SECONDS`（默认 900）、`JL_LOGIN_BAN_SECONDS`（默认 1800）。
+- 默认使用服务器看到的 `REMOTE_ADDR`；**不会直接信任请求头中的 `X-Forwarded-For`**。如果网站通过 Cloudflare/上游反代且所有用户共享同一个出口 IP，应该只在 Nginx 对可信代理配置真实 IP 解析，避免一位访客触发其他人一起锁定。
+- 本站图形验证码属于基础阻挡，不等同于经过风险评分的商用验证码；公网高流量或遭大规模攻击时，还应在 Nginx/WAF 配合限流，并将后台限制在 VPN/IP 白名单范围。
+
+## 旧版本已经上线时如何覆盖
+
+1. 备份**整个网站**，尤其是 `admin/private/`、`app/`、`logo/`、`ico/` 和 `main1`～`main4`。
+2. 合并解压本 ZIP 的网站文件，**不要删除服务器现有的 `admin/private/auth.php`、`releases.php` 或安装包**。ZIP 不带真实账号/发布数据。
+3. 保留并核验 Nginx 私有目录拒绝规则，确保全站 HTTPS，确认 `admin/private/` 不可从公网访问。
+4. 访问 `/admin/`，应该出现验证码；输入原有密码即可登录。如果遇到权限错误，执行前面的 `--repair-permissions` 命令，选择正确 PHP-FPM 用户。

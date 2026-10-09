@@ -9,6 +9,91 @@ const JL_ICONS = ['ico','png','svg','webp','jpg','jpeg'];
 define('JL_PRIVATE_DIR', __DIR__ . '/private');
 define('JL_APP_DIR', dirname(__DIR__) . '/app');
 
+// Security policy: change these values to suit your audience. Applied per origin IP.
+const JL_LOGIN_MAX_FAILURES = 8;
+const JL_LOGIN_WINDOW_SECONDS = 900;
+const JL_LOGIN_BAN_SECONDS = 1800;
+
+function jl_admin_start_session(): void {
+    if (session_status() === PHP_SESSION_ACTIVE) return;
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.use_only_cookies', '1');
+    session_name('jiuliu_admin_session');
+    session_set_cookie_params([
+      'lifetime'=>0,'path'=>'/admin/','secure'=>true,
+      'httponly'=>true,'samesite'=>'Strict'
+    ]);
+    session_start();
+}
+
+/** A single exclusive lock covers check + verification + update for each IP. */
+function jl_login_attempt(string $ip, callable $verify): array {
+    if (!is_dir(JL_PRIVATE_DIR) || !is_writable(JL_PRIVATE_DIR)) {
+        throw new RuntimeException('后台私有数据目录不可写，请检查 PHP-FPM 文件权限');
+    }
+    // Never use untrusted X-Forwarded-For / CF-Connecting-IP HTTP headers here.
+    $path = JL_PRIVATE_DIR.'/attempt-'.hash('sha256', $ip).'.json';
+    $fp = fopen($path, 'c+');
+    if ($fp === false) throw new RuntimeException('登录限速文件无法创建');
+    try {
+        chmod($path,0600);
+        if (!flock($fp, LOCK_EX)) throw new RuntimeException('登录限速锁不可用');
+        rewind($fp);
+        $raw=stream_get_contents($fp);
+        $state=json_decode($raw ?: '{}',true);
+        if (!is_array($state)) $state=[];
+        $now=time();
+        if ((int)($state['blockedUntil']??0)>$now) {
+            return ['ok'=>false,'blocked'=>true,'wait'=>(int)$state['blockedUntil']-$now];
+        }
+        if ($now-(int)($state['startedAt']??0)>JL_LOGIN_WINDOW_SECONDS) {
+            $state=['startedAt'=>$now,'failures'=>0,'blockedUntil'=>0];
+        }
+        $ok=(bool)$verify();
+        if ($ok) $state=['startedAt'=>$now,'failures'=>0,'blockedUntil'=>0];
+        else {
+            $state['failures']=(int)($state['failures']??0)+1;
+            if ($state['failures']>=JL_LOGIN_MAX_FAILURES) {
+                $state['blockedUntil']=$now+JL_LOGIN_BAN_SECONDS;
+            }
+        }
+        rewind($fp);
+        if (!ftruncate($fp,0)) throw new RuntimeException('登录限速状态保存失败');
+        if (fwrite($fp,json_encode($state,JSON_THROW_ON_ERROR))===false) {
+            throw new RuntimeException('登录限速状态保存失败');
+        }
+        fflush($fp);
+        if ($ok) return ['ok'=>true,'blocked'=>false,'wait'=>0];
+        if ((int)($state['blockedUntil']??0)>$now) {
+            return ['ok'=>false,'blocked'=>true,'wait'=>JL_LOGIN_BAN_SECONDS];
+        }
+        return ['ok'=>false,'blocked'=>false,'wait'=>0,
+          'remaining'=>max(0,JL_LOGIN_MAX_FAILURES-$state['failures'])];
+    } finally {
+        flock($fp,LOCK_UN);
+        fclose($fp);
+    }
+}
+
+function jl_login_cleanup(): void {
+    if (random_int(1,50)!==1) return;
+    $now=time(); $checked=0;
+    foreach (glob(JL_PRIVATE_DIR.'/attempt-*.json') ?: [] as $path) {
+        if (++$checked>300) break;
+        if (!is_link($path) && is_file($path) && filemtime($path)<$now-7*86400) @unlink($path);
+    }
+}
+
+function jl_verify_captcha(string $given): bool {
+    $hash = (string)($_SESSION['captcha_hash'] ?? '');
+    $expires=(int)($_SESSION['captcha_expires']??0);
+    unset($_SESSION['captcha_hash'],$_SESSION['captcha_expires']);
+    $given=strtoupper(trim($given));
+    return $hash!=='' && $expires>=time() && (bool)preg_match('/\A[A-Z2-9]{5}\z/D',$given)
+      && hash_equals($hash,hash('sha256',$given));
+}
+
+
 function jl_ext(string $name): string {
     $name = strtolower($name);
     foreach (['tar.gz','tar.xz','tar.bz2'] as $compound) {

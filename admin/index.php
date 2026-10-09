@@ -10,17 +10,21 @@ header('Cache-Control: no-store, no-cache, must-revalidate');
 // Production website: HTTPS is mandatory for EVERY admin request.
 // Never trust HTTP_HOST, X-Forwarded-* or loopback claims for TLS bypass.
 $isHttps = !empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off';
-$remote = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+$remote = (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown');
 if (!$isHttps) {http_response_code(403);exit('Administration requires HTTPS. Enable TLS and ensure PHP-FPM receives HTTPS=on.');}
-ini_set('session.use_strict_mode','1');
-ini_set('session.use_only_cookies','1');
-session_name('jiuliu_admin_session');
-session_set_cookie_params(['lifetime'=>0,'path'=>'/admin/','secure'=>$isHttps,'httponly'=>true,'samesite'=>'Strict']);
-session_start();
+jl_admin_start_session();
 if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(32));
 if (!empty($_SESSION['auth']) && ((time()-(int)($_SESSION['last_seen']??0)) > 14400)) unset($_SESSION['auth']);
 if (!empty($_SESSION['auth'])) $_SESSION['last_seen'] = time();
 $initialized = is_file(JL_PRIVATE_DIR . '/auth.php');
+// Invalidate other authenticated sessions whenever the admin password changes.
+// Sessions from older builds without auth_rev must sign in again.
+if ($initialized && !empty($_SESSION['auth'])) {
+    $activeHash = (string)(jl_read_php_data('auth',[])['password_hash'] ?? '');
+    if (empty($_SESSION['auth_rev']) || !hash_equals((string)$_SESSION['auth_rev'], hash('sha256',$activeHash))) {
+        unset($_SESSION['auth'],$_SESSION['auth_rev']);
+    }
+}
 $logged = $initialized && !empty($_SESSION['auth']);
 $error = '';
 $notice = (string)($_SESSION['notice']??'');unset($_SESSION['notice']);
@@ -33,6 +37,11 @@ function jl_post(string $key, int $max=5000): string {
     $s = (string)($_POST[$key]??'');
     if (strlen($s)>$max) throw new RuntimeException($key.' exceeds size limit');
     return trim($s);
+}
+function jl_password_post(string $key): string {
+    $value = $_POST[$key] ?? '';
+    if (!is_string($value) || strlen($value) > 4096) throw new RuntimeException('密码输入无效');
+    return $value;
 }
 function jl_validate_release(string $platform, array $files): array {
     if (!in_array($platform,JL_PLATFORMS,true)) throw new RuntimeException('Invalid platform');
@@ -53,20 +62,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!hash_equals((string)($_SESSION['csrf']??''), (string)($_POST['csrf']??''))) throw new RuntimeException('安全令牌已过期，请刷新页面');
         $action = jl_post('action',50);
         if ($action === 'login' && $initialized && !$logged) {
-            $bucket = 'login-'.hash('sha256',$remote);
-            $rate = jl_read_php_data($bucket, ['fail'=>0,'until'=>0]);
-            if (($rate['until']??0)>time()) throw new RuntimeException('尝试次数过多，请15分钟后再试');
-            $password = jl_post('password',512);
+            $password = jl_password_post('password');
+            $captchaInput = jl_post('captcha',20);
             $auth = jl_read_php_data('auth',[]);
-            if (!password_verify($password, (string)($auth['password_hash']??''))) {
-                $rate['fail'] = (int)($rate['fail']??0)+1;
-                if ($rate['fail']>=5) {$rate=['fail'=>0,'until'=>time()+900];}
-                jl_write_php_data($bucket,$rate);
-                usleep(250000);
-                throw new RuntimeException('登录失败，密码不正确');
+            $captchaValid = jl_verify_captcha($captchaInput);
+            $result = jl_login_attempt($remote, static function () use ($captchaValid,$password,$auth): bool {
+                // The one-time CAPTCHA is checked server-side before password verification.
+                return $captchaValid && password_verify($password, (string)($auth['password_hash']??''));
+            });
+            jl_login_cleanup();
+            if (!$result['ok']) {
+                if ($result['blocked']) {
+                    throw new RuntimeException('此 IP 登录失败次数过多，暂时禁止登录。约 '.max(1,(int)ceil($result['wait']/60)).' 分钟后再试。');
+                }
+                throw new RuntimeException('密码或验证码错误，或者验证码已过期。剩余尝试次数：'.$result['remaining']);
             }
-            jl_write_php_data($bucket,['fail'=>0,'until'=>0]);
-            session_regenerate_id(true);$_SESSION['auth']=true;$_SESSION['last_seen']=time();
+            session_regenerate_id(true);
+            $_SESSION['auth']=true;$_SESSION['auth_rev']=hash('sha256',(string)($auth['password_hash']??''));$_SESSION['last_seen']=time();
             $_SESSION['csrf']=bin2hex(random_bytes(32));
             jl_redirect('登录成功');
         }
@@ -127,10 +139,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         if ($action === 'change_password') {
             $auth=jl_read_php_data('auth',[]);
-            if (!password_verify(jl_post('old_password',512),(string)($auth['password_hash']??''))) throw new RuntimeException('原密码不正确');
-            $new=jl_post('new_password',512);
-            if (strlen($new)<12 || strlen($new)>512 || $new!==jl_post('confirm_password',512)) throw new RuntimeException('新密码至少12个字符且必须确认一致');
-            jl_write_php_data('auth',['password_hash'=>password_hash($new,PASSWORD_DEFAULT),'createdAt'=>time()]);
+            if (!password_verify(jl_password_post('old_password'),(string)($auth['password_hash']??''))) throw new RuntimeException('原密码不正确');
+            $new=jl_password_post('new_password');
+            if ($new === '' || $new!==jl_password_post('confirm_password')) throw new RuntimeException('新密码不能为空且两次输入必须一致');
+            $newHash=password_hash($new,PASSWORD_DEFAULT);
+            jl_write_php_data('auth',['password_hash'=>$newHash,'createdAt'=>time()]);
+            $_SESSION['auth_rev']=hash('sha256',$newHash);
             session_regenerate_id(true);
             jl_redirect('后台登录密码已修改');
         }
@@ -148,9 +162,9 @@ $csrf = jl_h((string)$_SESSION['csrf']);
 <?php if ($notice): ?><div class="notice ok" role="status"><?=jl_h($notice)?></div><?php endif ?>
 <?php if ($error): ?><div class="notice error" role="alert"><?=jl_h($error)?></div><?php endif ?>
 <?php if (!$initialized): ?>
-<section class="login card"><div class="kicker">INITIAL SETUP</div><h1>后台尚未初始化</h1><p>为了防止访问者抢先设置管理员，首次密码必须在服务器终端初始化。请先按照 README.md 配置 Nginx 私有目录保护。</p><p>在网站根目录运行：</p><pre>php admin/init.php</pre><p>完成后刷新当前页面。请先确保 PHP 已启用，并通过 HTTPS 访问。</p></section>
+<section class="login card"><div class="kicker">INITIAL SETUP</div><h1>后台尚未初始化</h1><p>为了防止访问者抢先设置管理员，首次密码必须在服务器终端初始化。请先按照 README.md 配置 Nginx 私有目录保护。全新部署可使用安装程序自动设置私有目录权限。</p><p>在网站根目录运行：</p><pre>sudo php admin/init.php</pre><p>完成后刷新当前页面。请先确保 PHP 已启用，并通过 HTTPS 访问。</p></section>
 <?php elseif (!$logged): ?>
-<section class="login card"><div class="kicker">WELCOME BACK</div><h1>登录发布后台</h1><p>管理各平台版本、更新日志、安装包和安全校验。</p><form method="post"><input type="hidden" name="csrf" value="<?=$csrf?>"><label>管理员密码<input required type="password" name="password" autocomplete="current-password" minlength="12"></label><button class="primary" name="action" value="login">安全登录 →</button></form></section>
+<section class="login card"><div class="kicker">WELCOME BACK</div><h1>登录发布后台</h1><p>管理各平台版本、更新日志、安装包和安全校验。</p><form method="post"><input type="hidden" name="csrf" value="<?=$csrf?>"><label>管理员密码<input required type="password" name="password" autocomplete="current-password"></label><div class="captcha-wrap"><label for="captcha-input">图形验证码</label><div class="captcha-inline"><input id="captcha-input" required type="text" name="captcha" maxlength="5" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="输入图中 5 位字符"><img id="captcha-image" src="./captcha.php?r=<?=bin2hex(random_bytes(8))?>" alt="五位字母数字图形验证码" width="196" height="64"></div><button class="ghost captcha-refresh" id="captcha-refresh" type="button">看不清？换一张 ↻</button></div><p class="captcha-hint">连续错误 <?=JL_LOGIN_MAX_FAILURES?> 次，此 IP 暂停登录 <?=JL_LOGIN_BAN_SECONDS/60?> 分钟。验证码有效 3 分钟，提交一次后即失效。</p><button class="primary" name="action" value="login">安全登录 →</button></form></section>
 <?php else: ?>
 <div class="intro"><div><div class="kicker">PUBLISH & MANAGE</div><h1>软件发布中心 <span>v10.0.0</span></h1><p>填写版本、日期和中英文更新日志，选择已上传安装包，点击发布即可同步到官网。</p></div><div class="metric"><b><?=count($files)?></b><small>已识别安装包</small></div></div>
 <section class="card panel"><div class="panel-title"><div><div class="kicker">01 / RELEASES</div><h2>各平台当前版本</h2></div><span class="hint">官网版本 10.0.0 ≠ 客户端版本</span></div>
@@ -172,7 +186,7 @@ $csrf = jl_h((string)$_SESSION['csrf']);
 <section class="card panel"><div class="panel-title"><div><div class="kicker">03 / INTEGRITY</div><h2>安装包校验</h2></div></div><p>发布新版本时自动计算 SHA-256。对于以前通过 FTP 上传的文件，也可以在这里批量生成校验值。</p><form method="post"><input type="hidden" name="csrf" value="<?=$csrf?>"><button class="secondary" name="action" value="hash_all">为全部安装包生成 SHA-256</button></form><p class="hint">大文件计算可能需要一些时间；仅在手动发布/操作时计算，不会拖慢访客打开网页。</p></section></div>
 <section class="card panel"><div class="panel-title"><div><div class="kicker">04 / PACKAGE LIBRARY</div><h2>已识别安装包</h2></div></div><div class="table-wrap"><table><thead><tr><th>文件名</th><th>所属平台</th><th>大小</th><th>SHA-256</th></tr></thead><tbody><?php foreach(array_reverse($files) as $file):$hash=jl_get_sha($data,$file); ?><tr><td><?=jl_h($file['name'])?></td><td><?=jl_h($platformNames[jl_platform($file['ext'])]??'其他')?></td><td><?=number_format($file['size']/1048576,2)?> MB</td><td class="hash"><?= $hash ? '<code title="'.jl_h($hash).'">'.jl_h(substr($hash,0,16)).'…</code>' : '<span class="hint">尚未生成</span>' ?></td></tr><?php endforeach?><?php if(!$files):?><tr><td colspan="4">暂无安装包</td></tr><?php endif?></tbody></table></div></section>
 <section class="card panel"><div class="panel-title"><div><div class="kicker">05 / HISTORY</div><h2>历史发布记录</h2></div></div><?php if(!$data['history']):?><p class="hint">首次发布后，更新版本时旧版会自动进入历史记录。安装包不会被删除。</p><?php else:?><div class="history-list"><?php foreach($data['history'] as $i=>$old):?><article class="history-item"><div><strong><?=jl_h(strtoupper((string)($old['platform']??'')))?> · <?=jl_h((string)($old['version']??''))?></strong><p><?=jl_h((string)($old['filename']??''))?> · <?=jl_h((string)($old['releasedAt']??''))?></p></div><form method="post" data-confirm="移除这条历史记录？不会删除安装包。"><input type="hidden" name="csrf" value="<?=$csrf?>"><input type="hidden" name="index" value="<?=$i?>"><button class="ghost" name="action" value="delete_history">移除记录</button></form></article><?php endforeach?></div><?php endif?></section>
-<section class="card panel"><div class="panel-title"><div><div class="kicker">06 / SECURITY</div><h2>修改后台密码</h2></div></div><form method="post" class="password-form"><input type="hidden" name="csrf" value="<?=$csrf?>"><label>原密码<input type="password" name="old_password" required autocomplete="current-password"></label><label>新密码（至少12位）<input type="password" name="new_password" required minlength="12" autocomplete="new-password"></label><label>确认新密码<input type="password" name="confirm_password" required minlength="12" autocomplete="new-password"></label><button class="secondary" name="action" value="change_password">更新密码</button></form></section>
+<section class="card panel"><div class="panel-title"><div><div class="kicker">06 / SECURITY</div><h2>修改后台密码</h2></div></div><form method="post" class="password-form"><input type="hidden" name="csrf" value="<?=$csrf?>"><label>原密码<input type="password" name="old_password" required autocomplete="current-password"></label><label>新密码<input type="password" name="new_password" required autocomplete="new-password"></label><label>确认新密码<input type="password" name="confirm_password" required autocomplete="new-password"></label><button class="secondary" name="action" value="change_password">更新密码</button></form></section>
 <?php endif ?>
 <footer><span>九流Chat · 网站发布管理 v10.0.0</span><span>所有发布信息保存在本机，不依赖第三方后台。</span></footer>
 </main><script src="./admin.js?v=10.0.0"></script></body></html>

@@ -1,4 +1,11 @@
 (() => {
+  const captchaImage = document.getElementById('captcha-image');
+  const captchaRefresh = document.getElementById('captcha-refresh');
+  captchaRefresh?.addEventListener('click', () => {
+    if (captchaImage) captchaImage.src = './captcha.php?r=' + Date.now().toString(36) + Math.random().toString(36).slice(2);
+    const input = document.getElementById('captcha-input');
+    if (input) { input.value = ''; input.focus(); }
+  });
   const tabs = [...document.querySelectorAll('[data-platform]')];
   const forms = [...document.querySelectorAll('[data-form-platform]')];
   const activate = key => {
