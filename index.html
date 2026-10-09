@@ -29,7 +29,7 @@
       document.documentElement.lang = lang;
     })();
   </script>
-<link href="data:," id="dynamic-favicon" rel="icon"/><link href="./assets/css/style.css?v=8.1.1" rel="stylesheet"/>
+<link href="data:," id="dynamic-favicon" rel="icon"/><link href="./assets/css/style.css?v=10.0.0" rel="stylesheet"/>
 </head>
 <body data-page="home">
 <canvas aria-hidden="true" id="particle-canvas"></canvas>
@@ -80,7 +80,7 @@
 <a class="btn btn-glass" data-primary-download="android" href="#download"><span class="os-icon">◉</span><span><b data-i18n="download.android">Android 下载</b><small data-i18n="download.apk">APK 安装包</small></span></a>
 </div>
 <div class="hero-meta">
-<span><b>v3.0.9</b> <span data-i18n="hero.currentClient">当前客户端</span></span>
+<span><b data-hero-version>最新版本</b> <span data-i18n="hero.currentClient">当前客户端</span></span>
 <span><b>Self-hosted</b> <span data-i18n="hero.privateDeploy">私有部署</span></span>
 <span><b>HTTPS / WSS</b> <span data-i18n="hero.production">正式环境</span></span>
 </div>
@@ -186,9 +186,27 @@
 <div class="section-kicker">DOWNLOAD</div>
 <h2 data-i18n="download.title">选择你的客户端</h2>
 </div>
-<p data-i18n="download.desc">直接下载，不绕到复杂的发布页面。正式上线后可在这里补充版本号、文件大小和更新日期。</p>
+<p data-i18n="download.desc">按设备选择安装包。版本号、更新日志和 SHA-256 校验信息由发布后台统一管理。</p>
 </div>
 <div class="download-grid" data-download-grid="" id="download-grid"><article class="download-card muted-card dynamic-empty"><div class="platform-copy"><span>AUTO DISCOVERY</span><h3 data-i18n="download.scanning">正在读取安装包…</h3><p data-i18n="download.scanningDesc">将自动选择 /app 中每种后缀修改时间最新的文件。</p></div></article></div>
+<div class="release-center" id="release-center">
+  <div class="release-center-head"><div><div class="section-kicker teal">RELEASE NOTES</div><h3 data-i18n="release.title">版本更新记录</h3><p data-i18n="release.desc">查看当前版本变化与历史安装包。</p></div><span class="release-site-version">WEBSITE v10.0.0</span></div>
+  <div id="release-list" class="release-list" aria-live="polite"><p class="release-empty" data-i18n="release.empty">安装包发布后，这里会展示更新内容。</p></div>
+  <details class="history-panel" id="history-panel" hidden><summary data-i18n="release.history">历史版本下载</summary><div id="release-history"></div></details>
+</div>
+<div class="download-extras">
+  <section class="download-guide">
+    <div class="section-kicker teal">INSTALLATION GUIDE</div><h3 data-i18n="guide.title">安装帮助</h3>
+    <details><summary data-i18n="guide.androidTitle">Android 如何安装 APK？</summary><p data-i18n="guide.androidBody">点击 APK 下载后，用文件管理器打开安装包。系统如提示“允许此来源安装”，请核对安装包来源后按系统提示授权；安装后可关闭该权限。</p></details>
+    <details><summary data-i18n="guide.windowsTitle">Windows 出现安全提示怎么办？</summary><p data-i18n="guide.windowsBody">只从本站下载安装包，先核对发布版本和 SHA-256；安全提示无法单凭网页判断风险，若不确定请暂停安装并联系发布者。</p></details>
+    <details><summary data-i18n="guide.verifyTitle">如何验证安装包完整性？</summary><p data-i18n="guide.verifyBody">Windows PowerShell 使用 Get-FileHash 文件路径 -Algorithm SHA256；Linux/macOS 使用 shasum -a 256 文件名。将结果与本站公布的 SHA-256 比对。</p></details>
+  </section>
+  <section class="qr-panel" id="qr-panel" hidden>
+    <div class="section-kicker teal">SCAN TO DOWNLOAD</div><h3 data-i18n="qr.title">手机扫码下载</h3>
+    <div class="qr-inner"><img src="./assets/img/scan-download.png?v=10.0.0" alt="九流Chat 官网二维码" width="144" height="144" loading="lazy"><p data-i18n="qr.desc">使用手机扫描二维码，打开官网下载 Android APK。</p></div>
+    <small data-i18n="qr.domain">二维码对应 chat.jiuliu.org 官网地址。</small>
+  </section>
+</div>
 </section>
 <section class="about-section home-about">
 <div class="shell about-inner">
@@ -203,11 +221,12 @@
 </div>
 </section>
 </main>
+<dialog class="image-lightbox" id="image-lightbox" aria-label="截图大图预览"><button type="button" class="lightbox-close" aria-label="关闭">×</button><button type="button" class="lightbox-prev" aria-label="上一张">‹</button><img alt="" class="lightbox-image"><button type="button" class="lightbox-next" aria-label="下一张">›</button><div class="lightbox-count"></div></dialog>
 <footer class="site-footer shell">
 <a class="brand footer-brand" href="./index.html"><span class="brand-logo-wrap is-missing"><img alt="" class="brand-logo" data-brand-logo="" onerror="this.parentElement.classList.add('is-missing')"/><span class="brand-logo-fallback">九</span></span><span class="brand-copy"><strong data-i18n="brand.name">九流Chat</strong><small data-i18n="brand.sub">PRIVATE MESSENGER</small></span></a>
 <p class="copyright" data-i18n="footer.copyright">© 2026 九流Chat. 保留所有权利。</p>
 <div class="footer-links"><a data-i18n="nav.home" href="./index.html">首页</a><a data-i18n="nav.download" href="./index.html#download">下载</a><a data-i18n="footer.about" href="./about.html">关于我们</a><a data-i18n="footer.privacy" href="./privacy.html">隐私政策</a></div>
 </footer>
-<script src="./assets/js/main.js"></script>
+<script src="./assets/js/main.js?v=10.0.0"></script>
 </body>
 </html>

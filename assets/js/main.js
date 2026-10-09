@@ -33,14 +33,14 @@
       'placeholder.chatTitle': '预留：聊天 / 群聊 / 联系人', 'placeholder.chatDesc': '自动读取 /main2 · 按修改时间稳定排序',
       'placeholder.mobileTitle': '预留：Android 客户端', 'placeholder.mobileDesc': '自动读取 /main3 · 任意数量与尺寸',
       'placeholder.detailTitle': '预留：设置 / 文件 / 好友等界面', 'placeholder.detailDesc': '自动读取 /main4 · 任意数量与尺寸',
-      'download.title': '选择你的客户端', 'download.desc': '直接下载，不绕到复杂的发布页面。正式上线后可在这里补充版本号、文件大小和更新日期。',
+      'download.title': '选择你的客户端', 'download.desc': '按设备选择安装包。版本号、更新日志和 SHA-256 校验信息由发布后台统一管理。',
       'download.windowsClient': 'Windows 客户端', 'download.windowsDesc': '推荐 · 适用于日常桌面使用', 'download.exeButton': '下载 EXE', 'download.msiButton': '下载 MSI',
       'download.androidClient': 'Android 客户端', 'download.androidDesc': 'APK · 手机端安装包', 'download.apkButton': '下载 APK',
       'download.more': '更多平台', 'download.moreDesc': 'macOS、Linux、iOS 等平台待后续确认后再展示下载入口。',
       'download.scanning': '正在读取安装包…', 'download.scanningDesc': '自动扫描 /app，并为每种后缀选择修改时间最新的文件。',
       'download.none': '暂未检测到安装包', 'download.noneDesc': '把客户端文件放进 /app 后，下载入口会自动出现。',
       'download.error': '资源目录读取失败', 'download.errorDesc': '请确认网站启用了 PHP，并且 manifest.php 可以正常访问。',
-      'download.autoLatest': '每种格式自动使用最新文件', 'download.unavailable': '暂未提供',
+      'download.autoLatest': '最新发布安装包', 'download.unavailable': '暂未提供',
       'homeAbout.title': '不是公共广场，<br>而是自己的聊天空间。',
       'homeAbout.desc': '九流Chat 希望把开放表达、私人关系和自主选择放在一起：少一点公共流量的噪音，多一点朋友之间真正想说的话。',
       'homeAbout.aboutLink': '了解九流Chat', 'homeAbout.privacyLink': '查看隐私政策',
@@ -70,6 +70,8 @@
       'privacy.changesTitle': '9. 政策更新', 'privacy.changes': '如果功能、数据处理方式或法律要求发生明显变化，我们会更新本政策及其“最后更新”日期。重大变化将在适当位置进行提示。',
       'privacy.contactTitle': '10. 联系我们', 'privacy.contact': '如果你对隐私或数据处理有疑问，可以通过 chat@mail.jiuliu.org 联系我们。',
       'privacy.back': '返回下载页',
+      'release.title': '版本更新记录', 'release.desc': '下载最新版本，也可查阅历史版本。', 'release.empty': '安装包发布后，这里会展示更新内容。', 'release.history': '历史版本下载', 'release.notes': '更新内容', 'release.noNotes': '本次发布暂无更新说明', 'release.hash': 'SHA-256 校验值', 'release.copy': '复制 SHA-256', 'release.copied': '已复制校验值', 'release.copyFailed': '复制失败，请手动选中复制', 'release.date': '发布日期', 'release.latest': '最新版本', 'release.previous': '历史版本', 'release.noInstall': '该格式不能直接安装，请通过应用商店或相应分发工具安装。',
+      'guide.title': '安装帮助', 'guide.androidTitle': 'Android 如何安装 APK？', 'guide.androidBody': '下载 APK 后，用文件管理器打开安装包。若系统要求允许此来源安装，请确认来源可信后再按系统提示操作；安装后可关闭授权。', 'guide.windowsTitle': 'Windows 出现安全提示怎么办？', 'guide.windowsBody': '请从本站下载安装包，核对发布版本与 SHA-256。安全警告无法仅凭网页判断风险，如不确定请暂停安装并联系发布者。', 'guide.verifyTitle': '如何验证安装包完整性？', 'guide.verifyBody': 'Windows PowerShell：Get-FileHash 文件路径 -Algorithm SHA256；macOS/Linux：shasum -a 256 文件名。核对输出是否与页面一致。', 'qr.title': '手机扫码下载', 'qr.desc': '用手机扫描二维码打开官网，然后选择 Android APK。', 'qr.domain': '二维码指向 chat.jiuliu.org 官网地址。',
       'carousel.prev': '上一张', 'carousel.next': '下一张', 'carousel.switch': '截图切换', 'carousel.view': '查看第 {n} 张截图',
       'alt.hero1': '九流Chat Windows 主界面截图 1', 'alt.hero2': '九流Chat Windows 主界面截图 2', 'alt.hero3': '九流Chat Windows 主界面截图 3',
       'alt.chat1': '九流Chat 聊天界面截图 1', 'alt.chat2': '九流Chat 聊天界面截图 2', 'alt.chat3': '九流Chat 聊天界面截图 3',
@@ -99,14 +101,14 @@
       'placeholder.chatTitle': 'Reserved: chats / groups / contacts', 'placeholder.chatDesc': 'Auto-load /main2 · stable modification-time order',
       'placeholder.mobileTitle': 'Reserved: Android client', 'placeholder.mobileDesc': 'Auto-load /main3 · unlimited count and dimensions',
       'placeholder.detailTitle': 'Reserved: settings / files / contacts', 'placeholder.detailDesc': 'Auto-load /main4 · unlimited count and dimensions',
-      'download.title': 'Choose your client', 'download.desc': 'Download directly without going through a complex release page. Version, file size and update date can be added here when the site goes live.',
+      'download.title': 'Choose your client', 'download.desc': 'Choose an installer for your device. Version, release notes, and SHA-256 checksums are managed from the release dashboard.',
       'download.windowsClient': 'Windows client', 'download.windowsDesc': 'Recommended · for everyday desktop use', 'download.exeButton': 'Download EXE', 'download.msiButton': 'Download MSI',
       'download.androidClient': 'Android client', 'download.androidDesc': 'APK · mobile package', 'download.apkButton': 'Download APK',
       'download.more': 'More platforms', 'download.moreDesc': 'macOS, Linux and iOS downloads can be added after those clients are confirmed.',
       'download.scanning': 'Scanning installers…', 'download.scanningDesc': 'The site scans /app and selects the newest file for each suffix.',
       'download.none': 'No installers detected yet', 'download.noneDesc': 'Place client packages in /app and download entries will appear automatically.',
       'download.error': 'Could not read public assets', 'download.errorDesc': 'Make sure PHP is enabled and manifest.php is reachable.',
-      'download.autoLatest': 'Newest file per format is selected automatically', 'download.unavailable': 'Not available yet',
+      'download.autoLatest': 'Latest published build', 'download.unavailable': 'Not available yet',
       'homeAbout.title': 'Not a public plaza.<br>Your own chat space.',
       'homeAbout.desc': 'JiuLiu Chat brings open expression, private relationships and personal choice together: less noise from public traffic, more of what friends actually want to say.',
       'homeAbout.aboutLink': 'About JiuLiu Chat', 'homeAbout.privacyLink': 'Privacy policy',
@@ -136,6 +138,8 @@
       'privacy.changesTitle': '9. Changes to this policy', 'privacy.changes': 'If features, data practices or legal requirements change materially, we will update this policy and the “Last updated” date. Significant changes will be highlighted where appropriate.',
       'privacy.contactTitle': '10. Contact', 'privacy.contact': 'For privacy or data-handling questions, contact us at chat@mail.jiuliu.org.',
       'privacy.back': 'Back to downloads',
+      'release.title': 'Release notes', 'release.desc': 'Browse the latest build and previous releases.', 'release.empty': 'Release details will appear after publishing.', 'release.history': 'Previous releases', 'release.notes': 'What changed', 'release.noNotes': 'No release notes have been published.', 'release.hash': 'SHA-256 checksum', 'release.copy': 'Copy SHA-256', 'release.copied': 'Checksum copied', 'release.copyFailed': 'Could not copy. Select and copy manually.', 'release.date': 'Published', 'release.latest': 'Latest', 'release.previous': 'Previous', 'release.noInstall': 'This format cannot be installed directly. Use the relevant store or deployment utility.',
+      'guide.title': 'Installation help', 'guide.androidTitle': 'How do I install the Android APK?', 'guide.androidBody': 'Download the APK and open it using your file manager. If Android asks to allow installation from this source, verify the publisher before granting permission. You can revoke it afterwards.', 'guide.windowsTitle': 'What if Windows warns about the installer?', 'guide.windowsBody': 'Only download from this website and verify the version and SHA-256. A web page cannot establish whether a warning is safe to ignore; pause and contact the publisher if unsure.', 'guide.verifyTitle': 'How can I check the installer?', 'guide.verifyBody': 'PowerShell: Get-FileHash FILEPATH -Algorithm SHA256. macOS/Linux: shasum -a 256 FILENAME. Compare the output with the SHA-256 shown here.', 'qr.title': 'Scan to download', 'qr.desc': 'Scan this code with your phone, then choose the Android APK on our website.', 'qr.domain': 'QR code opens chat.jiuliu.org.',
       'carousel.prev': 'Previous image', 'carousel.next': 'Next image', 'carousel.switch': 'Screenshot selector', 'carousel.view': 'View screenshot {n}',
       'alt.hero1': 'JiuLiu Chat Windows main screen 1', 'alt.hero2': 'JiuLiu Chat Windows main screen 2', 'alt.hero3': 'JiuLiu Chat Windows main screen 3',
       'alt.chat1': 'JiuLiu Chat desktop chat screen 1', 'alt.chat2': 'JiuLiu Chat desktop chat screen 2', 'alt.chat3': 'JiuLiu Chat desktop chat screen 3',
@@ -196,6 +200,7 @@
     if (assetManifest) {
       renderDownloads(assetManifest);
       updateHeroDownloads(assetManifest);
+      renderReleaseCenter(assetManifest);
     }
   };
 
@@ -337,10 +342,10 @@
 
   const platformDefs = [
     { key: 'windows', label: 'Windows', exts: ['exe','msi','msix'], icon: '⊞', iconClass: 'windows' },
-    { key: 'android', label: 'Android', exts: ['apk','aab'], icon: '●', iconClass: 'android' },
+    { key: 'android', label: 'Android', exts: ['apk'], icon: '●', iconClass: 'android' },
     { key: 'macos', label: 'macOS', exts: ['dmg','pkg'], icon: '◆', iconClass: 'macos' },
     { key: 'linux', label: 'Linux', exts: ['appimage','deb','rpm','tar.gz','tar.xz','tar.bz2'], icon: '⌘', iconClass: 'linux' },
-    { key: 'ios', label: 'iOS', exts: ['ipa'], icon: '◈', iconClass: 'ios' },
+    { key: 'ios', label: 'iOS', exts: [], icon: '◈', iconClass: 'ios' },
     { key: 'other', label: 'Other', exts: ['zip'], icon: '↓', iconClass: 'other' }
   ];
 
@@ -374,51 +379,110 @@
   }
 
   function groupApps(apps) {
-    const remaining = [...(apps || [])];
+    const remaining = [...(apps || [])].filter(item => item.installable !== false);
     return platformDefs.map((def) => {
       const items = def.exts.map((ext) => remaining.find((item) => String(item.ext).toLowerCase() === ext)).filter(Boolean);
       return { ...def, items };
     }).filter((group) => group.items.length);
   }
 
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = String(text);
+    return node;
+  }
+  function fmtNotes(value) { return String(value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean).slice(0, 16); }
+  function getRelease(manifest, platform) { return manifest?.releases?.[platform] || null; }
+  function textForRelease(r) { return getCurrentLang() === 'zh-CN' ? (r?.notesZh || r?.notesEn || '') : (r?.notesEn || r?.notesZh || ''); }
+  function makeDownloadButton(item, secondary = false) {
+    const a = element('a', secondary ? 'secondary' : '');
+    a.href = item.url; a.setAttribute('download', item.name); a.title = item.name;
+    const label = element('span', '', String(item.ext).toUpperCase());
+    const meta = [humanSize(item.size),localDate(item.mtime)].filter(Boolean).join(' · ');
+    a.append(label);
+    if (meta) a.append(element('small', '', meta));
+    a.append(element('b', '', '↘'));
+    return a;
+  }
   function renderDownloads(manifest, failed = false) {
     const grid = document.querySelector('[data-download-grid]');
     if (!grid) return;
     const groups = failed ? [] : groupApps(manifest?.apps || []);
-    grid.innerHTML = '';
+    grid.replaceChildren();
     if (!groups.length) {
-      const article = document.createElement('article');
-      article.className = 'download-card muted-card dynamic-empty';
-      article.innerHTML = `<div class="platform-copy"><span>${failed ? 'MANIFEST ERROR' : 'AUTO DISCOVERY'}</span><h3>${failed ? t('download.error') : t('download.none')}</h3><p>${failed ? t('download.errorDesc') : t('download.noneDesc')}</p></div>`;
-      grid.appendChild(article);
-      return;
+      const card = element('article', 'download-card muted-card dynamic-empty');
+      const copy = element('div','platform-copy');
+      copy.append(element('span','',failed?'MANIFEST ERROR':'AUTO DISCOVERY'),
+        element('h3','',failed?t('download.error'):t('download.none')),
+        element('p','',failed?t('download.errorDesc'):t('download.noneDesc')));
+      card.append(copy);grid.append(card);return;
     }
-
-    groups.forEach((group) => {
-      const [title, desc] = platformText(group.key);
-      const article = document.createElement('article');
-      article.className = `download-card dynamic-card ${group.key === 'windows' ? 'featured' : ''}`;
-      const icon = document.createElement('div');
-      icon.className = `platform-icon ${group.iconClass}`;
-      icon.textContent = group.icon;
-      const copy = document.createElement('div');
-      copy.className = 'platform-copy';
-      copy.innerHTML = `<span>${group.label.toUpperCase()}</span><h3>${title}</h3><p>${desc} · ${t('download.autoLatest')}</p>`;
-      const buttons = document.createElement('div');
-      buttons.className = 'download-buttons';
-      group.items.forEach((item, i) => {
-        const a = document.createElement('a');
-        a.href = item.url;
-        a.setAttribute('download', item.name);
-        if (i > 0) a.classList.add('secondary');
-        a.title = item.name;
-        const meta = [humanSize(item.size), localDate(item.mtime)].filter(Boolean).join(' · ');
-        a.innerHTML = `<span>${String(item.ext).toUpperCase()}</span>${meta ? `<small>${meta}</small>` : ''}<b>↘</b>`;
-        buttons.appendChild(a);
-      });
-      article.append(icon, copy, buttons);
-      grid.appendChild(article);
+    groups.forEach(group => {
+      const [title,desc] = platformText(group.key);
+      const current = getRelease(manifest, group.key);
+      const card = element('article',`download-card dynamic-card ${group.key === 'windows' ? 'featured' : ''}`);
+      const icon = element('div',`platform-icon ${group.iconClass}`,group.icon);
+      const copy = element('div','platform-copy');
+      copy.append(element('span','',group.label.toUpperCase()),element('h3','',title),
+        element('p','',(current?.version ? `v${current.version} · ` : '') + desc));
+      const buttons = element('div','download-buttons');
+      const sorted = [...group.items].sort((a,b)=> (a.name === current?.file?.name ? -1 : 0) - (b.name === current?.file?.name ? -1 : 0));
+      sorted.forEach((item,i)=>buttons.append(makeDownloadButton(item,i>0)));
+      card.append(icon,copy,buttons);grid.append(card);
     });
+  }
+
+  function renderReleaseCenter(manifest) {
+    const container = document.getElementById('release-list');
+    if (!container) return;
+    container.replaceChildren();
+    const entries = Object.values(manifest?.releases || {}).filter(r => r?.file && r?.version);
+    if (!entries.length) container.append(element('p','release-empty',t('release.empty')));
+    entries.forEach(r => {
+      const card = element('article','release-item');
+      const heading = element('div','release-item-heading');
+      heading.append(element('strong','',`${String(r.platform).toUpperCase()} · v${r.version}`),element('span','release-pill',t('release.latest')));
+      const meta = element('p','release-item-date',[t('release.date'),r.releasedAt].filter(Boolean).join(' · '));
+      const notes = fmtNotes(textForRelease(r));
+      const list = element('ul','release-notes');
+      (notes.length ? notes : [t('release.noNotes')]).forEach(n=>list.append(element('li','',n)));
+      card.append(heading,meta,list);
+      if (r.sha256) {
+        const checksum = element('div','checksum');
+        checksum.append(element('span','',t('release.hash')));
+        const code = element('code','',r.sha256);code.title = r.sha256;
+        const copy = element('button','copy-sha',t('release.copy'));copy.type='button';
+        copy.addEventListener('click',async()=> {
+          try {await navigator.clipboard.writeText(r.sha256);copy.textContent=t('release.copied');}
+          catch (_) {copy.textContent=t('release.copyFailed');}
+        });
+        checksum.append(code,copy);card.append(checksum);
+      }
+      container.append(card);
+    });
+    const historyPanel = document.getElementById('history-panel');
+    const historyBox = document.getElementById('release-history');
+    if (historyPanel && historyBox) {
+      const records = (manifest?.history || []).filter(r=>r?.file);
+      historyPanel.hidden = records.length === 0;historyBox.replaceChildren();
+      records.forEach(r=>{
+        const entry=element('div','history-entry');
+        const name=element('div','history-entry-title',`${String(r.platform).toUpperCase()} · v${r.version}`);
+        const notes=element('p','',fmtNotes(textForRelease(r)).join(' · ') || r.releasedAt);
+        const link=element('a','',`${String(r.file.ext).toUpperCase()} ↘`);
+        link.href=r.file.url;link.download=r.file.name;
+        entry.append(name,notes,link);historyBox.append(entry);
+      });
+    }
+    const ver = document.querySelector('[data-hero-version]');
+    if (ver) {
+      const target = /Android/i.test(navigator.userAgent) ? 'android' : 'windows';
+      const r = getRelease(manifest,target) || getRelease(manifest,'windows') || getRelease(manifest,'android');
+      ver.textContent = r?.version ? `v${r.version}` : (getCurrentLang()==='zh-CN'?'可用客户端':'Available builds');
+    }
+    const qr = document.getElementById('qr-panel');
+    if (qr) qr.hidden = location.hostname.toLowerCase() !== 'chat.jiuliu.org' || !newestForExts(manifest,['apk']);
   }
 
   function newestForExts(manifest, exts) {
@@ -432,10 +496,12 @@
 
   function updateHeroDownloads(manifest) {
     const targets = {
-      windows: newestForExts(manifest, ['exe','msi','msix']),
-      android: newestForExts(manifest, ['apk','aab'])
+      windows: getRelease(manifest,'windows')?.file || newestForExts(manifest, ['exe','msi','msix']),
+      android: (getRelease(manifest,'android')?.file?.ext === 'apk' ? getRelease(manifest,'android').file : null) || newestForExts(manifest, ['apk'])
     };
+    const isAndroid = /Android/i.test(navigator.userAgent);
     document.querySelectorAll('[data-primary-download]').forEach((a) => {
+      a.style.order = isAndroid && a.dataset.primaryDownload === 'android' ? '-1' : '0';
       const item = targets[a.dataset.primaryDownload];
       const small = a.querySelector('small');
       if (item) {
@@ -464,12 +530,43 @@
       document.querySelectorAll('[data-carousel]').forEach(initCarousel);
       renderDownloads(assetManifest);
       updateHeroDownloads(assetManifest);
+      renderReleaseCenter(assetManifest);
     } catch (error) {
       console.warn('[JiuLiu Chat] manifest.php unavailable:', error);
       applyBrandLogo(null);
       renderDownloads(null, true);
       updateHeroDownloads(null);
     }
+  }
+
+  // ---------- native screenshot lightbox ----------
+  const lightbox = document.getElementById('image-lightbox');
+  if (lightbox && typeof lightbox.showModal === 'function') {
+    const image = lightbox.querySelector('.lightbox-image');
+    const count = lightbox.querySelector('.lightbox-count');
+    let urls = [], at = 0, source = [];
+    const move = step => {
+      if (!urls.length) return;
+      at = (at + step + urls.length) % urls.length;
+      image.src = urls[at].src; image.alt = urls[at].alt;
+      count.textContent = `${at+1} / ${urls.length}`;
+    };
+    document.addEventListener('click', ev => {
+      const img = ev.target.closest?.('.carousel-slide img');
+      if (!img) return;
+      const c = img.closest('[data-carousel]');
+      source = c ? [...c.querySelectorAll('.carousel-slide img')] : [img];
+      urls = source.map(el=>({src:el.currentSrc || el.src,alt:el.alt}));
+      at = Math.max(0,source.indexOf(img));move(0);lightbox.showModal();
+    });
+    lightbox.querySelector('.lightbox-close').addEventListener('click',()=>lightbox.close());
+    lightbox.querySelector('.lightbox-prev').addEventListener('click',()=>move(-1));
+    lightbox.querySelector('.lightbox-next').addEventListener('click',()=>move(1));
+    lightbox.addEventListener('click',ev=>{if(ev.target===lightbox)lightbox.close()});
+    lightbox.addEventListener('keydown',ev=>{if(ev.key==='ArrowLeft')move(-1);if(ev.key==='ArrowRight')move(1)});
+    let x=0;
+    lightbox.addEventListener('touchstart',ev=>{x=ev.touches[0]?.clientX||0},{passive:true});
+    lightbox.addEventListener('touchend',ev=>{const d=(ev.changedTouches[0]?.clientX||0)-x;if(Math.abs(d)>55)move(d<0?1:-1)},{passive:true});
   }
 
   // ---------- active nav ----------
@@ -497,6 +594,8 @@
     const ctx = canvas.getContext('2d', { alpha: true });
     const DPR = Math.min(window.devicePixelRatio || 1, 2);
     let width = 0, height = 0, particles = [];
+    let animationId = null;
+    const lowPower = window.matchMedia('(max-width: 640px)').matches || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
 
     const resize = () => {
       width = window.innerWidth;
@@ -506,7 +605,7 @@
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      const count = Math.max(26, Math.min(62, Math.floor(width / 24)));
+      const count = lowPower ? Math.max(14,Math.min(25,Math.floor(width/32))) : Math.max(26,Math.min(62,Math.floor(width/24)));
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -551,12 +650,16 @@
           }
         }
       }
-      requestAnimationFrame(draw);
+      animationId = requestAnimationFrame(draw);
     };
-
+    const handleVisibility = () => {
+      if (document.hidden) {if (animationId !== null) cancelAnimationFrame(animationId);animationId=null;}
+      else if (animationId === null) {animationId=requestAnimationFrame(draw);}
+    };
+    document.addEventListener('visibilitychange',handleVisibility);
     window.addEventListener('resize', resize, { passive: true });
     resize();
-    draw();
+    if (!document.hidden) animationId=requestAnimationFrame(draw);
   }
 
   applyLanguage(root.dataset.lang || 'zh-CN');

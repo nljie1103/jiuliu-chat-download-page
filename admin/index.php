@@ -1,0 +1,177 @@
+<?php
+/** JiuLiu Chat release management dashboard v10.0.0 */
+declare(strict_types=1);
+require_once __DIR__ . '/lib.php';
+header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: DENY');
+header('Referrer-Policy: no-referrer');
+header("Content-Security-Policy: default-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self'");
+header('Cache-Control: no-store, no-cache, must-revalidate');
+$isHttps = !empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off';
+$remote = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+$isLocal = in_array($remote,['127.0.0.1','::1'],true);
+if (!$isHttps && !$isLocal) {http_response_code(403);exit('For security, open admin over HTTPS. Check your web-server TLS/FastCGI settings.');}
+ini_set('session.use_strict_mode','1');
+ini_set('session.use_only_cookies','1');
+session_name('jiuliu_admin_session');
+session_set_cookie_params(['lifetime'=>0,'path'=>'/admin/','secure'=>$isHttps,'httponly'=>true,'samesite'=>'Strict']);
+session_start();
+if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(32));
+if (!empty($_SESSION['auth']) && ((time()-(int)($_SESSION['last_seen']??0)) > 14400)) unset($_SESSION['auth']);
+if (!empty($_SESSION['auth'])) $_SESSION['last_seen'] = time();
+$initialized = is_file(JL_PRIVATE_DIR . '/auth.php');
+$logged = $initialized && !empty($_SESSION['auth']);
+$error = '';
+$notice = (string)($_SESSION['notice']??'');unset($_SESSION['notice']);
+
+function jl_redirect(string $msg): never {
+    $_SESSION['notice'] = $msg;
+    header('Location: ./');exit;
+}
+function jl_post(string $key, int $max=5000): string {
+    $s = (string)($_POST[$key]??'');
+    if (strlen($s)>$max) throw new RuntimeException($key.' exceeds size limit');
+    return trim($s);
+}
+function jl_validate_release(string $platform, array $files): array {
+    if (!in_array($platform,JL_PLATFORMS,true)) throw new RuntimeException('Invalid platform');
+    $filename = jl_post('filename',190);
+    $file = jl_find_file($files,$filename);
+    if (!$file || jl_platform($file['ext']) !== $platform) throw new RuntimeException('请先选择匹配此平台的实际安装包');
+    $version = jl_post('version',50);
+    if (!preg_match('/\A[0-9A-Za-z][0-9A-Za-z.\-_+]{0,49}\z/D',$version)) throw new RuntimeException('版本号格式不正确');
+    $date = jl_post('releasedAt',20);
+    if (!preg_match('/\A20\d\d-\d\d-\d\d\z/D',$date)) throw new RuntimeException('日期格式不正确');
+    [$year,$month,$day]=array_map('intval',explode('-',$date));
+    if (!checkdate($month,$day,$year)) throw new RuntimeException('发布日期无效');
+    return ['platform'=>$platform,'version'=>$version,'releasedAt'=>$date,'notesZh'=>jl_post('notesZh',8000),'notesEn'=>jl_post('notesEn',8000),'filename'=>$file['name']];
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    try {
+        if (!hash_equals((string)($_SESSION['csrf']??''), (string)($_POST['csrf']??''))) throw new RuntimeException('安全令牌已过期，请刷新页面');
+        $action = jl_post('action',50);
+        if ($action === 'login' && $initialized && !$logged) {
+            $bucket = 'login-'.hash('sha256',$remote);
+            $rate = jl_read_php_data($bucket, ['fail'=>0,'until'=>0]);
+            if (($rate['until']??0)>time()) throw new RuntimeException('尝试次数过多，请15分钟后再试');
+            $password = jl_post('password',512);
+            $auth = jl_read_php_data('auth',[]);
+            if (!password_verify($password, (string)($auth['password_hash']??''))) {
+                $rate['fail'] = (int)($rate['fail']??0)+1;
+                if ($rate['fail']>=5) {$rate=['fail'=>0,'until'=>time()+900];}
+                jl_write_php_data($bucket,$rate);
+                usleep(250000);
+                throw new RuntimeException('登录失败，密码不正确');
+            }
+            jl_write_php_data($bucket,['fail'=>0,'until'=>0]);
+            session_regenerate_id(true);$_SESSION['auth']=true;$_SESSION['last_seen']=time();
+            $_SESSION['csrf']=bin2hex(random_bytes(32));
+            jl_redirect('登录成功');
+        }
+        if (!$logged) throw new RuntimeException('请先登录后台');
+        if ($action === 'logout') {
+            $_SESSION=[];session_regenerate_id(true);$_SESSION['csrf']=bin2hex(random_bytes(32));
+            jl_redirect('已退出');
+        }
+        $data = jl_read_data();
+        $files = jl_all_packages();
+        if ($action === 'save_release') {
+            $platform = jl_post('platform',20);
+            $release = jl_validate_release($platform,$files);
+            $old = $data['current'][$platform]??null;
+            if (is_array($old) && ($old['version']??'')!=='' && ($old['version']!==$release['version'] || $old['filename']!==$release['filename'])) {
+                array_unshift($data['history'],$old);
+                $data['history'] = array_slice($data['history'],0,80);
+            }
+            $file = jl_find_file($files,$release['filename']);
+            jl_update_sha($data,$file);
+            $data['current'][$platform]=$release;
+            $data['updatedAt']=time();
+            jl_write_php_data('releases',$data);
+            jl_redirect('已发布 '.strtoupper($platform).' '.$release['version'].'；前台和校验值已同步');
+        }
+        if ($action === 'delete_history') {
+            $idx = filter_var(jl_post('index',5),FILTER_VALIDATE_INT);
+            if ($idx===false || $idx<0 || !isset($data['history'][$idx])) throw new RuntimeException('历史记录不存在');
+            array_splice($data['history'],$idx,1);
+            $data['updatedAt']=time();jl_write_php_data('releases',$data);
+            jl_redirect('已移除历史发布记录（没有删除安装包）');
+        }
+        if ($action === 'hash_all') {
+            foreach ($files as $file) jl_update_sha($data,$file);
+            $data['updatedAt']=time();jl_write_php_data('releases',$data);
+            jl_redirect('已计算 '.count($files).' 个安装包的 SHA-256');
+        }
+        if ($action === 'upload') {
+            $upload=$_FILES['package']??null;
+            if (!is_array($upload) || ($upload['error']??UPLOAD_ERR_NO_FILE)!==UPLOAD_ERR_OK) {
+                $code=(int)($upload['error']??UPLOAD_ERR_NO_FILE);
+                throw new RuntimeException('文件上传失败（代码 '.$code.'）；请检查 PHP 上传大小限制');
+            }
+            $name=(string)($upload['name']??'');
+            if (!jl_valid_filename($name)) throw new RuntimeException('文件名只能使用英文字母、数字、空格和 ._-()，且必须为允许的安装包后缀');
+            if ((int)$upload['size']<=0 || (int)$upload['size']>1024*1024*1024) throw new RuntimeException('文件大小必须在 1 B 至 1 GB 之间');
+            if (!is_uploaded_file((string)$upload['tmp_name'])) throw new RuntimeException('无效的上传来源');
+            $dest=JL_APP_DIR.'/'.$name;
+            if (file_exists($dest) || is_link($dest)) throw new RuntimeException('同名文件已经存在，请先重命名本次上传文件');
+            if (!is_dir(JL_APP_DIR) || !is_writable(JL_APP_DIR)) throw new RuntimeException('app 目录不可写，请检查 PHP 运行账户权限');
+            if (!move_uploaded_file((string)$upload['tmp_name'],$dest)) throw new RuntimeException('保存安装包失败');
+            chmod($dest,0644);
+            $uploaded=jl_find_file(jl_all_packages(),$name);
+            if (!$uploaded) throw new RuntimeException('保存后未能识别安装包');
+            jl_update_sha($data,$uploaded);
+            $data['updatedAt']=time();jl_write_php_data('releases',$data);
+            jl_redirect('已上传 '.$name.'，现在可在相应平台选择并发布');
+        }
+        if ($action === 'change_password') {
+            $auth=jl_read_php_data('auth',[]);
+            if (!password_verify(jl_post('old_password',512),(string)($auth['password_hash']??''))) throw new RuntimeException('原密码不正确');
+            $new=jl_post('new_password',512);
+            if (strlen($new)<12 || strlen($new)>512 || $new!==jl_post('confirm_password',512)) throw new RuntimeException('新密码至少12个字符且必须确认一致');
+            jl_write_php_data('auth',['password_hash'=>password_hash($new,PASSWORD_DEFAULT),'createdAt'=>time()]);
+            session_regenerate_id(true);
+            jl_redirect('后台登录密码已修改');
+        }
+        throw new RuntimeException('未知操作');
+    } catch (Throwable $e) { $error=$e->getMessage(); }
+}
+$files = $logged ? jl_all_packages() : [];
+$data = $logged ? jl_read_data() : jl_default_data();
+$platformNames=['windows'=>'Windows','android'=>'Android','macos'=>'macOS','linux'=>'Linux','ios'=>'iOS','other'=>'其他归档'];
+$csrf = jl_h((string)$_SESSION['csrf']);
+?><!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>九流Chat · 发布管理</title><link rel="stylesheet" href="./admin.css?v=10.0.0"></head>
+<body><div class="bg-glow"></div><main class="layout">
+<header class="topbar"><a class="brand" href="../"><span class="brand-icon">九</span><span><strong>九流Chat</strong><small>RELEASE MANAGER / 10.0.0</small></span></a><div class="top-actions"><a href="../" target="_blank" rel="noopener">查看官网 ↗</a><?php if($logged): ?><form method="post"><input type="hidden" name="csrf" value="<?=$csrf?>"><button class="ghost" name="action" value="logout">退出登录</button></form><?php endif ?></div></header>
+<?php if ($notice): ?><div class="notice ok" role="status"><?=jl_h($notice)?></div><?php endif ?>
+<?php if ($error): ?><div class="notice error" role="alert"><?=jl_h($error)?></div><?php endif ?>
+<?php if (!$initialized): ?>
+<section class="login card"><div class="kicker">INITIAL SETUP</div><h1>后台尚未初始化</h1><p>为避免任何人抢先注册管理员，首次密码必须由服务器终端设置一次，以后所有版本信息都可以在本页面修改。</p><p>在网站根目录运行：</p><pre>php admin/init.php</pre><p>完成后刷新当前页面。请先确保 PHP 已启用，并通过 HTTPS 访问。</p></section>
+<?php elseif (!$logged): ?>
+<section class="login card"><div class="kicker">WELCOME BACK</div><h1>登录发布后台</h1><p>管理各平台版本、更新日志、安装包和安全校验。</p><form method="post"><input type="hidden" name="csrf" value="<?=$csrf?>"><label>管理员密码<input required type="password" name="password" autocomplete="current-password" minlength="12"></label><button class="primary" name="action" value="login">安全登录 →</button></form></section>
+<?php else: ?>
+<div class="intro"><div><div class="kicker">PUBLISH & MANAGE</div><h1>软件发布中心 <span>v10.0.0</span></h1><p>填写版本、日期和中英文更新日志，选择已上传安装包，点击发布即可同步到官网。</p></div><div class="metric"><b><?=count($files)?></b><small>已识别安装包</small></div></div>
+<section class="card panel"><div class="panel-title"><div><div class="kicker">01 / RELEASES</div><h2>各平台当前版本</h2></div><span class="hint">官网版本 10.0.0 ≠ 客户端版本</span></div>
+<nav class="tabs" aria-label="平台选择"><?php foreach($platformNames as $k=>$name):?><button type="button" class="tab" data-platform="<?=jl_h($k)?>"><?=jl_h($name)?><?php if(isset($data['current'][$k])):?><i>●</i><?php endif?></button><?php endforeach?></nav>
+<?php foreach($platformNames as $platform=>$name):
+    $release=is_array($data['current'][$platform]??null)?$data['current'][$platform]:[];
+    $choices=array_values(array_filter($files, fn($f)=>jl_platform($f['ext'])===$platform)); ?>
+<form method="post" class="release-form" data-form-platform="<?=jl_h($platform)?>">
+<input type="hidden" name="csrf" value="<?=$csrf?>"><input type="hidden" name="platform" value="<?=jl_h($platform)?>">
+<div class="fields"><label>客户端版本号<input type="text" required name="version" maxlength="50" placeholder="例如 3.1.0" value="<?=jl_h((string)($release['version']??''))?>"></label>
+<label>发布日期<input required type="date" name="releasedAt" value="<?=jl_h((string)($release['releasedAt']??date('Y-m-d')))?>"></label>
+<label class="full">关联安装包<select required name="filename"><option value="">请选择 /app 里的安装包</option><?php foreach($choices as $file):?><option value="<?=jl_h($file['name'])?>" <?=($release['filename']??'')===$file['name']?'selected':''?>><?=jl_h($file['name'])?> · <?=number_format($file['size']/1048576,1)?> MB</option><?php endforeach?></select><?php if (!$choices): ?><span class="warn">此平台尚无安装包，请先在下方上传或使用 FTP 放入 /app。</span><?php endif?></label>
+<label class="full">中文更新日志（每行一条）<textarea name="notesZh" rows="4" maxlength="8000" placeholder="新增……&#10;优化……&#10;修复……"><?=jl_h((string)($release['notesZh']??''))?></textarea></label>
+<label class="full">English release notes（可选）<textarea name="notesEn" rows="3" maxlength="8000" placeholder="Added...&#10;Fixed..."><?=jl_h((string)($release['notesEn']??''))?></textarea></label></div>
+<div class="form-footer"><span>发布时自动计算当前安装包的 SHA-256，旧版本自动进入历史记录。</span><button class="primary" name="action" value="save_release" <?=!$choices?'disabled':''?>>发布 <?=jl_h($name)?> 版本</button></div>
+</form><?php endforeach?></section>
+<div class="two-col"><section class="card panel"><div class="panel-title"><div><div class="kicker">02 / PACKAGE UPLOAD</div><h2>安装包上传</h2></div></div>
+<form method="post" enctype="multipart/form-data" class="upload-form"><input type="hidden" name="csrf" value="<?=$csrf?>"><label>选择安装包<input type="file" name="package" required accept=".exe,.msi,.msix,.apk,.aab,.dmg,.pkg,.deb,.rpm,.AppImage,.ipa,.zip,.gz,.xz,.bz2"></label><p>支持 EXE、MSI、APK 等；同名不会覆盖。文件超过 PHP 上传上限时，可继续通过宝塔文件管理器上传至 <code>/app</code>，这里会自动识别。</p><button class="primary" name="action" value="upload">上传文件</button></form></section>
+<section class="card panel"><div class="panel-title"><div><div class="kicker">03 / INTEGRITY</div><h2>安装包校验</h2></div></div><p>发布新版本时自动计算 SHA-256。对于以前通过 FTP 上传的文件，也可以在这里批量生成校验值。</p><form method="post"><input type="hidden" name="csrf" value="<?=$csrf?>"><button class="secondary" name="action" value="hash_all">为全部安装包生成 SHA-256</button></form><p class="hint">大文件计算可能需要一些时间；仅在手动发布/操作时计算，不会拖慢访客打开网页。</p></section></div>
+<section class="card panel"><div class="panel-title"><div><div class="kicker">04 / PACKAGE LIBRARY</div><h2>已识别安装包</h2></div></div><div class="table-wrap"><table><thead><tr><th>文件名</th><th>所属平台</th><th>大小</th><th>SHA-256</th></tr></thead><tbody><?php foreach(array_reverse($files) as $file):$hash=jl_get_sha($data,$file); ?><tr><td><?=jl_h($file['name'])?></td><td><?=jl_h($platformNames[jl_platform($file['ext'])]??'其他')?></td><td><?=number_format($file['size']/1048576,2)?> MB</td><td class="hash"><?= $hash ? '<code title="'.jl_h($hash).'">'.jl_h(substr($hash,0,16)).'…</code>' : '<span class="hint">尚未生成</span>' ?></td></tr><?php endforeach?><?php if(!$files):?><tr><td colspan="4">暂无安装包</td></tr><?php endif?></tbody></table></div></section>
+<section class="card panel"><div class="panel-title"><div><div class="kicker">05 / HISTORY</div><h2>历史发布记录</h2></div></div><?php if(!$data['history']):?><p class="hint">首次发布后，更新版本时旧版会自动进入历史记录。安装包不会被删除。</p><?php else:?><div class="history-list"><?php foreach($data['history'] as $i=>$old):?><article class="history-item"><div><strong><?=jl_h(strtoupper((string)($old['platform']??'')))?> · <?=jl_h((string)($old['version']??''))?></strong><p><?=jl_h((string)($old['filename']??''))?> · <?=jl_h((string)($old['releasedAt']??''))?></p></div><form method="post" data-confirm="移除这条历史记录？不会删除安装包。"><input type="hidden" name="csrf" value="<?=$csrf?>"><input type="hidden" name="index" value="<?=$i?>"><button class="ghost" name="action" value="delete_history">移除记录</button></form></article><?php endforeach?></div><?php endif?></section>
+<section class="card panel"><div class="panel-title"><div><div class="kicker">06 / SECURITY</div><h2>修改后台密码</h2></div></div><form method="post" class="password-form"><input type="hidden" name="csrf" value="<?=$csrf?>"><label>原密码<input type="password" name="old_password" required autocomplete="current-password"></label><label>新密码（至少12位）<input type="password" name="new_password" required minlength="12" autocomplete="new-password"></label><label>确认新密码<input type="password" name="confirm_password" required minlength="12" autocomplete="new-password"></label><button class="secondary" name="action" value="change_password">更新密码</button></form></section>
+<?php endif ?>
+<footer><span>九流Chat · 网站发布管理 v10.0.0</span><span>所有发布信息保存在本机，不依赖第三方后台。</span></footer>
+</main><script src="./admin.js?v=10.0.0"></script></body></html>
