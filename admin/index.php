@@ -1,5 +1,5 @@
 <?php
-/** JiuLiu Chat release management dashboard v10.1.0 */
+/** JiuLiu Chat release management dashboard v10.2.0 */
 declare(strict_types=1);
 require_once __DIR__ . '/lib.php';
 header('X-Content-Type-Options: nosniff');
@@ -156,9 +156,9 @@ $data = $logged ? jl_read_data() : jl_default_data();
 $platformNames=['windows'=>'Windows','android'=>'Android','macos'=>'macOS','linux'=>'Linux','ios'=>'iOS','other'=>'其他归档'];
 $csrf = jl_h((string)$_SESSION['csrf']);
 ?><!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>九流Chat · 发布管理</title><link rel="stylesheet" href="./admin.css?v=10.1.0"></head>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>九流Chat · 发布管理</title><link rel="stylesheet" href="./admin.css?v=10.2.0"></head>
 <body><div class="bg-glow"></div><main class="layout">
-<header class="topbar"><a class="brand" href="../"><span class="brand-icon">九</span><span><strong>九流Chat</strong><small>RELEASE MANAGER / 10.1.0</small></span></a><div class="top-actions"><a href="../" target="_blank" rel="noopener">查看官网 ↗</a><?php if($logged): ?><form method="post"><input type="hidden" name="csrf" value="<?=$csrf?>"><button class="ghost" name="action" value="logout">退出登录</button></form><?php endif ?></div></header>
+<header class="topbar"><a class="brand" href="../"><span class="brand-icon">九</span><span><strong>九流Chat</strong><small>RELEASE MANAGER / 10.2.0</small></span></a><div class="top-actions"><a href="../" target="_blank" rel="noopener">查看官网 ↗</a><?php if($logged): ?><form method="post"><input type="hidden" name="csrf" value="<?=$csrf?>"><button class="ghost" name="action" value="logout">退出登录</button></form><?php endif ?></div></header>
 <?php if ($notice): ?><div class="notice ok" role="status"><?=jl_h($notice)?></div><?php endif ?>
 <?php if ($error): ?><div class="notice error" role="alert"><?=jl_h($error)?></div><?php endif ?>
 <?php if (!$initialized): ?>
@@ -166,8 +166,8 @@ $csrf = jl_h((string)$_SESSION['csrf']);
 <?php elseif (!$logged): ?>
 <section class="login card"><div class="kicker">WELCOME BACK</div><h1>登录发布后台</h1><p>管理各平台版本、更新日志、安装包和安全校验。</p><form method="post"><input type="hidden" name="csrf" value="<?=$csrf?>"><label>管理员密码<input required type="password" name="password" autocomplete="current-password"></label><div class="captcha-wrap"><label for="captcha-input">图形验证码</label><div class="captcha-inline"><input id="captcha-input" required type="text" name="captcha" maxlength="5" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="输入图中 5 位字符"><img id="captcha-image" src="./captcha.php?r=<?=bin2hex(random_bytes(8))?>" alt="五位字母数字图形验证码" width="196" height="64"></div><button class="ghost captcha-refresh" id="captcha-refresh" type="button">看不清？换一张 ↻</button></div><p class="captcha-hint">连续错误 <?=JL_LOGIN_MAX_FAILURES?> 次，此 IP 暂停登录 <?=JL_LOGIN_BAN_SECONDS/60?> 分钟。验证码有效 3 分钟，提交一次后即失效。</p><button class="primary" name="action" value="login">安全登录 →</button></form></section>
 <?php else: ?>
-<div class="intro"><div><div class="kicker">PUBLISH & MANAGE</div><h1>软件发布中心 <span>v10.1.0</span></h1><p>填写版本、日期和中英文更新日志，选择已上传安装包，点击发布即可同步到官网。</p></div><div class="metric"><b><?=count($files)?></b><small>已识别安装包</small></div></div>
-<section class="card panel"><div class="panel-title"><div><div class="kicker">01 / RELEASES</div><h2>各平台当前版本</h2></div><span class="hint">官网版本 10.1.0 ≠ 客户端版本</span></div>
+<div class="intro"><div><div class="kicker">PUBLISH & MANAGE</div><h1>软件发布中心 <span>v10.2.0</span></h1><p>填写版本、日期和中英文更新日志，选择已上传安装包，点击发布即可同步到官网。</p></div><div class="metric"><b><?=count($files)?></b><small>已识别安装包</small></div></div>
+<section class="card panel"><div class="panel-title"><div><div class="kicker">01 / RELEASES</div><h2>各平台当前版本</h2></div><span class="hint">官网版本 10.2.0 ≠ 客户端版本</span></div>
 <nav class="tabs" aria-label="平台选择"><?php foreach($platformNames as $k=>$name):?><button type="button" class="tab" data-platform="<?=jl_h($k)?>"><?=jl_h($name)?><?php if(isset($data['current'][$k])):?><i>●</i><?php endif?></button><?php endforeach?></nav>
 <?php foreach($platformNames as $platform=>$name):
     $release=is_array($data['current'][$platform]??null)?$data['current'][$platform]:[];
@@ -188,5 +188,5 @@ $csrf = jl_h((string)$_SESSION['csrf']);
 <section class="card panel"><div class="panel-title"><div><div class="kicker">05 / HISTORY</div><h2>历史发布记录</h2></div></div><?php if(!$data['history']):?><p class="hint">首次发布后，更新版本时旧版会自动进入历史记录。安装包不会被删除。</p><?php else:?><div class="history-list"><?php foreach($data['history'] as $i=>$old):?><article class="history-item"><div><strong><?=jl_h(strtoupper((string)($old['platform']??'')))?> · <?=jl_h((string)($old['version']??''))?></strong><p><?=jl_h((string)($old['filename']??''))?> · <?=jl_h((string)($old['releasedAt']??''))?></p></div><form method="post" data-confirm="移除这条历史记录？不会删除安装包。"><input type="hidden" name="csrf" value="<?=$csrf?>"><input type="hidden" name="index" value="<?=$i?>"><button class="ghost" name="action" value="delete_history">移除记录</button></form></article><?php endforeach?></div><?php endif?></section>
 <section class="card panel"><div class="panel-title"><div><div class="kicker">06 / SECURITY</div><h2>修改后台密码</h2></div></div><form method="post" class="password-form"><input type="hidden" name="csrf" value="<?=$csrf?>"><label>原密码<input type="password" name="old_password" required autocomplete="current-password"></label><label>新密码<input type="password" name="new_password" required autocomplete="new-password"></label><label>确认新密码<input type="password" name="confirm_password" required autocomplete="new-password"></label><button class="secondary" name="action" value="change_password">更新密码</button></form></section>
 <?php endif ?>
-<footer><span>九流Chat · 网站发布管理 v10.1.0</span><span>所有发布信息保存在本机，不依赖第三方后台。</span></footer>
-</main><script src="./admin.js?v=10.1.0"></script></body></html>
+<footer><span>九流Chat · 网站发布管理 v10.2.0</span><span>所有发布信息保存在本机，不依赖第三方后台。</span></footer>
+</main><script src="./admin.js?v=10.2.0"></script></body></html>

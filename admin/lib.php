@@ -1,7 +1,7 @@
 <?php
-/** JiuLiu Chat 10.1.0 — backend helpers. PHP 8.0+ */
+/** JiuLiu Chat 10.2.0 — backend helpers. PHP 8.0+ */
 declare(strict_types=1);
-const JL_SITE_VERSION = '10.1.0';
+const JL_SITE_VERSION = '10.2.0';
 const JL_PLATFORMS = ['windows','android','macos','linux','ios','other'];
 const JL_ALLOWED_APPS = ['exe','msi','msix','apk','aab','dmg','pkg','deb','rpm','appimage','ipa','zip','tar.gz','tar.xz','tar.bz2'];
 const JL_IMAGES = ['png','jpg','jpeg','webp','gif','avif','svg','bmp'];

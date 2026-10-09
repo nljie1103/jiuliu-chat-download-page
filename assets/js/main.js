@@ -11,6 +11,30 @@
 
   const messages = {
     'zh-CN': {
+      "studio.kicker": "为真实的关系，留一处空间",
+      "studio.heroLine1": "不止是聊天，",
+      "studio.heroLine2": "更是自在连接。",
+      "studio.heroDesc": "没有喧嚣的推荐和陌生的广场。打开九流Chat，和重要的人保持联系。Windows 与 Android，属于你的小小聊天圈。",
+      "studio.heroBottom": "桌面与手机，保持连接",
+      "studio.footLeft": "简单一点，真实一点。",
+      "studio.introTag": "真实的日常交流",
+      "studio.introTitle": "让每一次交流，<br>都回到熟悉的人之间。",
+      "studio.introBody": "无需庞大社区，也不必复杂的运营系统。九流Chat 将桌面上的长对话和手机上的即时联系，放进你自己掌控的空间。",
+      "studio.aboutLink": "了解这个项目 ↗",
+      "studio.posterPlaceholder": "聊天界面 · 真实截图",
+      "studio.galleryTag": "两端，一样自在",
+      "studio.galleryTitle": "真正的软件界面，<br>不需要过度包装。",
+      "studio.galleryDesc": "打开电脑，继续交流；拿起手机，带走联系。展示来自开源 HuLa 的真实界面，实际以你的九流Chat 构建版本为准。",
+      "studio.value1Title": "为熟人而设计",
+      "studio.value1Desc": "把注意力放回每一次对话，而不是推荐与流量。",
+      "studio.value2Title": "自有服务空间",
+      "studio.value2Desc": "服务器自行部署，账户与运行环境由运营者管理。",
+      "studio.value3Title": "桌面与移动端",
+      "studio.value3Desc": "在 Windows 和 Android 之间选择适合自己的方式。",
+      "studio.downloadTag": "现在就开始",
+      "studio.downloadTitle": "下一段对话，<br>从这里开始。",
+      "studio.endingTitle": "聊得开心，<br>就足够了。",
+      "studio.endingBody": "让聊天更接近聊天本来的样子。自由表达、私人空间、熟悉的人。不为热闹而热闹，只为连接而连接。",
       'meta.title': '九流Chat · 属于自己的聊天空间',
       'meta.description': '九流Chat 官方下载页：Windows 与 Android 客户端、版本更新与安装包校验。',
       'brand.name': '九流Chat', 'brand.sub': 'PRIVATE MESSENGER', 'brand.homeAria': '九流Chat 首页',
@@ -79,6 +103,30 @@
       'alt.detail1': '九流Chat 细节页面截图 1', 'alt.detail2': '九流Chat 细节页面截图 2', 'alt.detail3': '九流Chat 细节页面截图 3'
     },
     en: {
+      "studio.kicker": "A space for the people who matter",
+      "studio.heroLine1": "Beyond messages.",
+      "studio.heroLine2": "Closer to people.",
+      "studio.heroDesc": "No noisy discovery feed. No crowded public square. Just meaningful conversations with your circle, on Windows and Android, in a space you control.",
+      "studio.heroBottom": "Desktop and mobile, staying connected",
+      "studio.footLeft": "Less noise. More connection.",
+      "studio.introTag": "Everyday conversations",
+      "studio.introTitle": "Make room for<br>the people that matter.",
+      "studio.introBody": "Not another massive social network. JiuLiu Chat brings your longer desktop conversations and mobile moments into your own space.",
+      "studio.aboutLink": "About this project ↗",
+      "studio.posterPlaceholder": "Conversations · authentic previews",
+      "studio.galleryTag": "Two devices, one connection",
+      "studio.galleryTitle": "Real interfaces.<br>No unnecessary decoration.",
+      "studio.galleryDesc": "Continue a conversation at your desk. Carry your circle in your pocket. These are HuLa open-source reference images; your installed client may differ.",
+      "studio.value1Title": "Designed for your circle",
+      "studio.value1Desc": "Focus on conversations, not engagement algorithms.",
+      "studio.value2Title": "A self-hosted space",
+      "studio.value2Desc": "Host your own server and manage accounts on your terms.",
+      "studio.value3Title": "Desktop and mobile",
+      "studio.value3Desc": "Stay in touch on Windows and Android.",
+      "studio.downloadTag": "Ready when you are",
+      "studio.downloadTitle": "Your next conversation<br>starts here.",
+      "studio.endingTitle": "Good conversations.<br>That’s enough.",
+      "studio.endingBody": "Talk to people you care about, without the noise. A little more freedom, a little more room, and a lot more meaning.",
       'meta.title': 'JiuLiu Chat · Speak freely. Stay private.',
       'meta.description': 'Official JiuLiu Chat download page. Speak freely. Stay private. Download for Windows and Android.',
       'brand.name': 'JiuLiu Chat', 'brand.sub': 'PRIVATE MESSENGER', 'brand.homeAria': 'JiuLiu Chat home',
@@ -329,6 +377,15 @@
     if (!slides.length || !dotsWrap) return;
 
     carousel.classList.add('has-images');
+    // Keep the designed fallback visible until at least one real screenshot finishes loading.
+    // This prevents blank/pale frames when GitHub is slow or blocked.
+    slides.forEach(slide => {
+      const img = slide.querySelector('img');
+      if (!img) return;
+      const visible = () => { if (img.naturalWidth > 0) carousel.classList.add('has-visible-image'); };
+      img.addEventListener('load', visible);
+      if (img.complete) visible();
+    });
     if (slides.length === 1) carousel.classList.add('single');
     let index = 0;
     let timer = null;
