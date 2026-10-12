@@ -1,142 +1,112 @@
-# 九流Chat 下载页 v10.3.1 — Nginx/PHP 完整网站（从零部署）
+<div align="center">
 
-**这是完整网站源码，不是升级补丁，不需要旧版 v8.1/v8.1.1，也不需要 Docker、数据库、Node.js。**
+# 💬 九流 Chat 下载页
 
-## 运行要求
+**基于 HuLa 客户端定制的软件下载与版本发布网站**
 
-- Nginx + PHP-FPM，PHP **8.0+**（建议 8.2/8.3），并启用 PHP 标准 `zlib`（用于无需 GD 扩展的图形验证码）。
-- 为网站域名配置有效的 **HTTPS**；管理后台没有 HTTP 例外。
-- 宝塔或其他 Nginx 面板均可，安装包目录保持可被浏览器正常下载。
-- 后台 PHP 数据存于 `admin/private/`，**部署前必须将 `nginx-security.conf.txt` 里的安全规则添加到 Nginx 的 `server {}` 中**。
+提供 Windows、Android 等客户端的下载入口、产品界面展示，以及版本与更新说明管理。
 
-## 第一次安装：从一个空网站目录开始
+**当前源码版本：v10.3.1** · **Nginx + PHP 8.0+** · **支持中英文与日/夜主题**
 
-1. 在宝塔新建一个 **PHP 网站**（不要选纯静态），为域名申请 SSL 证书并启用 HTTPS。
-2. 将本 ZIP **全部文件直接解压到该网站的根目录**，使 `index.html`、`manifest.php` 位于网站根目录，而不是额外的子目录。
-3. 在宝塔「网站 → 该站点 → 配置文件」找到实际站点的 Nginx `server { ... }`，将 `nginx-security.conf.txt` 的 4 条 `location` 规则添加进去。**放进网站文件夹不会自动生效。** 不要覆盖已有 PHP、SSL 配置。
-4. 使用 `nginx -t` 检查语法，成功后执行 `nginx -s reload`（或者点击宝塔的保存/重载功能）。先检查安全地址：`https://你的域名/admin/private/auth.php` 和 `https://你的域名/admin/lib.php` 均应返回 404。`/admin/private/`、`/admin/init.php` 同样返回 404。**这些安全检查不通过就不要初始化账号。**
-5. 确认 PHP 正在解析：访问 `https://你的域名/manifest.php` 应得到 JSON，含 `"siteVersion":"10.3.0"`；**不能显示 PHP 源码**。使用纯静态配置会暴露敏感源代码，严禁继续部署。
-6. **全新安装无需手动 `chown/chmod`。** SSH 进入网站根目录，以 root 执行一次 CLI 初始化：
+[📦 版本下载](https://github.com/nljie1103/jiuliu-chat-download-page/releases) · [📚 版本历史](https://github.com/nljie1103/jiuliu-chat-download-page/tags) · [🌐 网站](https://chat.jiuliu.org)
 
-   ```bash
-   sudo php admin/init.php
-   ```
+</div>
 
-   脚本会提示确认 PHP-FPM 实际运行用户（宝塔通常为 `www`，按 Enter 采用默认值；如果你的环境不同请填写真实账户），**自动设置 `admin/private/`、`app/` 所有权和权限**，随后设置密码。密码只要求非空及确认一致，不要求特定长度、大小写、数字或符号组合。
+---
 
-   请务必选择正确的 PHP-FPM 运行用户，否则仍可能无法在后台读取数据或上传安装包；本机 PHP CLI 版本也需要 8.0 以上，例如 `/www/server/php/82/bin/php admin/init.php`。
-7. 如果之前已经初始化，不要再次初始化或删除账号文件。只需要更新源码并保留 `admin/private/`，登录密码和版本记录会继续使用。若迁移后文件权限异常，可以执行：
+## ✨ 功能
 
-   ```bash
-   sudo php admin/init.php --repair-permissions
-   ```
+| 功能 | 说明 |
+| :--- | :--- |
+| 多平台下载 | 通过 `/app/` 提供 Windows EXE/MSI、Android APK 等真实安装文件 |
+| 版本发布后台 | PHP 管理页面、版本信息、更新日志、安装包管理 |
+| 截图展示 | 从 `main1/`、`main2/`、`main3/`、`main4/` 本地目录读取截图 |
+| 自适应外观 | 中/英文显示、日/夜主题、移动端响应式布局 |
+| 动态资源索引 | `manifest.php` 读取规定目录里的公开图片和下载资源 |
+| 后台安全 | HTTPS、验证码、管理端访问控制、Nginx 敏感文件拦截规则 |
 
-   该操作仅修复 `admin/private/` 与 `app/` 的所有权及权限，不重置后台密码，也不删除已发布数据。
-8. 访问 `https://你的域名/admin/` 登录后台。Windows 与 Android 等平台可以分别填写**真实客户端版本、发布日期、中英文更新日志、对应安装文件**；保存发布后首页自动同步。
-9. 在后台上传 APK/EXE，或通过文件管理器把安装包放到 `app/`。Logo、图标、截图分别放到 `logo/`、`ico/`、`main1/`、`main2/`、`main3/`、`main4/`，刷新网页自动读取。
+## 📥 快速开始（v10.3.1）
 
-## 目录结构
+1. 打开 [Releases](https://github.com/nljie1103/jiuliu-chat-download-page/releases)，下载 `jiuliu-chat-download-page-v10.3.1.zip`。
+2. 准备启用 PHP-FPM 的 **Nginx + PHP 8.0+** HTTPS 网站（如宝塔中的 PHP 网站）。
+3. 解压完整站点到域名根目录，确认 `index.html`、`manifest.php` 在根目录。安装包**不是源码自带的**，须按需上传到 `app/`。
+4. 将 ZIP 内 `nginx-security.conf.txt` 中要求的规则加入实际站点的 Nginx `server {}` 配置，执行 `nginx -t` 后重载。**仅把 .conf.txt 放在网站目录不会自动生效。**
+5. 按 ZIP 的 `INSTALL-QUICKSTART.md`，在首次部署时运行 `sudo php admin/init.php` 进行权限和管理员初始配置。已有数据的站点不要重新初始化。
+6. 进入 `https://你的域名/admin/` 进行管理；浏览器公开访问 `/admin/lib.php`、`/admin/init.php` 及 `/admin/private/` 必须被拒绝（按安装说明预期为 404）。
+
+> 强烈建议上线前在隔离环境验证 Nginx、PHP-FPM、目录权限、后台登录和下载流程；此仓库保留原始版本代码，但不等于所有历史版本均通过生产环境测试。
+
+## 📁 项目结构（v10.3.1）
 
 ```text
-网站根目录/
-├── index.html               首页
-├── about.html               关于
-├── privacy.html             隐私政策
-├── manifest.php             公开版本/文件信息 JSON
-├── assets/css/style.css     基础与关于/隐私页样式
-├── assets/css/studio.css    全新首页设计样式
-├── assets/js/main.js        前端交互
-├── assets/img/              页面图像
-├── admin/
-│   ├── index.php            管理登录/发布后台（只接受 HTTPS）
-│   ├── lib.php              运行函数（必须 Nginx 禁止直访）
-│   ├── init.php             CLI 初始化、权限修复（自动处理属主）
-│   ├── captcha.php          图形验证码（不需要 GD 扩展）
-│   ├── admin.css / admin.js
-│   └── private/             身份密码哈希、发布记录；必须禁止 HTTP 访问
-├── app/                     放置真实安装包
-├── logo/                    官网 Logo
-├── ico/                     favicon
-├── main1/ main2/ main3/ main4/    截图
-├── nginx-security.conf.txt  必须手动加入 Nginx 的配置参考
-└── README.md                本说明
+jiuliu-chat-download-page/
+├── index.html                 # 官方下载主页
+├── about.html                 # 关于页面
+├── privacy.html               # 隐私政策页面
+├── manifest.php               # 公开下载、图片等资源列表接口
+├── nginx-security.conf.txt   # 必须手动合入 Nginx 的安全规则
+├── INSTALL-QUICKSTART.md     # 部署操作说明
+├── DESIGN-CHANGES.md         # 界面演进说明
+├── README.md                 # GitHub 项目说明
+│
+├── admin/                    # PHP 版本发布及下载管理后台
+│   ├── index.php             # 后台入口
+│   ├── init.php              # 首次部署初始化
+│   ├── lib.php               # 后台数据处理与权限逻辑
+│   ├── captcha.php           # 验证码
+│   ├── admin.css             # 后台样式
+│   ├── admin.js              # 后台交互
+│   ├── admin-refined.css     # 后台视觉精修
+│   ├── admin-theme.js        # 后台主题控制
+│   └── private/              # 私有数据目录，严禁公网直接读取
+│
+├── assets/
+│   ├── css/                 # 网站样式
+│   ├── js/                  # 前端交互脚本
+│   └── img/                 # 站点图像资源
+│
+├── app/                      # 放置实际 EXE、MSI、APK（原 ZIP 仅有说明）
+├── logo/                     # 自定义 Logo
+├── ico/                      # 网站 favicon
+├── main1/                    # 首页桌面主视觉
+├── main2/                    # 第二屏桌面截图
+├── main3/                    # 手机截图与轮播
+├── main4/                    # 第三屏桌面轮播
+└── docs/                     # 项目历史来源与发布规范（GitHub 文档）
 ```
 
-## 管理后台和官网版本的区别
+## 🧱 技术演进
 
-- **网站版本：10.3.0**，仅代表网页源码版本。
-- **Windows / Android 客户端版本：**通过后台独立发布，不会自动变成 10.3.0。
-- 自动扫描安装包仍可工作；主动发布版本时，所选文件及其信息优先。
-- SHA-256 在后台发布或手动计算时生成。它不是代码签名，不能替代 EXE 签名或 Tauri 升级器签名。
-- `.aab` 和 `.ipa` 不是普通浏览器用户可直接安装的安装包，前台不会把它们作为一键安装推荐入口。
-- 网页支持中英文、深浅色模式、移动端、自动读取截图、截图放大、设备下载优先、历史发布。
-- 固定二维码图片仅适用于 `chat.jiuliu.org`；如果使用其他域名二维码会隐藏，避免指向错误站点。
+| 阶段 | 版本 | 技术与变化 |
+| :--- | :--- | :--- |
+| 初始前端 | v1–v3 | Vue 3、Vite、pnpm，定制软件下载页和截图占位 |
+| 纯静态 | v4–v7 | 原生 HTML/CSS/JS、轮播、主题和双语支持 |
+| 动态资源 | v8–v8.1.1 | 增加 PHP 清单接口，按目录扫描图片和客户端文件 |
+| 发布后台 | v10.0.0 多个构建 | 完整站点与管理后台，探索 Docker、宝塔及 Nginx/PHP 部署形式 |
+| 外观与体验 | v10.1–v10.3.1 | HuLa 视觉、Studio 设计、后台精修与本地图片轮播 |
 
-## 部署后必须验证的项目
+特别说明：v10.0.0 存在多个实际交付的不同构建，对应 Git 标签 `v10.0.0`、`v10.0.0.1` 至 `v10.0.0.4`，只是为区分交付包建立的 Git 修订标签，安装包内部未必采用四段版本号。
 
-| URL/操作 | 预期结果 |
-|---|---|
-| `/` | 官网页面正常显示，移动端没有横向滚动 |
-| `/manifest.php` | JSON，含 `siteVersion`，不包含管理员密码 |
-| `/admin/`（HTTPS） | 登录页面（初始化前为说明页面） |
-| `/admin/private/` | **404** |
-| `/admin/private/auth.php` | **404** |
-| `/admin/private/releases.php` | **404** |
-| `/admin/lib.php` / `/admin/init.php` | **404** |
-| `http://你的域名/admin/` | 不应允许通过 HTTP 登录；推荐在 Nginx 层 301 到 HTTPS |
-| 登录、上传、发布 | 最新版本/日志同步到官网 |
+## 🔒 运行与安全
 
-**如果没有安装 Nginx 拒绝规则，`.htaccess` 不会救你：Nginx 根本不读取 `.htaccess`。**
+- 后台应使用 HTTPS，不要允许公网下载 `admin/private/`、`admin/lib.php` 或 `admin/init.php`。
+- 管理密码、会话、私有数据及真实软件安装包请在部署环境中管理，不要提交敏感信息到 Git。
+- 首次安装需要正确的 PHP-FPM 文件访问权限；务必按照当版安装文档操作。
+- 历史源码中可能包含不同部署形式，切换大版本时不要直接覆盖生产站点的 `app/`、图片目录和 `admin/private/`。
 
-## 大文件上传说明
+## 📦 历史源码与可验证性
 
-如果 Web 后台提示上传大小限制，请同时检查 PHP `upload_max_filesize`、`post_max_size`、`max_execution_time` 和 Nginx `client_max_body_size`。不建议随意把全站限制调到 1GB；大安装包可直接用宝塔文件管理或 SFTP 上传到 `app/`，后台会自动识别，无须修改源码。
+- 每个 Tag 对应一次当时保存的完整 ZIP 源码快照，Release 附件保留原 ZIP **完整字节**；为区别同号构建，部分 Release 附件文件名已规范化。
+- 原始 ZIP 文件名、SHA-256、ChatGPT 文件库的交付日期及 Git SHA 见 [历史审计表](docs/历史版本清单.csv)。
+- 标签源代码逐文件与当时 ZIP 一致；`main` 另增加 GitHub 说明文档，不改变历史标签内容。
+- **版本来源和语法检查不等于真实网站安装验收。** 使用前应测试安全配置、资源加载和后台权限。
 
-## 备份、恢复与权限
+## 📄 原项目与版权说明
 
-- 必须备份 `admin/private/`（管理员密码哈希及全部版本记录）、`app/`、`logo/`、`ico/` 和 `main1/` 至 `main4/`。
-- 全新机器可以独立安装；需要迁移已有生产发布记录时，再安全转移私有数据和真实安装包。
-- 建议将 `admin/private/` 权限控制为 PHP 运行账户可写，其他本地普通用户不可访问。不要把生产状态文件回打包到公开的空白发行版。
-- 若需要改管理员密码，登录后台的“修改后台密码”即可，不要删除原始密码哈希文件后重新初始化。
-- 如通过 CDN/HTTPS 反向代理，必须确保 PHP-FPM 收到可信的 `HTTPS=on`。不要把客户端提交的 `X-Forwarded-Proto` 直接当作可信任依据。
+本网站围绕 HuLa 聊天客户端的下载与介绍进行定制。**网站历史 ZIP 中没有统一的顶层 LICENSE 文件，因此没有擅自声明本网站代码采用 MIT 或 GPL 许可证。** 第三方素材、名称和上游项目的许可需分别遵守其原有条款。具体权属以各文件实际许可为准。
 
-## 安全说明
+---
 
-此网站用于小规模自建软件下载发布。后台拥有图形验证码、按 IP 失败次数限制、Session Cookie、CSRF 校验、输出转义和密码哈希；这些机制不等同于商业级审计。请使用 HTTPS、及时升级 PHP/Nginx、妥善备份，并只发布经过验证的安装包。后台公开访问仍应考虑额外 IP 白名单、宝塔访问限制或 VPN。
-
-## 登录验证码与 IP 临时封禁
-
-- 每次后台登录必须输入有效期 3 分钟、提交一次即作废的 **5 位图形验证码**。可点击“换一张”刷新。验证码是本机 PHP 生成的 PNG，不需要外部服务或 GD，**依赖 PHP zlib**。
-- 同一来源 IP **15 分钟内累计失败 8 次**（包括验证码错误和密码错误）后，**在应用层暂停登录 30 分钟**；自动到期，不需要去防火墙解除封禁。失败计数通过独占文件锁持久化，PHP 进程重启后仍然有效。
-- 调整数值：仅需编辑 `admin/lib.php` 中 `JL_LOGIN_MAX_FAILURES`（默认 8）、`JL_LOGIN_WINDOW_SECONDS`（默认 900）、`JL_LOGIN_BAN_SECONDS`（默认 1800）。
-- 默认使用服务器看到的 `REMOTE_ADDR`；**不会直接信任请求头中的 `X-Forwarded-For`**。如果网站通过 Cloudflare/上游反代且所有用户共享同一个出口 IP，应该只在 Nginx 对可信代理配置真实 IP 解析，避免一位访客触发其他人一起锁定。
-- 本站图形验证码属于基础阻挡，不等同于经过风险评分的商用验证码；公网高流量或遭大规模攻击时，还应在 Nginx/WAF 配合限流，并将后台限制在 VPN/IP 白名单范围。
-
-## 旧版本已经上线时如何覆盖
-
-1. 备份**整个网站**，尤其是 `admin/private/`、`app/`、`logo/`、`ico/` 和 `main1`～`main4`。
-2. 合并解压本 ZIP 的网站文件，**不要删除服务器现有的 `admin/private/auth.php`、`releases.php` 或安装包**。ZIP 不带真实账号/发布数据。
-3. 保留并核验 Nginx 私有目录拒绝规则，确保全站 HTTPS，确认 `admin/private/` 不可从公网访问。
-4. 访问 `/admin/`，应该出现验证码；输入原有密码即可登录。如果遇到权限错误，执行前面的 `--repair-permissions` 命令，选择正确 PHP-FPM 用户。
-
-
-## v10.3.1 · 纯本地图片版（无 GitHub 拉图）
-
-**本版本已移除**前台 `raw.githubusercontent.com` 远程图片回退、`assets/img/hula/` 上游示例目录及 `tools/download-hula-screenshots.sh` 下载脚本。网站显示的图片全部由本机 PHP 的 `manifest.php` 扫描本地目录决定，无需执行任何外网下载命令。
-
-| 图片目录 | 页面位置 | 推荐图片尺寸或宽高比 |
-|---|---|---|
-| `/main1/` | 首页首屏 Windows 大窗口，默认第一张 | 横向 16:9 或 16:10 |
-| `/main2/` | 第二屏大图轮播 | 横向 16:9 或 16:10 |
-| `/main3/` | 首页首屏 Android 手机 + 手机轮播 | 竖向 9:19～9:20 |
-| `/main4/` | 第三屏 Windows 大图轮播 | 横向 16:9 或 16:10 |
-
-替换方法：进入对应目录，**删掉不想再展示的图片并上传新图片**，刷新首页即可。无需修改 HTML、JS 或 PHP。多个文件自动构成轮播；只有一张则不显示轮播切换控件。文件顺序按后台的文件扫描排序规则排列，首屏优先使用该目录排序第一张。建议以 `01.webp`、`02.webp` 这样的名称控制顺序，删除旧图后不要留下不需要的 PNG/JPG。
-
-**空目录时**显示明确的设计占位文字，且不向 GitHub 请求任何图片。压缩包内不附带 HuLa 官方示例截图；如需要示例图片请自行上传到这些目录。`app/`、`logo/`、`ico/` 和原有后台数据的部署方式不变。
-
-**轮播展示**：放大图片区域，降低倾斜角度；宽图、竖图按原始比例等比显示（`object-fit:contain`），避免裁掉聊天内容或强制拉伸。不同宽高比的图片可能出现少量背景留边，建议同一目录统一图片比例。
-
-**已有站点更新**：先备份。合并覆盖新的源码文件，务必保留 `admin/private/`、`app/`、`logo/`、`ico/` 和四组现有截图。若旧版 `assets/img/hula/` 或 `tools/download-hula-screenshots.sh` 还留在服务器，可在备份后手动删除；新版前台不会访问它们。
-
-这是完整 Nginx/PHP 网站包，不是补丁，也没有 Docker。安全配置仍按 `nginx-security.conf.txt` 添加到 Nginx 站点配置中。
+<div align="center">
+九流网络 · Jiuliu Network
+</div>
